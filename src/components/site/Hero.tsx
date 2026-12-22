@@ -13,13 +13,12 @@ type Slide = {
   body: string;
   cta: { label: string; to: string };
   more: { label: string; to: string };
-  /** Omit for a still photo. */
-  clip?: string;
+  clip: string;
   poster: string;
   position: string;
   /** Large screens: where the footage starts and how it fades into the page. */
   frame: string;
-  kind?: "real";
+  kind: "real";
   caption: string;
   alt: string;
 };
@@ -28,6 +27,8 @@ const FADE_WIDE =
   "lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_16%,rgba(0,0,0,0.55)_34%,black_50%)]";
 const FADE_SHORT =
   "lg:left-[24%] lg:w-[76%] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.6)_14%,black_28%)]";
+const FADE_ARMS =
+  "lg:left-[8%] lg:w-[92%] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.6)_12%,black_24%)]";
 
 /** One slide per offer. All footage is our own hardware. */
 const slides: Slide[] = [
@@ -65,11 +66,13 @@ const slides: Slide[] = [
     body: "An operating system that lets new robots generate skills on the fly, then monitors and improves them. In development.",
     cta: { label: "Talk to us", to: "/contact?interest=Partnership" },
     more: { label: "For investors", to: "/investors" },
-    poster: "/media/lab-wide.jpg",
-    position: "object-[20%_50%]",
-    frame: FADE_SHORT,
-    caption: "Our lab in Aachen",
-    alt: "Our lab in Aachen with robot arms on a bench and a workstation",
+    clip: "/media/arms-screwdriver.mp4",
+    poster: "/media/arms-screwdriver-poster.jpg",
+    position: "object-[0%_50%]",
+    frame: FADE_ARMS,
+    kind: "real",
+    caption: "Passing a screwdriver, 2x speed",
+    alt: "Robot arms in our lab pass a screwdriver along the bench and place it in an orange box, shown at double speed",
   },
 ];
 
@@ -96,6 +99,12 @@ export function Hero() {
     setSeen((s) => new Set([...s, idx, (idx + 1) % slides.length]));
   }, [idx]);
 
+  // Each slide shows its action from the beginning.
+  useEffect(() => {
+    const v = videos.current[idx];
+    if (v) v.currentTime = 0;
+  }, [idx]);
+
   useEffect(() => {
     videos.current.forEach((v, i) => {
       if (!v) return;
@@ -114,7 +123,6 @@ export function Hero() {
       <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:top-20 lg:aspect-auto lg:w-[66%]">
         {slides.map((s, i) => {
           const look = `absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${s.position} ${s.frame} ${i === idx ? "opacity-100" : "opacity-0"}`;
-          if (!s.clip) return <img key={s.poster} src={seen.has(i) ? s.poster : undefined} alt={s.alt} aria-hidden={i !== idx} className={look} />;
           return (
           <video
             key={s.clip}
@@ -187,8 +195,8 @@ export function Hero() {
             ))}
           </div>
           <div className="flex w-full items-center justify-between gap-4 sm:w-auto lg:mr-20">
-            <span className={`inline-flex min-h-8 items-center gap-2.5 rounded-full bg-white/90 py-1 pr-3.5 text-[13px] font-medium text-[#13233B] ${slides[idx].kind ? "pl-1" : "pl-3.5"}`}>
-              {slides[idx].kind && <KindBadge kind={slides[idx].kind} className="shrink-0 whitespace-nowrap" />}
+            <span className={`inline-flex min-h-8 items-center gap-2.5 rounded-full bg-white/90 py-1 pr-3.5 text-[13px] font-medium text-[#13233B] pl-1`}>
+              <KindBadge kind={slides[idx].kind} className="shrink-0 whitespace-nowrap" />
               {slides[idx].caption}
             </span>
             <span className="flex gap-1.5">

@@ -217,9 +217,14 @@
       "kind": "photo"
     },
     {
-      "path": "media/lab-wide.jpg",
-      "sha256": "b7d15715104f465f1f470774fc4e8b83c0aff7b4ef0309b7e6753f78405d5610",
-      "kind": "photo"
+      "path": "media/arms-screwdriver.mp4",
+      "sha256": "af8be887920072a29e8a0c3a006e3e5a6be8f2921cb8f24a666bb98ec63506fa",
+      "kind": "video"
+    },
+    {
+      "path": "media/arms-screwdriver-poster.jpg",
+      "sha256": "f296560e62563c80a5e263a939f5752127a57c94327587b475755a7a5b3f0ee9",
+      "kind": "poster"
     }
   ]
 }

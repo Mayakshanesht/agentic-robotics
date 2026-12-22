@@ -34,28 +34,30 @@ Publish only `dist`; do not serve the repository root.
 Vercel configuration reference:
 https://vercel.com/docs/project-configuration/vercel-json
 
-## New Supabase project (replaces the one that came with Lovable)
+## Supabase project
 
-The previous project no longer resolves. To set up one the company owns:
+The site uses the company-owned project "CloudBee Robotics website"
+(`lvqborqqcainswdjtjnh`, EU West). All files in `supabase/migrations` were
+applied on 22 December 2026. For later database changes, add a migration and run:
 
-1. Create an account and project at https://supabase.com, region Frankfurt (EU).
-2. SQL Editor: paste `supabase/new-project.sql` and run it once. It creates all
-   tables, access rules, field limits and the repeat-submission limit.
-3. Authentication > Users: add your own admin user with a new, unique password.
-   Then turn off public sign-ups.
-4. SQL Editor, with the user's ID from step 3:
+    supabase link --project-ref lvqborqqcainswdjtjnh
+    supabase db push --remote --dry-run
+    supabase db push --remote
+
+Remaining setup:
+
+1. Authentication > Users: add the admin user with a new, unique password, then
+   turn off public sign-ups.
+2. SQL Editor, with that user's ID:
    `INSERT INTO public.user_roles (user_id, role) VALUES ('<user id>', 'admin');`
-5. Vercel > Settings > Environment Variables: set `VITE_SUPABASE_URL` and
-   `VITE_SUPABASE_PUBLISHABLE_KEY` (the publishable key, never the secret key),
-   then redeploy.
-6. Send one test through the contact form and check it appears at /admin.
+3. Authentication > URL Configuration: set the Site URL to the live domain and
+   allow `/reset-password` as a redirect.
+4. Vercel > Settings > Environment Variables: set `VITE_SUPABASE_URL` and
+   `VITE_SUPABASE_PUBLISHABLE_KEY` (publishable key only), then redeploy.
 
-Email alerts are optional and described under "Protected notifications". Until
-they are set up, read new entries at /admin. If the database is unreachable, the
-forms offer visitors a pre-filled email instead.
-
-Do not also run `supabase db push` on a project set up this way: the file
-already contains every migration.
+Email alerts are optional, see "Protected notifications". Until then, read new
+entries at /admin. If the database is unreachable, the forms offer visitors a
+pre-filled email instead.
 
 ## Existing Supabase project: security migrations
 
