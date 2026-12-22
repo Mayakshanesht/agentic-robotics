@@ -36,7 +36,7 @@ export const blogPosts = [
   {
     title: "Introducing CloudBee Robotics",
     excerpt:
-      "An RWTH Aachen spin-off building the self-improving OS for robots: contact-rich 4D synthetic data, and skills built for the cell they run in.",
+      "An RWTH Aachen spin-off building a platform for self-improving robots: contact-rich 4D synthetic data, and skills built for the cell they run in.",
     date: "Jan 5, 2026",
     category: "Announcement",
     slug: "/blog/introducing-cloudbee-robotics",

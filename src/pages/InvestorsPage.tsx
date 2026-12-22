@@ -8,6 +8,12 @@ import { FundingStrip } from "@/components/site/FundingStrip";
 import { CONTACT_EMAIL, REQUEST_DECK_PATH } from "@/data/company";
 
 
+const thesis = [
+  { title: "The platform", body: "Companies create, deploy and improve skills for robots they already own. Contact-rich synthetic data replaces months of recording by hand." },
+  { title: "The specialty", body: "We use the platform ourselves to develop models for wire harnesses and flexible parts, work that is still largely done by hand." },
+  { title: "Why they belong together", body: "The hardest parts push the platform forward, and every improvement carries over to the next skill." },
+];
+
 const underNda = [
   "How the technology works, in technical detail",
   "Pilot results and the companies involved",
@@ -26,26 +32,44 @@ export default function InvestorsPage() {
           <FadeUp className="max-w-3xl">
             <Kicker>Investors</Kicker>
             <h1 className="mt-5 text-[2.5rem] font-extrabold leading-[1.05] tracking-[-1.5px] lg:text-[3.25rem]">
-              We're raising our pre-seed round.
+              Robots are easy to buy. Skills are hard to build.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-[#13233B]">
-              An RWTH Aachen spin-off, funded by an EXIST grant and a WestAI compute grant, with pilots running at
-              industrial companies and our own hardware lab in Aachen. Request our deck and a demo.
+              We are building the agentic physical AI platform where companies create self-improving skills for their own
+              robots, and we prove it on one of the hardest problems in manufacturing: flexible parts. We are raising our
+              pre-seed round.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link to={REQUEST_DECK_PATH} className="btn-pilot px-7 py-3.5 text-base">
                 Request the deck
               </Link>
               <Link
-                to="/how-it-works"
+                to="/platform"
                 className="inline-flex items-center justify-center rounded-full border border-primary/40 bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
               >
-                See how it works
+                See the platform
               </Link>
             </div>
           </FadeUp>
         </div>
       </section>
+
+      <Section className="border-t border-border bg-white">
+        <FadeUp className="max-w-3xl">
+          <Kicker>The idea</Kicker>
+          <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">
+            One platform, and our own hardest customer.
+          </h2>
+        </FadeUp>
+        <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          {thesis.map((t) => (
+            <div key={t.title} className="border-t-2 border-primary pt-5">
+              <dt className="text-xl font-bold text-foreground">{t.title}</dt>
+              <dd className="mt-3 text-[17px] leading-relaxed text-[#13233B]">{t.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
       <Traction />
 

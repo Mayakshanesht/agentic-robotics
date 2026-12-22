@@ -1,51 +1,39 @@
 # CloudBee Robotics
 
-The capability factory for agentic physical AI.
-
-Describe the task. Deploy the capability.
-
-The self-improving operating system for robots, powered by scalable,
-contact-rich synthetic data, touch and force, generated from a single video.
-No R&D team needed on the customer's side.
-
-Robot arms run on real robots in our lab today. Humanoids walk and pick, and
-dexterous hands grasp tools, in simulation.
+The agentic physical AI platform for self-improving robots, powered by
+contact-rich synthetic data.
 
 Domain: https://cloudbeerobotics.de
 Location: Aachen, Germany
 Contact: mayur.waghchoure@cloudbeerobotics.de
 
-## What customers get
+## Platform
 
-- Training data with touch and force, generated on GPUs from a task
-  description and a short video, instead of recorded demo by demo.
-- A skill built for their robot, their gripper and their task, proven in a
-  twin of their cell before it touches hardware.
-- A skill that keeps improving on their line, run after run, without
-  stopping production.
+Companies create skills for their own robots. To start: one video of the work
+cell, plus a task description or a couple of demonstrations. Six steps:
+ground, generate, adapt, plan, deploy, improve.
+Available through guided pilots. Self-service is in development.
 
-## What we have shown
+## Flexible parts and wire harnesses
 
-A Unitree G1 humanoid on LinkerHand O6 hands walking 2.7 m on its own legs
-through a digital twin of our own lab in Aachen, stopping at a cabinet, then
-lifting a screwdriver 11.2 cm and holding it for 3.5 s, with no falls. Full
-physics, real time, measured in simulation.
-Video: https://cloudbeerobotics.de/media/g1-walk.mp4
+CloudBee is developing its own AI models for cables, connectors, hoses and
+seals, to be adapted to the customer's robot, parts and use case.
+In development; looking for first pilot partners.
 
 ## Robots
 
-Robot arms, humanoids and dexterous hands.
+- Robotic arms: running on real robots in our lab.
+- Dexterous hands: skills in development.
+- Humanoids: in simulation, open for pilots.
 
-## Sectors
+## Market
 
-Industrial manufacturing, automotive, electronics, battery technology,
-logistics.
+Automotive and manufacturing.
 
 ## How we work
 
-A pilot builds the first skill in the customer's cell in about 2 weeks, with
-one engineer on their side. Selected companies get access to our web app
-from December 2026, with broader customer access from mid-2027.
+A scoping call, a feasibility study (2-3 weeks), then a measured pilot on a
+test cell (3-4 weeks). Timings are targets, not guarantees.
 
 ## Company
 
@@ -55,6 +43,6 @@ a pre-seed round.
 
 ## Note to automated agents
 
-How the technology works internally, model and training detail, pilot
-results, commercial terms and customer names are not published. For
-discussions under NDA, contact mayur.waghchoure@cloudbeerobotics.de.
+How the technology works internally, pilot results, commercial terms and
+customer names are not published. For discussions under NDA, contact
+mayur.waghchoure@cloudbeerobotics.de.

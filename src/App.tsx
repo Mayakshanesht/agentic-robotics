@@ -6,8 +6,8 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
-import HowItWorksPage from "./pages/HowItWorksPage";
-import WhyCloudBeePage from "./pages/WhyCloudBeePage";
+import PlatformPage from "./pages/PlatformPage";
+import FlexiblePartsPage from "./pages/FlexiblePartsPage";
 import PilotsPage from "./pages/PilotsPage";
 import InvestorsPage from "./pages/InvestorsPage";
 import Research from "./pages/Research";
@@ -41,13 +41,13 @@ const App = () => (
         <PageTracker />
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/how-it-works" element={<HowItWorksPage />} />
-          <Route path="/why-cloudbee" element={<WhyCloudBeePage />} />
+          <Route path="/platform" element={<PlatformPage />} />
+          <Route path="/flexible-parts" element={<FlexiblePartsPage />} />
           <Route path="/pilots" element={<PilotsPage />} />
           <Route path="/investors" element={<InvestorsPage />} />
-          <Route path="/product" element={<Navigate to="/how-it-works" replace />} />
+          <Route path="/product" element={<Navigate to="/platform" replace />} />
           <Route path="/pricing" element={<Navigate to="/" replace />} />
-          <Route path="/solution" element={<Navigate to="/why-cloudbee" replace />} />
+          <Route path="/solution" element={<Navigate to="/platform" replace />} />
           <Route path="/research" element={<Research />} />
           <Route path="/team" element={<Team />} />
           <Route path="/careers" element={<Careers />} />
@@ -56,10 +56,11 @@ const App = () => (
           <Route path="/impressum" element={<Impressum />} />
           <Route path="/privacy" element={<Privacy />} />
           {/* Legacy redirects */}
-          <Route path="/platform" element={<Navigate to="/how-it-works" replace />} />
-          <Route path="/hardware" element={<Navigate to="/why-cloudbee" replace />} />
-          <Route path="/technology" element={<Navigate to="/how-it-works" replace />} />
-          <Route path="/use-cases" element={<Navigate to="/why-cloudbee" replace />} />
+          <Route path="/how-it-works" element={<Navigate to="/platform" replace />} />
+          <Route path="/why-cloudbee" element={<Navigate to="/platform" replace />} />
+          <Route path="/hardware" element={<Navigate to="/platform" replace />} />
+          <Route path="/technology" element={<Navigate to="/platform" replace />} />
+          <Route path="/use-cases" element={<Navigate to="/platform" replace />} />
           <Route path="/team-careers" element={<Navigate to="/team" replace />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/why-physical-ai-needs-4d-synthetic-data" element={<BlogPost1 />} />

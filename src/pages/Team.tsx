@@ -166,7 +166,7 @@ export default function Team() {
               <h3 className="font-display font-bold text-xl text-foreground mb-2">Your name here</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                 We're growing the founding team across AI, robotics, simulation and platform. Build the
-                capability factory for physical AI with us.
+                agentic physical AI platform with us.
               </p>
               <Link to="/careers" className="inline-flex items-center gap-2 text-sm font-semibold text-accent-blue hover:gap-3 transition-all">
                 See open roles <ArrowRight size={14} />

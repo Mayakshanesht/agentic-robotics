@@ -5,12 +5,12 @@ export default function BlogPost3() {
     <BlogArticle
       title="Introducing CloudBee Robotics · CloudBee Robotics"
       heading="Introducing CloudBee Robotics"
-      description="An RWTH Aachen spin-off building the self-improving OS for robots: 4D synthetic data with touch and force, generated from one video of a work cell, and skills built for the cell they run in."
+      description="An RWTH Aachen spin-off building a platform for self-improving robots: 4D synthetic data with touch and force, generated from one video of a work cell, and skills built for the cell they run in."
       path="/blog/introducing-cloudbee-robotics"
       category="Announcement"
       date="5 January 2026"
       lede="Describe the task. Deploy the capability. That is the company in one line, and the rest of this post is what stands behind it."
-      closing="We run pilots with industrial partners now. Selected companies get web app access from December 2026, with broader customer access from mid-2027. Both start the same way: tell us the task."
+      closing="We run pilots with industrial partners now. Self-service access to the platform is in development. Both start the same way: tell us the task."
     >
       <P>
         Robots on a factory floor are still taught by hand. Teaching one task takes months of specialist time, the
@@ -46,7 +46,7 @@ export default function BlogPost3() {
         </Bullet>
       </ul>
       <P>
-        That loop is what we mean when we call it an operating system for robotics. Not a simulator, not a dataset you
+        That loop is what we mean by a platform for self-improving robots. Not a simulator, not a dataset you
         buy once, but one cycle that keeps data, model and robot in step.
       </P>
 
@@ -69,8 +69,8 @@ export default function BlogPost3() {
       <H2>How to start</H2>
       <P>
         We run pilots with industrial partners: you describe the task, optionally hand us a phone video of the cell,
-        and give us access during the pilot and one engineer on your side. Selected companies get access to our web app
-        from December 2026, with broader customer access from mid-2027. The waitlist is open now. Commercial terms we
+        and give us access during the pilot and one engineer on your side. Self-service access to the
+        platform is in development, and the waitlist is open now. Commercial terms we
         discuss directly, on your task and your robots.
       </P>
     </BlogArticle>

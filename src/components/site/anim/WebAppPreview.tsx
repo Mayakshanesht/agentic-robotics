@@ -18,7 +18,7 @@ export function WebAppPreview() {
         <span className="h-2.5 w-2.5 rounded-full bg-border" />
         <span className="ml-2 text-sm font-semibold text-foreground">CloudBee web app</span>
         <span className="ml-auto rounded-full bg-foreground px-3 py-1 text-[11px] font-bold text-white">
-          Early access: Dec 2026
+          In development
         </span>
       </div>
 
@@ -74,7 +74,7 @@ export function WebAppPreview() {
         </div>
 
         <div>
-          <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary">3 · We build it with you</div>
+          <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary">3 · The platform builds it</div>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {builds.map((b, i) => {
               const start = 0.45 + i * 0.09;

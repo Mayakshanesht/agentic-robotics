@@ -14,7 +14,7 @@ export const BOOK_A_PILOT_PATH = "/contact?interest=Pilot%20Program";
 export const REQUEST_DECK_PATH = "/contact?interest=Investment";
 
 /** Robot families we build skills for. */
-export const robotFamilies = ["Robot arms", "Humanoids", "Dexterous hands"];
+export const robotFamilies = ["Robotic arms", "Dexterous hands", "Humanoids"];
 
 /** Sectors we work in, as published on the homepage. */
 export const sectors = [

@@ -81,10 +81,10 @@ export function BlogArticle({
                   Book a pilot
                 </Link>
                 <Link
-                  to="/how-it-works"
+                  to="/platform"
                   className="inline-flex items-center justify-center rounded-full border border-primary/40 bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
                 >
-                  See how the data is made
+                  See the platform
                 </Link>
               </div>
             </div>

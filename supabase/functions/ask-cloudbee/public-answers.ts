@@ -18,10 +18,10 @@ export function publicAnswer(question: string): string {
     return "Explore our engineering roles and three external master's thesis opportunities in Aachen at /careers. Thesis applications close 30 October 2026, with university registration planned for November 2026.";
   }
   if (/\bsynthetic\b|contact[- ]rich/.test(text)) {
-    return "Our synthetic contact-rich data offering supports learning and evaluating robots interacting with objects: grasping, handling, placing and assembling, including task variations. Explore the public offering at /#contact-rich.";
+    return "Our synthetic contact-rich data offering supports learning and evaluating robots interacting with objects: grasping, handling, placing and assembling, including task variations. Explore the public offering at /platform.";
   }
   if (/self[- ]improving|operating system|\bos\b/.test(text)) {
-    return "We are building a self-improving OS for robots, designed around operation, assessment and refinement. The aim is a growing set of useful robot capabilities as tasks and conditions change. Explore /#self-improving.";
+    return "We are building a platform for self-improving robots, designed around operation, assessment and refinement. The aim is a growing set of useful robot capabilities as tasks and conditions change. Explore /platform.";
   }
   if (/\b(invest|investment|investor|investors|funding|deck|raise|raising)\b/.test(text)) {
     return "Investors can meet the team and request a confidential discussion at /contact?interest=Investment. Learn more at /investors.";
@@ -36,7 +36,7 @@ export function publicAnswer(question: string): string {
     return "We work on capabilities for robot arms, humanoids and dexterous hands. Tell us about your robot and task at /contact so we can discuss a suitable pilot.";
   }
   if (/\b(sector|sectors|industry|industries|manufacturing|automotive|logistics|electronics|battery)\b/.test(text)) {
-    return "We work with industrial teams in manufacturing, automotive, electronics, battery technology and logistics. Explore customer benefits at /why-cloudbee.";
+    return "We work with industrial teams in manufacturing, automotive, electronics, battery technology and logistics. Explore customer benefits at /platform.";
   }
   if (/\b(pilot|pilots|demo|demonstration|start|started|task|customer|customers)\b/.test(text)) {
     return "Tell us the task you want to automate and what success would look like. Our team will discuss a pilot scope and next steps with you at /contact?interest=Pilot%20Program.";

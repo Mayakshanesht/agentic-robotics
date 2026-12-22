@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
 import { ImproveLoop } from "@/components/site/anim/ImproveLoop";
@@ -20,13 +19,13 @@ const stations = [
   },
   {
     label: "The model is corrected",
-    body: "The skill is adapted again on the new data and tested in the twin before it goes back on the robot. The line keeps running while that happens.",
+    body: "The skill is adapted on the new data and tested in the twin. You approve it before it goes back on the robot.",
   },
 ];
 
 const STEP_MS = 2800;
 
-export function SelfImprovingOs() {
+export function SelfImproving() {
   const reduce = useReducedMotion();
   const isMobile = useIsMobile();
   const [lap, setLap] = useState(0);
@@ -41,14 +40,14 @@ export function SelfImprovingOs() {
   return (
     <Section id="self-improving" className="border-t border-border">
       <FadeUp className="max-w-3xl">
-        <Kicker>The self-improving OS</Kicker>
+        <Kicker>Self-improving</Kicker>
         <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">
-          The skill does not stop learning once it is live.
+          Built to learn from every failure.
         </h2>
         <p className="mt-5 text-lg leading-relaxed text-[#13233B]">
-          A robot skill built once starts ageing the moment the cell changes: one new part and the integrator comes
-          back. Ours is not built once. It runs, it notices, the data is corrected, the model is corrected, and it goes
-          back on the robot. Then it does that again.
+          A robot skill starts ageing the moment the cell changes. We are building the loop that keeps it current: it
+          runs, it notices what went wrong, the data and the model are corrected, and a tested version is offered for
+          your approval.
         </p>
       </FadeUp>
 
@@ -86,15 +85,6 @@ export function SelfImprovingOs() {
         </FadeUp>
       </div>
 
-      <FadeUp delay={0.1} className="mt-10 max-w-3xl">
-        <p className="text-[17px] leading-relaxed text-[#13233B]">
-          One loop keeping data, model and robot in step, for every skill you run with us. That is what we mean by a
-          self-improving OS for robotics.{" "}
-          <Link to="/how-it-works" className="font-semibold text-primary hover:underline">
-            See the four steps →
-          </Link>
-        </p>
-      </FadeUp>
     </Section>
   );
 }

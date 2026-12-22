@@ -6,14 +6,13 @@ import logo from "@/assets/logo.png";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
 const navLinks = [
-  { label: "How it works", to: "/how-it-works" },
-  { label: "Why CloudBee", to: "/why-cloudbee" },
+  { label: "Platform", to: "/platform" },
+  { label: "Flexible parts", to: "/flexible-parts" },
   { label: "Pilots", to: "/pilots" },
-  { label: "Research", to: "/research" },
+  { label: "Investors", to: "/investors" },
   { label: "Team", to: "/team" },
   { label: "Careers", to: "/careers" },
   { label: "Blog", to: "/blog" },
-  { label: "Investors", to: "/investors" },
 ];
 
 export const BOOK_A_PILOT = BOOK_A_PILOT_PATH;

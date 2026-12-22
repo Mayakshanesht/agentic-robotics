@@ -25,7 +25,7 @@ export default function Contact() {
   const initialInterest = (interests as readonly string[]).includes(params.get("interest") ?? "")
     ? (params.get("interest") as string)
     : "Pilot Program";
-  const [form, setForm] = useState({ name: "", company: "", email: "", interest: initialInterest, message: "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", interest: initialInterest, message: params.get("topic") === "flexible-parts" ? "Flexible part or wire harness: " : "" });
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [gdpr, setGdpr] = useState(false);

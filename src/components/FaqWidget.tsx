@@ -23,21 +23,31 @@ function Bullets({ items }: { items: string[] }) {
 const faqs: Faq[] = [
   {
     q: "What does CloudBee Robotics do?",
-    a: "You describe the task. We help build the skill for your robot, in your own work cell, so you do not need an R&D team of your own.",
-    cta: { label: "How it works", to: "/how-it-works" },
+    a: "We build an agentic physical AI platform where companies create self-improving skills for their own robots, powered by contact-rich synthetic data. We also develop our own models for flexible parts and wire harnesses.",
+    cta: { label: "See the platform", to: "/platform" },
   },
   {
     q: "What do I need to get started?",
-    a: "A task described in plain words. A phone video of your cell or a few demonstrations help, but are optional.",
+    a: "One video of your work cell, plus a task description or a couple of demonstrations.",
   },
   {
     q: "How long does a first skill take?",
-    a: "About 2 weeks for a pilot skill, with one engineer from your side. These are targets for our pilot programme, not guarantees.",
+    a: "We plan 2-3 weeks for a feasibility study and 3-4 weeks for a pilot on a test cell. These are targets, not guarantees.",
     cta: { label: "Book a pilot", to: BOOK_A_PILOT_PATH },
   },
   {
     q: "Which robots do you support?",
     a: <Bullets items={["Robot arms", "Humanoids", "Dexterous hands"]} />,
+  },
+  {
+    q: "Do you work with wire harnesses and flexible parts?",
+    a: "Yes, it is our specialty. Models for cables, connectors, hoses and seals are in development, and we are looking for first pilot partners.",
+    cta: { label: "Flexible parts", to: "/flexible-parts" },
+  },
+  {
+    q: "Can I use the platform myself?",
+    a: "Today you use it in a guided pilot with our team. Self-service is in development, and you can join the waitlist.",
+    cta: { label: "Join the waitlist", to: "/pilots#waitlist" },
   },
   {
     q: "What does it cost?",

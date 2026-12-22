@@ -60,8 +60,8 @@ for (const relative of reviewedMedia.keys()) {
 }
 
 const html = await readFile(path.join(dist, "index.html"), "utf8");
-assert(html.includes("Describe the task. Deploy the capability."), "Original website title must remain public");
-assert(html.includes("self-improving operating system"), "Original platform positioning must remain public");
+assert(html.includes("Build robots that improve themselves"), "Website title must be public");
+assert(html.includes("agentic physical AI platform"), "Platform positioning must be public");
 assert(html.includes("contact-rich synthetic data"), "Original data offering must remain public");
 assert(html.includes("/media/walkthrough-poster.jpg"), "Original social preview must remain public");
 assert(outputFiles.includes(path.join(dist, "media/walkthrough-poster.jpg")), "Original social image must exist");

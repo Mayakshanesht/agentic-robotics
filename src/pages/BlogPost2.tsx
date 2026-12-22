@@ -21,7 +21,7 @@ export default function BlogPost2() {
       <P>
         We do not claim to have closed that gap. Nobody has. What we claim is narrower and more useful to a plant
         manager: the gap is small enough, on the tasks we take, that a skill built in simulation is worth putting on
-        your robot in a fortnight rather than a year.
+        your robot in weeks rather than a year.
       </P>
 
       <H2>Why it costs you, not just the researchers</H2>

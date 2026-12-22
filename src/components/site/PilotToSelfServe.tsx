@@ -7,9 +7,10 @@ import { GdprConsent } from "@/components/GdprConsent";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
 
 const steps = [
-  { title: "Pilot", body: "We build your first skill with you, in your cell, in about 2 weeks." },
-  { title: "Self-improving OS", body: "It runs on every robot and keeps getting better." },
-  { title: "Web app", body: "Selected companies get access from December 2026, with broader customer access from mid-2027." },
+  { title: "Scoping call", body: "30 minutes to choose one task and agree what success means." },
+  { title: "Feasibility study", body: "2-3 weeks. Your task in a virtual twin, ending in a clear go or no-go." },
+  { title: "Pilot", body: "3-4 weeks on a test cell. We measure success rate, cycle time and interventions." },
+  { title: "Scale", body: "Add part variants, tasks and robots on the platform." },
 ];
 
 const robotTypes = ["Arm", "Humanoid", "Dexterous hand", "Other"];
@@ -67,14 +68,14 @@ function Waitlist() {
   if (done) {
     return (
       <div className="rounded-2xl border border-border bg-white p-7 text-center shadow-[var(--shadow-card)]">
-        <p className="text-lg font-semibold text-foreground">Thanks. We'll be in touch before the first version opens.</p>
+        <p className="text-lg font-semibold text-foreground">Thanks. We'll be in touch when self-service access opens.</p>
       </div>
     );
   }
 
   return (
     <form onSubmit={submit} className="rounded-2xl border border-border bg-white p-7 shadow-[var(--shadow-card)]">
-      <h3 className="text-xl font-bold text-foreground">Join the web app waitlist</h3>
+      <h3 className="text-xl font-bold text-foreground">Join the platform waitlist</h3>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-[#13233B]">Work email *</span>
@@ -134,14 +135,14 @@ export function PilotToSelfServe() {
       <FadeUp className="max-w-3xl">
         <Kicker>How we work with you</Kicker>
         <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">
-          Start with one skill. Scale to every robot.
+          Four steps, with a decision after each.
         </h2>
       </FadeUp>
 
-      <div className="mt-10 grid items-stretch gap-4 lg:grid-cols-3">
+      <div className="mt-10 grid items-stretch gap-4 lg:grid-cols-4">
         {steps.map((s, i) => (
           <FadeUp key={s.title} delay={i * 0.08} className="relative">
-            <div className="h-full rounded-2xl border border-border bg-[#F8FAFC] p-7">
+            <div className="h-full rounded-2xl border border-border bg-[#F8FAFC] p-6">
               <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary">Step {i + 1}</div>
               <h3 className="mt-3 text-xl font-bold text-foreground">{s.title}</h3>
               <p className="mt-3 text-[17px] leading-relaxed text-[#13233B]">{s.body}</p>
@@ -155,7 +156,9 @@ export function PilotToSelfServe() {
         ))}
       </div>
 
-      <FadeUp className="mx-auto mt-10 max-w-3xl">
+      <p className="mt-6 text-sm text-muted-foreground">Timings are targets for our pilot programme, not guarantees.</p>
+
+      <FadeUp className="mx-auto mt-14 max-w-3xl">
         <Waitlist />
       </FadeUp>
     </Section>

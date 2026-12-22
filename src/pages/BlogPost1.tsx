@@ -69,8 +69,8 @@ export default function BlogPost1() {
 
       <H2>What we are aiming for</H2>
       <P>
-        Our target in a pilot is about two weeks from a described task to a working skill, with one engineer on the
-        customer's side rather than an R&amp;D team. Those are targets for our pilot programme, not guarantees, and we
+        Our target is a feasibility study in two to three weeks, then a pilot on a test cell in three to four, with one
+        engineer on the customer's side rather than an R&amp;D team. Those are targets for our pilot programme, not guarantees, and we
         report the measured result per pilot rather than publishing an average we cannot stand behind. Pilot results and
         technical detail are shared with partners and investors under NDA.
       </P>
