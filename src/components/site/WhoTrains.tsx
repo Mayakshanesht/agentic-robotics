@@ -7,14 +7,14 @@ const sides = [
   {
     who: "You train",
     what: "New models for your own tasks",
-    body: "Your team uses the platform to teach your robots the work you choose, from picking and placing to your own process steps.",
+    body: "You choose the work. We make it simple with synthetic data from our world models and tools to build, train and improve new AI models.",
     with: "On the CloudBee Platform",
     cta: { label: "See the platform", to: "/platform#web-app" },
   },
   {
     who: "We build",
     what: "Models for the most demanding assembly",
-    body: "We focus on challenging, dexterous skills: flexible parts, wire harnesses and other difficult assembly in automotive and manufacturing.",
+    body: "This is our next goal: dexterous assembly in automotive and manufacturing, above all flexible parts such as wire harnesses.",
     with: "CloudBee Foundation Models",
     cta: { label: "Tell us about your part", to: FLEXIBLE_PARTS_CONTACT },
   },

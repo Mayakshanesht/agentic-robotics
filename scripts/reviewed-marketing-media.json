@@ -162,56 +162,6 @@
       "kind": "poster"
     },
     {
-      "path": "media/app-1-describe.mp4",
-      "sha256": "e9a5ae9b5665421ef95716a446fdc4d88292cf953e055ef9e5f55bd42692bb55",
-      "kind": "video"
-    },
-    {
-      "path": "media/app-1-describe-poster.jpg",
-      "sha256": "9ea2771955ed508c0b015898162045942b0325303a8c1e1a2503fec7a53b31ab",
-      "kind": "poster"
-    },
-    {
-      "path": "media/app-2-twin.mp4",
-      "sha256": "542a3eacb4a23ef6f0b4719c2d887af40db73117f2a99787a7c8dae628cccc6b",
-      "kind": "video"
-    },
-    {
-      "path": "media/app-2-twin-poster.jpg",
-      "sha256": "c5ca9a81ae2301bea833f60ac0b27ad7a64747b8c1336fb5e3ff32e9c7a21927",
-      "kind": "poster"
-    },
-    {
-      "path": "media/app-3-dataset.mp4",
-      "sha256": "8fd3f9fe8130a25a6cb3c68f11c1d6b7cf19f7be9d382a3cd497c72acf237ae8",
-      "kind": "video"
-    },
-    {
-      "path": "media/app-3-dataset-poster.jpg",
-      "sha256": "329e852c82d5e13b5b1a6ba627f2de903550cb7a191231120591e1268da6df6b",
-      "kind": "poster"
-    },
-    {
-      "path": "media/app-4-train.mp4",
-      "sha256": "825f03ae6e787186a0b0d2a0a2201bc4a63956a54c57262a9c11182f0ebaa1bc",
-      "kind": "video"
-    },
-    {
-      "path": "media/app-4-train-poster.jpg",
-      "sha256": "ff5aafcb6139020f100f89e38bd550a5591225805e2ecfebf2dca38f2d6cd880",
-      "kind": "poster"
-    },
-    {
-      "path": "media/app-5-connect.mp4",
-      "sha256": "d0a584fd0b5d0a793ce0faccbde4c9da7c8d002e926ddec0b63baa42b8b7d8bf",
-      "kind": "video"
-    },
-    {
-      "path": "media/app-5-connect-poster.jpg",
-      "sha256": "f80e23c2ee12670a8d3736a9b1279170e3ece0882449f4170c9bff4274e6a9c9",
-      "kind": "poster"
-    },
-    {
       "path": "media/social-preview.jpg",
       "sha256": "a9a49359fa40f75cf2d4640b42d48369882b3e4b28f08a94e16bb21259646174",
       "kind": "poster"

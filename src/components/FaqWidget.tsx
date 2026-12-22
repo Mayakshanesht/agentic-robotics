@@ -23,13 +23,18 @@ function Bullets({ items }: { items: string[] }) {
 const faqs: Faq[] = [
   {
     q: "What does CloudBee Robotics do?",
-    a: "We build an agentic physical AI platform for robots that improve themselves. We offer three products: a platform where companies train new models for their own tasks, foundation models for flexible parts, wire harnesses and dexterous assembly in automotive and manufacturing, and a self-improving operating system for deployment and analytics. The platform runs in guided pilots, the other two are in development.",
+    a: "We build an agentic physical AI platform for robots that improve themselves. We offer three products: a platform where our world models generate synthetic data and companies build, train and improve AI models for their own tasks, checked with test cases and a safety analysis, foundation models for flexible parts, wire harnesses and dexterous assembly in automotive and manufacturing, and a self-improving operating system with deployment and analytics. The platform runs in guided pilots, the other two are in development.",
     cta: { label: "See our products", to: "/platform" },
   },
   {
     q: "Can I train my own models?",
     a: "Yes. On the CloudBee Platform you train new models for your own tasks. We focus our own foundation models on the hardest work: flexible parts, wire harnesses and other dexterous assembly.",
     cta: { label: "Who trains what", to: "/platform#who-trains" },
+  },
+  {
+    q: "How do you check that a skill is safe?",
+    a: "The platform validates a skill with test cases you choose and shows which safety requirements are still open. It supports your own safety assessment and does not replace certification.",
+    cta: { label: "Tests and safety", to: "/platform#validation" },
   },
   {
     q: "What do I need to get started?",

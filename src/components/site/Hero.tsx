@@ -58,7 +58,7 @@ const slides: Slide[] = [
   {
     tab: "Platform",
     title: ["Train a model for", "your own task."],
-    body: "Skill development as a service: describe the task, generate the data and train your robot in the browser. Today in guided pilots.",
+    body: "We make it simple: our world models generate the data, and you build and train AI models in the browser. Today in guided pilots.",
     cta: { label: "See the platform", to: "/platform#web-app" },
     more: { label: "Join the waitlist", to: "/pilots#waitlist" },
     clip: "/media/app-tour.mp4",
@@ -73,7 +73,7 @@ const slides: Slide[] = [
   {
     tab: "Foundation models",
     title: ["Our models for", "parts that bend."],
-    body: "We specialise in flexible parts, wire harnesses and dexterous assembly for automotive and manufacturing. In development.",
+    body: "Our next goal: dexterous assembly in automotive and manufacturing, with flexible parts such as wire harnesses. In development.",
     cta: { label: "See our models", to: "/platform#models" },
     more: { label: "Tell us about your part", to: FLEXIBLE_PARTS_CONTACT },
     clip: "/media/teleop-hands.mp4",
@@ -87,7 +87,7 @@ const slides: Slide[] = [
   {
     tab: "Self-improving OS",
     title: ["Deploy skills that", "keep improving."],
-    body: "One operating system to deploy skills, see how they perform and make them better over time. In development.",
+    body: "A self-improving operating system with analytics: deploy skills, see how they perform and make them better. In development.",
     cta: { label: "See the OS", to: "/platform#os" },
     more: { label: "Talk to us", to: "/contact?interest=Partnership" },
     clip: "/media/arms-screwdriver.mp4",

@@ -1,150 +1,111 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
-import { FadeUp, Kicker, Section } from "@/components/site/ui";
-import { Clip } from "@/components/site/Clip";
+import { ArrowRight } from "lucide-react";
+import { FadeUp, Section } from "@/components/site/ui";
 import { ProductArt } from "@/components/site/anim/ProductArt";
-import { RecoveryFigure } from "@/components/site/anim/RecoveryFigure";
 import { products, type Product } from "@/data/products";
 
-const media: Record<Product["id"], JSX.Element> = {
-  platform: (
-    <Clip src="/media/app-tour.mp4" poster="/media/app-tour-poster.jpg" kind="sim" label="Web app and simulation" alt="A short tour of the CloudBee web app: a task is described, a model is trained and a robot is connected" />
-  ),
-  models: (
-    <Clip src="/media/teleop-hands.mp4" poster="/media/teleop-hands-poster.jpg" kind="real" label="Real robot, guided by a person" alt="A two-armed robot with dexterous hands follows the movements of a person in our lab" />
-  ),
-  os: (
-    <div className="flex justify-center rounded-2xl bg-gradient-to-br from-[#E6F5F3] to-white p-5 lg:p-10">
-      <RecoveryFigure />
-    </div>
-  ),
-};
+const PANEL = "relative overflow-hidden rounded-[28px] border border-[#DCE6F0] bg-white shadow-[0_30px_80px_-30px_rgba(0,63,143,0.22)]";
+const BRAND_LINE = "absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#90D96B] via-[#009A8F] to-[#003F8F]";
 
-/** Homepage: the text scrolls past while one large visual stays in view and changes with the product. */
-export function Products() {
-  const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
-  const panels = useRef<(HTMLElement | null)[]>([]);
+function Role({ children }: { children: string }) {
+  return <p className="text-lg font-bold text-[#003F8F]">{children}</p>;
+}
 
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(panels.current.indexOf(e.target as HTMLElement))),
-      { rootMargin: "-49% 0px -49% 0px" },
-    );
-    panels.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  const current = products[active];
-
+function More({ p }: { p: Product }) {
   return (
-    <Section id="products" className="border-t border-border bg-white">
-      <FadeUp className="max-w-4xl">
-        <Kicker>Our products</Kicker>
-        <h2 className="mt-4 text-[2.25rem] font-extrabold leading-[1.05] tracking-[-1.5px] lg:text-[3.5rem]">
-          Three products. <span className="block text-primary">Robots that keep improving.</span>
+    <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <Link to={p.link.to} className="inline-flex items-center gap-2 text-[17px] font-semibold text-primary hover:underline">
+        {p.link.label} <ArrowRight size={17} />
+      </Link>
+      <span className="text-[15px] text-[#475569]">{p.status}</span>
+    </div>
+  );
+}
+
+/** Homepage: the platform leads with what it can do, the two other products stand beside each other below. */
+export function Products() {
+  const [platform, ...rest] = products;
+  return (
+    <Section id="products" className="bg-gradient-to-b from-white via-[#F1F7FC] to-white">
+      <FadeUp className="mx-auto max-w-4xl text-center">
+        <h2 className="text-[2.4rem] font-extrabold leading-[1.05] tracking-[-1.5px] text-foreground lg:text-[3.75rem] lg:tracking-[-2.5px]">
+          Three products for robots at work.
         </h2>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#13233B] lg:text-xl">
+          We make building robot skills simple, take on the hardest assembly next, and keep every skill improving.
+        </p>
       </FadeUp>
 
-      <div className="mt-14 lg:mt-4 lg:grid lg:grid-cols-[1fr_1.25fr] lg:gap-16">
-        <div className="space-y-20 lg:space-y-0">
-          {products.map((p, i) => (
-            <article
-              key={p.id}
-              ref={(el) => {
-                panels.current[i] = el;
-              }}
-              className={`flex flex-col justify-center transition-opacity duration-500 lg:min-h-[78vh] ${active === i ? "" : "lg:opacity-35"}`}
-            >
-              <p className="flex items-center gap-3 text-[15px] font-bold text-primary">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white">{i + 1}</span>
-                {p.name}
-              </p>
-              <h3 className="mt-5 text-[1.9rem] font-extrabold leading-tight tracking-[-1px] text-foreground lg:text-[2.6rem]">{p.title}</h3>
-              <p className="mt-4 text-lg leading-relaxed text-[#13233B]">{p.body}</p>
-              <ul className="mt-6 space-y-3">
-                {p.points.map((x) => (
-                  <li key={x} className="flex gap-3 text-[17px] font-medium text-foreground">
-                    <Check size={20} strokeWidth={3} className="mt-0.5 shrink-0 text-primary" />
-                    {x}
-                  </li>
-                ))}
-              </ul>
-              <Link to={p.link.to} className="mt-7 inline-flex w-fit items-center gap-1.5 text-[17px] font-semibold text-primary hover:underline">
-                {p.link.label} <ArrowRight size={17} />
-              </Link>
-              <p className="mt-2 text-[15px] text-[#475569]">{p.status}</p>
-              <div className="mt-8 lg:hidden">{media[p.id]}</div>
-            </article>
-          ))}
-        </div>
-
-        <div className="hidden lg:block">
-          <div className="sticky top-20 flex h-[calc(100vh-5rem)] flex-col justify-center">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={current.id}
-                initial={reduce ? false : { opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0, y: -24 }}
-                transition={{ duration: 0.35 }}
-              >
-                {media[current.id]}
-              </motion.div>
-            </AnimatePresence>
-            <div className="mt-6 flex gap-2" aria-hidden>
-              {products.map((p, i) => (
-                <span key={p.id} className={`h-1 rounded-full transition-all duration-500 ${i === active ? "w-14 bg-primary" : "w-7 bg-[#CBD5E1]"}`} />
-              ))}
+      <FadeUp delay={0.05} className="mt-14 lg:mt-20">
+        <article className={PANEL}>
+          <span className={BRAND_LINE} />
+          <div className="grid items-center gap-6 bg-[radial-gradient(90%_120%_at_100%_0%,#E3EEFA_0%,transparent_60%)] p-7 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:p-14">
+            <div>
+              <Role>{platform.role}</Role>
+              <h3 className="mt-3 text-[2rem] font-extrabold leading-tight tracking-[-1px] text-foreground lg:text-[2.9rem] lg:tracking-[-1.5px]">{platform.name}</h3>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#13233B] lg:text-xl lg:leading-relaxed">{platform.summary}</p>
+              <More p={platform} />
             </div>
+            <ProductArt id="platform" className="order-first h-44 w-full lg:order-none lg:h-80" />
           </div>
-        </div>
+          <dl className="grid border-t border-[#DCE6F0] sm:grid-cols-2 lg:grid-cols-4">
+            {capabilities.map((c, i) => (
+              <div
+                key={c.title}
+                className={`px-7 py-7 sm:px-10 lg:px-8 lg:py-9 ${i ? "border-t border-[#DCE6F0] lg:border-l lg:border-t-0" : "lg:!pl-14"} ${i === 1 ? "sm:border-l sm:border-t-0" : ""} ${i === 3 ? "sm:border-l" : ""}`}
+              >
+                <dt className="text-xl font-bold text-foreground">{c.title}</dt>
+                <dd className="mt-2 text-[16px] leading-relaxed text-[#13233B]">{c.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      </FadeUp>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        {rest.map((p, i) => (
+          <FadeUp key={p.id} delay={0.05 + i * 0.08} className="h-full">
+            <article className={`${PANEL} flex h-full flex-col`}>
+              <span className={BRAND_LINE} />
+              <div className="bg-[radial-gradient(90%_120%_at_50%_0%,#E6F5F3_0%,transparent_75%)] px-7 pt-10">
+                <ProductArt id={p.id} className="mx-auto h-44 w-full max-w-md lg:h-56" />
+              </div>
+              <div className="flex flex-1 flex-col p-7 sm:p-10">
+                <Role>{p.role}</Role>
+                <h3 className="mt-3 text-[1.8rem] font-extrabold leading-tight tracking-[-1px] text-foreground lg:text-[2.2rem]">{p.name}</h3>
+                <p className="mt-4 text-lg leading-relaxed text-[#13233B]">{p.summary}</p>
+                <div className="mt-auto">
+                  <More p={p} />
+                </div>
+              </div>
+            </article>
+          </FadeUp>
+        ))}
       </div>
     </Section>
   );
 }
 
-/** Abstract overview: how the three products follow each other and close the loop. */
-export function ProductLoop() {
-  return (
-    <div>
-      <ol className="grid gap-y-10 md:grid-cols-3">
-        {products.map((p, i) => (
-          <li key={p.id} className="relative md:px-6 md:first:pl-0 md:last:pr-0">
-            <FadeUp delay={i * 0.1}>
-              <Link to={p.link.to} className="group block">
-                <ProductArt id={p.id} className="h-40 w-full lg:h-48" />
-                <h3 className="mt-5 text-center text-xl font-bold text-foreground group-hover:text-primary lg:text-2xl">{p.name}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-center text-[17px] leading-relaxed text-[#13233B]">{p.short}</p>
-              </Link>
-            </FadeUp>
-            {i < products.length - 1 && <ArrowRight aria-hidden size={28} className="absolute -right-3.5 top-20 hidden text-primary/50 md:block lg:top-24" />}
-          </li>
-        ))}
-      </ol>
-      <p className="mx-auto mt-10 w-fit rounded-full bg-[#E6F5F3] px-6 py-3 text-center text-[16px] font-semibold text-foreground">
-        What a robot learns at work goes into its next version.
-      </p>
-    </div>
-  );
-}
+const capabilities = [
+  { title: "Synthetic data", body: "Our world models generate datasets with vision, touch and force." },
+  { title: "New AI models", body: "Build and train new model architectures for your robot and task." },
+  { title: "Tests and safety", body: "Validate each skill with test cases and a safety analysis." },
+  { title: "Self-improvement", body: "Results go back into the data and the next, better model." },
+];
 
 /** Opens each product on the products page. */
 export function ProductIntro({ id, anchor }: { id: Product["id"]; anchor?: string }) {
-  const i = products.findIndex((p) => p.id === id);
-  const p = products[i];
+  const p = products.find((x) => x.id === id)!;
   return (
-    <section id={anchor} className="scroll-mt-16 border-t border-border bg-[#E6F5F3] lg:scroll-mt-20">
-      <div className="section-container grid items-center gap-8 py-14 md:grid-cols-[1.5fr_1fr] lg:py-20">
+    <section id={anchor} className="scroll-mt-16 border-t border-border bg-gradient-to-r from-white via-[#F1F7FC] to-[#E3EEFA] lg:scroll-mt-20">
+      <div className="section-container grid items-center gap-8 py-14 md:grid-cols-[1.4fr_1fr] lg:py-20">
         <FadeUp>
-          <p className="text-[15px] font-bold text-primary">Product {i + 1} · {p.name}</p>
+          <Role>{p.name}</Role>
           <h2 className="mt-4 text-[2.25rem] font-extrabold leading-[1.05] tracking-[-1.5px] lg:text-[3.25rem]">{p.title}</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#13233B] lg:text-xl lg:leading-relaxed">{p.body}</p>
           <p className="mt-5 text-[15px] font-semibold text-[#475569]">{p.status}</p>
         </FadeUp>
-        <ProductArt id={id} className="hidden h-52 w-full md:block" />
+        <ProductArt id={id} className="hidden h-60 w-full md:block" />
       </div>
     </section>
   );

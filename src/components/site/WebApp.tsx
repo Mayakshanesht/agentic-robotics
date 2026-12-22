@@ -2,14 +2,6 @@ import { Link } from "react-router-dom";
 import { Clip } from "@/components/site/Clip";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
 
-const steps = [
-  { src: "app-1-describe", label: "Web app", title: "1. Describe", body: "Type what the robot should do.", alt: "A task is typed in one sentence in the CloudBee web app" },
-  { src: "app-2-twin", label: "Real and simulated", title: "2. Rebuild", body: "Your workspace becomes a digital twin.", alt: "A real robot bench beside the same bench in simulation" },
-  { src: "app-3-dataset", label: "Simulation", title: "3. Generate", body: "One demonstration becomes a full dataset.", alt: "A growing grid of simulated practice runs of the same task" },
-  { src: "app-4-train", label: "Web app", title: "4. Train", body: "Train a model on your data and watch it improve.", alt: "The web app shows the training error falling as a model learns" },
-  { src: "app-5-connect", label: "Web app", title: "5. Connect", body: "Link your robot, ready for deployment.", alt: "The connection screen of the web app, where a robot is linked and tested" },
-];
-
 /** The product itself. Recordings carry no client, module or price information. */
 export function WebApp() {
   return (
@@ -21,7 +13,7 @@ export function WebApp() {
         </FadeUp>
         <FadeUp delay={0.05}>
           <p className="text-lg leading-relaxed text-[#13233B] lg:text-xl">
-            Describe the task, generate the data, train a new model and connect your robot. Skill development as a service, all in one place.
+            One place for your whole team, from the first sentence to a connected robot.
           </p>
           <p className="mt-3 text-[15px] text-muted-foreground">
             In development. Today, we run it with you in guided pilots.{" "}
@@ -42,16 +34,6 @@ export function WebApp() {
             label="Web app and simulation"
           />
         </FadeUp>
-      </div>
-      <h3 className="mt-16 text-2xl font-bold text-foreground lg:text-3xl">Five steps, one screen at a time.</h3>
-      <div className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-6">
-        {steps.map((s, i) => (
-          <FadeUp key={s.src} delay={i * 0.06} className={i < 3 ? "md:col-span-2" : "md:col-span-3"}>
-            <Clip src={`/media/${s.src}.mp4`} poster={`/media/${s.src}-poster.jpg`} alt={s.alt} kind="sim" label={s.label} aspect="aspect-[960/460]" controls={false} />
-            <h4 className="mt-3 text-2xl font-bold text-foreground">{s.title}</h4>
-            <p className="mt-1.5 text-[17px] leading-relaxed text-[#13233B]">{s.body}</p>
-          </FadeUp>
-        ))}
       </div>
     </Section>
   );

@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { Lock } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
-import { ProductLoop } from "@/components/site/Products";
-import { WhoTrains } from "@/components/site/WhoTrains";
+import { ProductArt } from "@/components/site/anim/ProductArt";
 import { products } from "@/data/products";
 import { RealLab } from "@/components/site/RealLab";
 import { Traction } from "@/components/site/Traction";
@@ -57,20 +56,20 @@ export default function InvestorsPage() {
           <Kicker>What we sell</Kicker>
           <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">Three products that strengthen each other.</h2>
         </FadeUp>
-        <div className="mt-12">
-          <ProductLoop />
-        </div>
-        <div className="mt-16 divide-y divide-border border-y border-border">
+        <div className="mt-12 divide-y divide-border border-y border-border">
           {products.map((p, i) => (
             <FadeUp key={p.id} delay={i * 0.05}>
-              <div className="grid gap-x-10 gap-y-5 py-8 lg:grid-cols-[1.1fr_1fr_1fr_1fr]">
-                <h3 className="text-xl font-bold leading-snug text-foreground lg:text-2xl">{p.name}</h3>
+              <div className="grid gap-x-10 gap-y-6 py-10 lg:grid-cols-[1.3fr_1fr_1.1fr_1fr] lg:items-start">
+                <div>
+                  <ProductArt id={p.id} className="h-32 w-56" />
+                  <h3 className="mt-4 text-2xl font-bold leading-snug text-foreground">{p.name}</h3>
+                </div>
                 {[
                   ["For", p.audience],
                   ["What we offer", p.offer],
                   ["Status", p.status],
                 ].map(([k, v]) => (
-                  <div key={k}>
+                  <div key={k} className="lg:pt-8">
                     <div className="text-sm font-bold text-primary">{k}</div>
                     <div className="mt-1.5 text-[17px] leading-relaxed text-[#13233B]">{v}</div>
                   </div>
@@ -81,7 +80,6 @@ export default function InvestorsPage() {
         </div>
       </Section>
 
-      <WhoTrains />
       <Traction />
       <RealLab />
 

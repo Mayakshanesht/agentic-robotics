@@ -4,8 +4,6 @@ import { PageShell } from "@/components/PageShell";
 import { Hero } from "@/components/site/Hero";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { Products } from "@/components/site/Products";
-import { WhoTrains } from "@/components/site/WhoTrains";
-import { StartHere } from "@/components/site/StartHere";
 import { RealLab } from "@/components/site/RealLab";
 import { VideoBlock } from "@/components/site/VideoBlock";
 import { Traction } from "@/components/site/Traction";
@@ -31,11 +29,10 @@ const Index = () => {
       <Hero />
       <LogoMarquee />
       <Products />
-      <WhoTrains />
       <VideoBlock
         id="film"
         kicker="Watch the film"
-        title="Three products in under a minute."
+        title="See it in under a minute."
         src="/media/platform-film.mp4"
         poster="/media/platform-film-poster.jpg"
         mobileSrc="/media/platform-film-mobile.mp4"
@@ -46,7 +43,6 @@ const Index = () => {
         more={{ label: "See the web app", to: "/platform#web-app" }}
       />
       <RealLab photosOnly />
-      <StartHere />
       <Traction />
       <NewsEvents />
       <InvestorBand />

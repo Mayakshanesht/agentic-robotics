@@ -10,11 +10,13 @@ Contact: mayur.waghchoure@cloudbeerobotics.de
 ## Products
 
 1. CloudBee Platform: skill development as a service in a web app. Companies
-   train new models for their own robots and tasks. In guided pilots;
+   use synthetic data from our world models, build and train new AI models for
+   their own robots and tasks, and check them with test cases and a safety
+   analysis. In guided pilots;
    self-service is in development.
-2. CloudBee Foundation Models: our own models for challenging, dexterous work,
-   above all flexible parts, wire harnesses and demanding assembly in automotive
-   and manufacturing. In development; open for first pilot partners.
+2. CloudBee Foundation Models: our focus and next goal. Our own models for
+   dexterous assembly in automotive and manufacturing, above all flexible parts
+   such as wire harnesses. In development; open for first pilot partners.
 3. CloudBee Self-Improving OS: deploys approved skills, provides analytics and
    helps skills improve over time. In development.
 

@@ -1,13 +1,6 @@
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
 import { Clip } from "@/components/site/Clip";
 
-const steps = [
-  { title: "Review", body: "Look at the test results." },
-  { title: "Approve", body: "Nothing goes live without you." },
-  { title: "Deploy", body: "One click puts the skill on the robot." },
-  { title: "Monitor", body: "Follow every run and improve it." },
-];
-
 export function Deployment() {
   return (
     <Section id="deployment" className="border-t border-border bg-white">
@@ -18,15 +11,7 @@ export function Deployment() {
           One operating system for new and existing robots, designed so a robot can take on new skills in the field.
         </p>
       </FadeUp>
-      <ol className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-        {steps.map((s, i) => (
-          <li key={s.title} className="border-t-2 border-primary pt-4">
-            <h3 className="text-xl font-bold text-foreground">{i + 1}. {s.title}</h3>
-            <p className="mt-1.5 text-[16px] leading-relaxed text-[#13233B]">{s.body}</p>
-          </li>
-        ))}
-      </ol>
-      <p className="mt-8 text-[15px] text-muted-foreground">One-click deployment is in development. In pilots, our team deploys with you.</p>
+      <p className="mt-5 text-[15px] text-muted-foreground">One-click deployment is in development. In pilots, our team deploys with you.</p>
       <div className="mt-12 grid gap-8 lg:grid-cols-2">
         <FadeUp>
           <Clip

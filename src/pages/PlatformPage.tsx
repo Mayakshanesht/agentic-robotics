@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { PageHero, secondaryButton } from "@/components/site/PageHero";
-import { ProductIntro, ProductLoop } from "@/components/site/Products";
+import { ProductIntro } from "@/components/site/Products";
 import { WhoTrains } from "@/components/site/WhoTrains";
 import { Recovery } from "@/components/site/Recovery";
 import { Deployment } from "@/components/site/Deployment";
@@ -11,7 +11,7 @@ import { VideoBlock } from "@/components/site/VideoBlock";
 import { SelfImproving } from "@/components/site/SelfImproving";
 import { Robots } from "@/components/site/Robots";
 import { FinalCta } from "@/components/site/FinalCta";
-import { Section } from "@/components/site/ui";
+import { Validation } from "@/components/site/Validation";
 import { WebApp } from "@/components/site/WebApp";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
@@ -26,7 +26,7 @@ export default function PlatformPage() {
   return (
     <PageShell
       title="Products · CloudBee Robotics"
-      description="Three products for robots that improve themselves: a platform to train your own skills, foundation models for flexible parts and dexterous assembly, and a self-improving operating system with analytics."
+      description="Three products for robots that improve themselves: a platform for synthetic datasets, training, test cases and safety analysis, foundation models for flexible parts and dexterous assembly, and a self-improving operating system with analytics."
       path="/platform"
     >
       <PageHero
@@ -42,15 +42,12 @@ export default function PlatformPage() {
         </Link>
       </PageHero>
 
-      <Section id="overview" className="border-t border-border bg-white">
-        <ProductLoop />
-      </Section>
-
       <ProductIntro id="platform" anchor="platform" />
       <WebApp />
       <div id="data" className="scroll-mt-16">
         <LearnStory />
       </div>
+      <Validation />
       <VideoBlock
         id="results"
         kicker="Trained for your task"
