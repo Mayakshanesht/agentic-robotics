@@ -1,14 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
-import { Clip, type ClipKind } from "@/components/site/Clip";
 import { useIsMobile } from "@/hooks/use-mobile";
-
-const bench: { src: string; kind: ClipKind; title: string; body: string; alt: string }[] = [
-  { src: "bench-real", kind: "real", title: "The real bench", body: "Our robot moves a steel bottle, seen from above at 1.5x speed.", alt: "Overhead view of a real robot hand moving a steel bottle across a bench in our lab" },
-  { src: "bench-twin", kind: "sim", title: "Its twin", body: "The same bench and task, rebuilt in simulation.", alt: "The same overhead view in simulation, with a virtual robot hand moving the bottle" },
-  { src: "practice-close", kind: "sim", title: "One practice run", body: "A closer look at the grasp, the lift and setting it down.", alt: "Close view of a simulated robot hand grasping, lifting and placing a steel bottle" },
-];
 
 /** Real cell beside its twin, then an explorable 3D version. The 3D bundle loads only in view. */
 export function DigitalTwin() {
@@ -64,16 +57,6 @@ export function DigitalTwin() {
         </p>
       </FadeUp>
 
-      <h3 className="mt-14 text-2xl font-bold text-foreground">The same bench, real and simulated.</h3>
-      <div className="mt-6 grid gap-8 md:grid-cols-3">
-        {bench.map((c, i) => (
-          <FadeUp key={c.src} delay={i * 0.06}>
-            <Clip src={`/media/${c.src}.mp4`} poster={`/media/${c.src}-poster.jpg`} alt={c.alt} kind={c.kind} aspect="aspect-[4/3]" controls={false} />
-            <h4 className="mt-3 text-xl font-bold text-foreground">{c.title}</h4>
-            <p className="mt-1.5 text-[16px] leading-relaxed text-[#13233B]">{c.body}</p>
-          </FadeUp>
-        ))}
-      </div>
     </Section>
   );
 }

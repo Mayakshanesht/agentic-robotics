@@ -23,7 +23,8 @@ Contact: mayur.waghchoure@cloudbeerobotics.de
 
 Companies create skills for their own robots. To start: one video of the work
 cell, plus a task description or a couple of demonstrations.
-Available through guided pilots. Self-service is in development.
+Available through guided pilots. A web app to describe the task, generate data,
+train a model and connect a robot is in development.
 
 ## Flexible parts and wire harnesses
 

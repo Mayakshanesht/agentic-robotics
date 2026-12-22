@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -19,6 +20,7 @@ export function VideoBlock({
   mobilePoster,
   mobileAspect,
   tone = "default",
+  more,
 }: {
   id?: string;
   kicker: string;
@@ -37,6 +39,7 @@ export function VideoBlock({
   mobilePoster?: string;
   mobileAspect?: string;
   tone?: "default" | "white";
+  more?: { label: string; to: string };
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
@@ -92,6 +95,11 @@ export function VideoBlock({
           />
         </div>
         {caption && <p className="mt-3 px-6 text-sm text-muted-foreground md:px-0">{caption}</p>}
+        {more && (
+          <Link to={more.to} className="mt-5 inline-block px-6 text-lg font-semibold text-primary hover:underline md:px-0">
+            {more.label} →
+          </Link>
+        )}
       </FadeUp>
     </Section>
   );

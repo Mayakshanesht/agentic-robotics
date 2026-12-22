@@ -12,7 +12,7 @@ import { VideoBlock } from "@/components/site/VideoBlock";
 import { SelfImproving } from "@/components/site/SelfImproving";
 import { Robots } from "@/components/site/Robots";
 import { FinalCta } from "@/components/site/FinalCta";
-import { WebAppPreview } from "@/components/site/anim/WebAppPreview";
+import { WebApp } from "@/components/site/WebApp";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
 export default function PlatformPage() {
@@ -33,16 +33,16 @@ export default function PlatformPage() {
         kicker="The platform"
         title="From one video to a robot that keeps improving."
         body="Show your work cell in one video and describe the task, or demonstrate it a couple of times. The platform is built to take it from there, and nothing runs without your approval."
-        aside={<WebAppPreview />}
       >
         <Link to={BOOK_A_PILOT_PATH} className="btn-pilot px-7 py-3.5 text-base">
           Start with one task
         </Link>
-        <Link to="/pilots#waitlist" className={secondaryButton}>
-          Join the waitlist
+        <Link to="/platform#web-app" className={secondaryButton}>
+          See the web app
         </Link>
       </PageHero>
 
+      <WebApp />
       <Pillars />
       <div id="data" className="scroll-mt-16">
         <DigitalTwin />

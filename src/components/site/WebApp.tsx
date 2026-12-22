@@ -14,18 +14,25 @@ const steps = [
 export function WebApp() {
   return (
     <Section id="web-app" className="border-t border-border bg-white">
-      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
+      <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
         <FadeUp>
           <Kicker>The web app</Kicker>
-          <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">Build a skill in your browser.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-[#13233B]">
+          <h2 className="mt-4 text-[2.25rem] font-extrabold leading-[1.05] tracking-[-1.5px] lg:text-[3.5rem]">Build a skill in your browser.</h2>
+        </FadeUp>
+        <FadeUp delay={0.05}>
+          <p className="text-lg leading-relaxed text-[#13233B] lg:text-xl">
             Describe the task, generate the data, train the model and connect your robot, all in one place.
           </p>
-          <p className="mt-4 text-[15px] text-muted-foreground">In development. Today, we run it with you in guided pilots.</p>
-          <Link to="/pilots#waitlist" className="mt-6 inline-block font-semibold text-primary hover:underline">
-            Join the waitlist →
-          </Link>
+          <p className="mt-3 text-[15px] text-muted-foreground">
+            In development. Today, we run it with you in guided pilots.{" "}
+            <Link to="/pilots#waitlist" className="whitespace-nowrap font-semibold text-primary hover:underline">
+              Join the waitlist →
+            </Link>
+          </p>
         </FadeUp>
+      </div>
+      {/* Wider than the text column on large screens, so the app itself is readable. */}
+      <div className="relative left-1/2 mt-10 w-[min(1400px,calc(100vw-3rem))] -translate-x-1/2 lg:mt-14">
         <FadeUp delay={0.08}>
           <Clip
             src="/media/app-tour.mp4"
@@ -36,12 +43,13 @@ export function WebApp() {
           />
         </FadeUp>
       </div>
-      <div className="mt-14 grid gap-8 md:grid-cols-6">
+      <h3 className="mt-16 text-2xl font-bold text-foreground lg:text-3xl">Five steps, one screen at a time.</h3>
+      <div className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-6">
         {steps.map((s, i) => (
           <FadeUp key={s.src} delay={i * 0.06} className={i < 3 ? "md:col-span-2" : "md:col-span-3"}>
             <Clip src={`/media/${s.src}.mp4`} poster={`/media/${s.src}-poster.jpg`} alt={s.alt} kind="sim" label={s.label} aspect="aspect-[960/460]" controls={false} />
-            <h3 className="mt-3 text-xl font-bold text-foreground">{s.title}</h3>
-            <p className="mt-1.5 text-[16px] leading-relaxed text-[#13233B]">{s.body}</p>
+            <h4 className="mt-3 text-2xl font-bold text-foreground">{s.title}</h4>
+            <p className="mt-1.5 text-[17px] leading-relaxed text-[#13233B]">{s.body}</p>
           </FadeUp>
         ))}
       </div>

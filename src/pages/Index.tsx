@@ -6,7 +6,6 @@ import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { Pillars } from "@/components/site/Pillars";
 import { StartHere } from "@/components/site/StartHere";
 import { RealLab } from "@/components/site/RealLab";
-import { WebApp } from "@/components/site/WebApp";
 import { VideoBlock } from "@/components/site/VideoBlock";
 import { Traction } from "@/components/site/Traction";
 import { InvestorBand } from "@/components/site/InvestorBand";
@@ -41,8 +40,8 @@ const Index = () => {
         mobileAspect="aspect-[4/5]"
         alt="A 48 second film without sound: a task is typed in one sentence, a person shows it to a robot, the bench is rebuilt in simulation, practice runs are generated, a model is trained, a failed step is tried again and the skill is deployed"
         caption="48 seconds, no sound. Real robots, simulation and illustrations are labelled in the film."
+        more={{ label: "See the web app", to: "/platform#web-app" }}
       />
-      <WebApp />
       <RealLab photosOnly />
       <StartHere />
       <Traction />

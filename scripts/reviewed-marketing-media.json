@@ -237,36 +237,6 @@
       "kind": "poster"
     },
     {
-      "path": "media/bench-real.mp4",
-      "sha256": "7414d2d5329e57fec3bb2602f5d4936b6465f22196732da54e61ff9d2dc71035",
-      "kind": "video"
-    },
-    {
-      "path": "media/bench-real-poster.jpg",
-      "sha256": "5b8cd2dcd5ed7007145c4f799da9378729b4800309309333c2bbf5bcf028a8f5",
-      "kind": "poster"
-    },
-    {
-      "path": "media/bench-twin.mp4",
-      "sha256": "a43327c9e99a0a7a7243f25ce3804659b4361f35a9e96072f734b0dd2e60f0c8",
-      "kind": "video"
-    },
-    {
-      "path": "media/bench-twin-poster.jpg",
-      "sha256": "a81bf89dc52bb5abe7e1595c791fbfe3482087cead2656bb536944dd482829d5",
-      "kind": "poster"
-    },
-    {
-      "path": "media/practice-close.mp4",
-      "sha256": "ee1e96ac590fd96e2c3bc8b0696cfab2b329750b60f26e154e91939936e35d2b",
-      "kind": "video"
-    },
-    {
-      "path": "media/practice-close-poster.jpg",
-      "sha256": "11540bcacb870d2012790a9404a655363991545e2ae5e429f230040c375e5e43",
-      "kind": "poster"
-    },
-    {
       "path": "media/platform-film.mp4",
       "sha256": "dd28ba12d15570a341a1c93f1adb7171ebd7c4578b69bcb9e51fbe01e18efb65",
       "kind": "video"
@@ -288,12 +258,12 @@
     },
     {
       "path": "media/app-tour.mp4",
-      "sha256": "a9baeb5d3202de84f01471d0fde016fd0ca6124e551ea3f3b436f2e71679db52",
+      "sha256": "1b3e50e46c52b1898e91d7777dcf929e643cc8f5f8dad762b02438675c9a994d",
       "kind": "video"
     },
     {
       "path": "media/app-tour-poster.jpg",
-      "sha256": "ae7f7067f2c30e543017a99fa48d86abbcb21093a61d668610d7e306ba8bdad4",
+      "sha256": "82f59ad060f57d662b322adf8cde5bd8f2de583a50cbfdc26f276ad8f919ab30",
       "kind": "poster"
     },
     {
