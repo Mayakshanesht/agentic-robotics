@@ -6,8 +6,8 @@ import {
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { PageHero } from "@/components/site/PageHero";
-import mayurImg from "@/assets/mayur.png";
-import madhavaImg from "@/assets/madhava.png";
+import mayurImg from "@/assets/mayur.webp";
+import madhavaImg from "@/assets/madhava.webp";
 
 /** Mentor headshot - drop the file at /public/team/mentor.jpg and it appears; until then a placeholder icon is shown. */
 function MentorPhoto() {

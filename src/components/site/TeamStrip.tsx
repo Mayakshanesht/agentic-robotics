@@ -1,7 +1,7 @@
 import { Linkedin } from "lucide-react";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
-import mayurImg from "@/assets/mayur.png";
-import madhavaImg from "@/assets/madhava.png";
+import mayurImg from "@/assets/mayur.webp";
+import madhavaImg from "@/assets/madhava.webp";
 
 const founders = [
   {

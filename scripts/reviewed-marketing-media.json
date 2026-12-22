@@ -288,7 +288,7 @@
     },
     {
       "path": "media/app-tour.mp4",
-      "sha256": "795afcc432ea7970c5a8de5d4c13428fbe946baf5ec6c6a7dede829dd778a364",
+      "sha256": "a9baeb5d3202de84f01471d0fde016fd0ca6124e551ea3f3b436f2e71679db52",
       "kind": "video"
     },
     {
@@ -324,6 +324,31 @@
     {
       "path": "media/app-3-dataset-poster.jpg",
       "sha256": "329e852c82d5e13b5b1a6ba627f2de903550cb7a191231120591e1268da6df6b",
+      "kind": "poster"
+    },
+    {
+      "path": "media/app-4-train.mp4",
+      "sha256": "825f03ae6e787186a0b0d2a0a2201bc4a63956a54c57262a9c11182f0ebaa1bc",
+      "kind": "video"
+    },
+    {
+      "path": "media/app-4-train-poster.jpg",
+      "sha256": "ff5aafcb6139020f100f89e38bd550a5591225805e2ecfebf2dca38f2d6cd880",
+      "kind": "poster"
+    },
+    {
+      "path": "media/app-5-connect.mp4",
+      "sha256": "d0a584fd0b5d0a793ce0faccbde4c9da7c8d002e926ddec0b63baa42b8b7d8bf",
+      "kind": "video"
+    },
+    {
+      "path": "media/app-5-connect-poster.jpg",
+      "sha256": "f80e23c2ee12670a8d3736a9b1279170e3ece0882449f4170c9bff4274e6a9c9",
+      "kind": "poster"
+    },
+    {
+      "path": "media/social-preview.jpg",
+      "sha256": "92842b8a91eff5e36cf1187ce782da7571c87485873c275b0d028b8995132dda",
       "kind": "poster"
     }
   ]

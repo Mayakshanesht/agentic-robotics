@@ -63,8 +63,8 @@ const html = await readFile(path.join(dist, "index.html"), "utf8");
 assert(html.includes("Build robots that improve themselves"), "Website title must be public");
 assert(html.includes("agentic physical AI platform"), "Platform positioning must be public");
 assert(html.includes("contact-rich synthetic data"), "Original data offering must remain public");
-assert(html.includes("/media/walkthrough-poster.jpg"), "Original social preview must remain public");
-assert(outputFiles.includes(path.join(dist, "media/walkthrough-poster.jpg")), "Original social image must exist");
+assert(html.includes("/media/social-preview.jpg"), "Social preview must be public");
+assert(outputFiles.includes(path.join(dist, "media/social-preview.jpg")), "Social image must exist");
 const careersSource = await readFile(path.join(root, "src/pages/Careers.tsx"), "utf8");
 assert(!/thesis|theses/i.test(careersSource), "Closed thesis positions must not be advertised");
 for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
