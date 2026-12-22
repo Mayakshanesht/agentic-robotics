@@ -14,8 +14,8 @@ export function publicAnswer(question: string): string {
   if (/\b(dataset|training|model)\b/.test(text) && !/\bsynthetic\b|contact[- ]rich/.test(text)) {
     return confidentialAnswer;
   }
-  if (/\b(career|careers|job|jobs|thesis|theses|apply|application|deadline|hiring)\b/.test(text)) {
-    return "Explore our engineering roles and three external master's thesis opportunities in Aachen at /careers. Thesis applications close 30 October 2026, with university registration planned for November 2026.";
+  if (/\b(career|careers|job|jobs|thesis|theses|apply|application|deadline|hiring|intern|interns|internship|internships|praktikum|pflichtpraktikum)\b/.test(text)) {
+    return "We are hiring three mandatory interns (Pflichtpraktikum) for 3D computer vision, agentic AI, foundation models and compute, and hardware deployment. The internships are unpaid and on-site in Aachen. See all open roles at /careers.";
   }
   if (/\bsynthetic\b|contact[- ]rich/.test(text)) {
     return "Our synthetic contact-rich data offering supports learning and evaluating robots interacting with objects: grasping, handling, placing and assembling, including task variations. Explore the public offering at /platform.";

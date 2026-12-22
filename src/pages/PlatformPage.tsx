@@ -6,6 +6,8 @@ import { DigitalTwin } from "@/components/site/DigitalTwin";
 import { ContactRich } from "@/components/site/ContactRich";
 import { VideoBlock } from "@/components/site/VideoBlock";
 import { SelfImproving } from "@/components/site/SelfImproving";
+import { Benefits } from "@/components/site/Benefits";
+import { Proof } from "@/components/site/Proof";
 import { Robots } from "@/components/site/Robots";
 import { FinalCta } from "@/components/site/FinalCta";
 import { WebAppPreview } from "@/components/site/anim/WebAppPreview";
@@ -33,6 +35,7 @@ export default function PlatformPage() {
       </PageHero>
 
       <PlatformSteps link={false} />
+      <Benefits />
       <DigitalTwin />
       <ContactRich />
       <VideoBlock
@@ -52,6 +55,7 @@ export default function PlatformPage() {
         tone="white"
       />
       <SelfImproving />
+      <Proof />
       <Robots />
       <FinalCta />
     </PageShell>

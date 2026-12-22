@@ -2,8 +2,11 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "https://not-configured.invalid";
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "not-configured";
+
+// createClient throws without a URL, which would blank the whole site. With these
+// fallbacks only the forms are affected, and they offer email instead.
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";

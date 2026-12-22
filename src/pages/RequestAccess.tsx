@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { supabase } from "@/integrations/supabase/client";
+import { submitForm } from "@/lib/forms";
 import { useToast } from "@/hooks/use-toast";
 import { GdprConsent } from "@/components/GdprConsent";
 
@@ -45,29 +45,19 @@ const RequestAccess = () => {
       return;
     }
     setIsLoading(true);
-    try {
-      const { error } = await supabase.from("beta_access_requests").insert({
+    const sent = await submitForm(
+      "beta_access_requests",
+      {
         full_name: data.full_name,
         email: data.email,
         company: data.company || null,
         role: data.role || null,
         use_case: data.use_case || null,
-      });
-
-      if (error) throw error;
-
-      // Notifications are sent by authenticated server-side webhooks.
-
-      setIsSubmitted(true);
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to submit request. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+      },
+      `Early access - ${data.full_name}`,
+    );
+    setIsLoading(false);
+    if (sent) setIsSubmitted(true);
   };
 
   return (

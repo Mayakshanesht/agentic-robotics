@@ -3,14 +3,10 @@ import { useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { Hero } from "@/components/site/Hero";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
+import { Offers } from "@/components/site/Offers";
+import { RealLab } from "@/components/site/RealLab";
 import { LearnStory } from "@/components/site/LearnStory";
-import { PlatformSteps } from "@/components/site/PlatformSteps";
-import { FlexibleParts } from "@/components/site/FlexibleParts";
-import { Proof } from "@/components/site/Proof";
-import { Robots } from "@/components/site/Robots";
-import { TwoPaths } from "@/components/site/TwoPaths";
 import { Traction } from "@/components/site/Traction";
-import { LatestPosts } from "@/components/site/LatestPosts";
 import { InvestorBand } from "@/components/site/InvestorBand";
 import { FinalCta } from "@/components/site/FinalCta";
 import { FaqWidget } from "@/components/FaqWidget";
@@ -32,15 +28,11 @@ const Index = () => {
     >
       <Hero />
       <LogoMarquee />
+      <Offers />
       <LearnStory />
-      <PlatformSteps />
-      <FlexibleParts />
-      <Proof />
-      <Robots />
-      <TwoPaths />
+      <RealLab photosOnly />
       <Traction />
       <InvestorBand />
-      <LatestPosts />
       <FinalCta />
       <FaqWidget />
     </PageShell>

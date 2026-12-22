@@ -26,6 +26,7 @@ export function Clip({
   alt,
   kind,
   aspect = "aspect-video",
+  position = "object-center",
   controls = true,
   className = "",
 }: {
@@ -34,6 +35,8 @@ export function Clip({
   alt: string;
   kind: ClipKind;
   aspect?: string;
+  /** Which part of the frame to keep when it is cropped, e.g. "object-top". */
+  position?: string;
   controls?: boolean;
   className?: string;
 }) {
@@ -67,7 +70,7 @@ export function Clip({
           playsInline
           preload="none"
           aria-label={alt}
-          className={`${aspect} w-full object-cover`}
+          className={`${aspect} ${position} w-full object-cover`}
         />
       </div>
       <KindBadge kind={kind} className="mt-4" />

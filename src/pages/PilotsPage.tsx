@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { FadeUp, Kicker } from "@/components/site/ui";
 import { Traction } from "@/components/site/Traction";
-import { TwoPaths } from "@/components/site/TwoPaths";
+import { Offers } from "@/components/site/Offers";
 import { PilotToSelfServe } from "@/components/site/PilotToSelfServe";
 import { BOOK_A_PILOT_PATH, CONTACT_EMAIL } from "@/data/company";
 
@@ -46,7 +46,7 @@ export default function PilotsPage() {
       </section>
 
       <PilotToSelfServe />
-      <TwoPaths />
+      <Offers />
       <Traction />
 
     </PageShell>

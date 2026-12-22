@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { Loader2, Send, CheckCircle2, X, Mail } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { submitForm } from "@/lib/forms";
 import { toast } from "sonner";
 import { GdprConsent } from "@/components/GdprConsent";
 import { THESIS_CONTACT_EMAIL, thesisDates } from "@/data/theses";
@@ -119,18 +119,11 @@ export function JobApplicationDialog({ role, open, onClose, variant = "job" }: P
       return;
     }
     setLoading(true);
-    try {
-      const application = { role, ...result.data };
-      const { error } = await supabase.from("job_applications").insert(application);
-      if (error) throw error;
-      // Notifications are sent by authenticated server-side webhooks.
-      setDone(true);
-      toast.success("Application submitted. Thank you!");
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Failed to submit");
-    } finally {
-      setLoading(false);
-    }
+    const sent = await submitForm("job_applications", { role, ...result.data }, `Application: ${role}`);
+    setLoading(false);
+    if (!sent) return;
+    setDone(true);
+    toast.success("Application submitted. Thank you!");
   };
 
   const documentsMailto = `mailto:${THESIS_CONTACT_EMAIL}?subject=${encodeURIComponent(
@@ -179,14 +172,14 @@ export function JobApplicationDialog({ role, open, onClose, variant = "job" }: P
           </div>
         ) : (
           <>
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-blue mb-2">
+            <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary mb-2">
               {isThesis ? "Apply · Master's thesis" : "Apply"}
             </div>
             <h3 className="font-display font-bold text-2xl mb-1">{role}</h3>
             <p className="text-sm text-muted-foreground mb-6">
               {isThesis
                 ? `External master's thesis · ${thesisDates.start} - ${thesisDates.end} · Aachen`
-                : "Aachen, Germany · Full-time"}
+                : "Aachen, Germany"}
             </p>
 
             <form onSubmit={submit} className="space-y-4">
@@ -297,7 +290,7 @@ export function JobApplicationDialog({ role, open, onClose, variant = "job" }: P
 function Field({ label, className = "", children }: { label: string; className?: string; children: React.ReactNode }) {
   return (
     <label className={`block ${className}`}>
-      <span className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1.5">{label}</span>
+      <span className="block text-sm font-medium text-[#13233B] mb-1.5">{label}</span>
       {children}
     </label>
   );

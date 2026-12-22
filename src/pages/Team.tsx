@@ -5,7 +5,7 @@ import {
   GraduationCap, Mail, Building2, MapPin, Award, Briefcase, ArrowRight, Linkedin,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { PageHero } from "@/components/site/PageHero";
 import mayurImg from "@/assets/mayur.png";
 import madhavaImg from "@/assets/madhava.png";
 
@@ -51,6 +51,22 @@ const team: Member[] = [
       "Deformable simulation, locomotion and reinforcement learning, sim-to-real. Builds and runs our hardware lab. M.Sc. RWTH Aachen.",
     expertise: ["Simulation", "Reinforcement learning", "Sim-to-real", "Hardware lab"],
   },
+  {
+    name: "Doniyor Tropmann",
+    role: "Web Development & Cloud Infrastructure",
+    image: null,
+    linkedin: null,
+    description: "Works on our web platform and the cloud infrastructure behind it.",
+    expertise: ["Web development", "Cloud infrastructure"],
+  },
+  {
+    name: "Shrutika Thange",
+    role: "Business Development & Finance",
+    image: null,
+    linkedin: null,
+    description: "Works on business development and finance.",
+    expertise: ["Business development", "Finance"],
+  },
 ];
 
 const advisor = {
@@ -73,35 +89,21 @@ export default function Team() {
   return (
     <PageShell
       title="Team - CloudBee Robotics"
-      description="Meet the CloudBee Robotics founding team and academic mentor - robotics engineers from RWTH Aachen, Germany."
+      description="Meet the CloudBee Robotics team and academic mentor in Aachen, Germany."
       path="/team"
     >
-      <section className="relative pt-32 lg:pt-40 pb-16 bg-hero-gradient overflow-hidden">
-        <HeroBackdrop accent="blue" />
-        <div className="section-container relative z-10 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-blue mb-4">Team</div>
-            <h1 className="font-display font-bold text-4xl lg:text-6xl leading-tight mb-5">
-              The engineers <span className="text-gradient-blue">building the layer.</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
-              Robotics engineers and simulation specialists shipping the autonomous OS for embodied AI - out of RWTH Aachen, Germany.
-            </p>
-            <div className="flex flex-wrap gap-4 mt-6 text-xs font-mono text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5"><MapPin size={12} /> Aachen, Germany</span>
-              <span className="inline-flex items-center gap-1.5"><Building2 size={12} /> Collective Incubator</span>
-              <span className="inline-flex items-center gap-1.5"><GraduationCap size={12} /> RWTH Aachen</span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        kicker="Team"
+        title="The people behind the robots."
+        body="Robotics, simulation, software and business, working side by side in Aachen, Germany."
+      />
 
       {/* Founders */}
       <section className="section-spacing border-t border-border">
         <div className="section-container">
           <div className="max-w-3xl mb-12">
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-green mb-3">Team</div>
-            <h2 className="font-display font-bold text-3xl lg:text-4xl">Built by engineers who ship systems.</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary mb-4">Team</div>
+            <h2 className="text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">A small team that builds and tests on real robots.</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -127,7 +129,7 @@ export default function Team() {
                   <div className="min-w-0">
                     <h3 className="font-display font-bold text-xl text-foreground">{m.name}</h3>
                     <div className="text-sm text-accent-blue font-medium mb-3">{m.role}</div>
-                    <div className="flex flex-col gap-1.5 text-xs font-mono">
+                    <div className="flex flex-col gap-1.5 text-xs">
                       {m.email && (
                         <a href={`mailto:${m.email}`} className="inline-flex items-center gap-2 text-accent-green hover:text-accent-blue transition-colors break-all">
                           <Mail size={12} /> {m.email}
@@ -144,7 +146,7 @@ export default function Team() {
                 <p className="text-sm text-muted-foreground leading-relaxed mb-5">{m.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {m.expertise.map((f) => (
-                    <span key={f} className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full border border-border bg-surface text-muted-foreground">
+                    <span key={f} className="text-xs font-medium px-2.5 py-1 rounded-full border border-border bg-surface text-muted-foreground">
                       {f}
                     </span>
                   ))}
@@ -180,8 +182,8 @@ export default function Team() {
       <section className="section-spacing border-t border-border bg-surface/30">
         <div className="section-container">
           <div className="max-w-3xl mb-10">
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-blue mb-3">Academic Mentor</div>
-            <h2 className="font-display font-bold text-3xl lg:text-4xl">World-class research backing.</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary mb-4">Academic Mentor</div>
+            <h2 className="text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">World-class research backing.</h2>
           </div>
           <div className="glass-card p-7 max-w-3xl grid sm:grid-cols-[160px_1fr] gap-6 items-start">
             <div className="aspect-square w-full rounded-2xl overflow-hidden border border-accent-blue/30">
@@ -191,7 +193,7 @@ export default function Team() {
               <h3 className="font-display font-bold text-xl text-foreground mb-1">{advisor.name}</h3>
               <div className="text-sm text-accent-blue font-medium mb-3">{advisor.role}</div>
               <p className="text-sm text-muted-foreground leading-relaxed mb-4">{advisor.description}</p>
-              <div className="text-xs font-mono text-muted-foreground/80 pt-3 border-t border-border">{advisor.affiliation}</div>
+              <div className="text-xs text-muted-foreground/80 pt-3 border-t border-border">{advisor.affiliation}</div>
               <div className="flex flex-wrap items-center gap-4 mt-3">
                 <a
                   href={advisor.linkedin}
@@ -218,11 +220,11 @@ export default function Team() {
       {/* Credentials */}
       <section className="section-spacing border-t border-border">
         <div className="section-container">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-green mb-3">Validation</div>
-            <h2 className="font-display font-bold text-3xl lg:text-4xl">Institutionally backed.</h2>
+          <div className="max-w-3xl mb-10">
+            <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary mb-4">Validation</div>
+            <h2 className="text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">Institutionally backed.</h2>
           </div>
-          <div className="grid sm:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          <div className="grid sm:grid-cols-3 gap-4">
             {credentials.map((v, i) => {
               const Icon = v.icon;
               return (

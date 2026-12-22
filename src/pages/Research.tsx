@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap, Award, Beaker, Building2, Briefcase, CheckCircle2, Cpu } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { PageHero } from "@/components/site/PageHero";
 import { EventGallery } from "@/components/site/EventGallery";
 import { FundingStrip } from "@/components/site/FundingStrip";
 
@@ -21,22 +21,15 @@ export default function Research() {
       description="Grounded in science. Validated in the field. An RWTH Aachen spin-off backed by the EXIST grant, a WestAI compute grant and the Collective Incubator, with pilots running at industrial companies."
       path="/research"
     >
-      <section className="relative pt-32 lg:pt-40 pb-16 bg-hero-gradient overflow-hidden">
-        <HeroBackdrop accent="green" />
-        <div className="section-container relative z-10 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-green mb-4">Research & Traction</div>
-            <h1 className="font-display font-bold text-4xl lg:text-6xl leading-tight mb-5">
-              Grounded in <span className="text-gradient-blue">Science.</span> <br />
-              Validated in the <span className="text-gradient-green">Field.</span>
-            </h1>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        kicker="Research and backing"
+        title="Rooted in Aachen research."
+        body="An RWTH Aachen spin-off, supported by public grants and tested in our own lab."
+      />
 
       <section className="section-spacing border-t border-border">
         <div className="section-container">
-          <div className="grid md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-5">
             {credibility.map((c, i) => {
               const Icon = c.icon;
               return (
@@ -86,7 +79,7 @@ export default function Research() {
 
           {/* Pilots Underway */}
           <div className="max-w-3xl mx-auto mt-16 glass-card p-8 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full border border-accent-green/30 bg-accent-green/10 text-xs font-mono text-accent-green">
+            <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full border border-accent-green/30 bg-accent-green/10 text-xs text-accent-green">
               <CheckCircle2 size={12} /> Pilots Underway
             </div>
             <h3 className="font-display font-bold text-2xl mb-3">Become a Pilot Partner</h3>

@@ -18,7 +18,7 @@ export default function Privacy() {
             <Section title="1. What we collect">
               <p>
                 When you use a form on this site (contact enquiry, beta / access request,
-                job or thesis application), we collect the information you
+                job application), we collect the information you
                 voluntarily provide: name, email address, company, message text, and — for
                 job applications — additional details such as LinkedIn or portfolio links
                 and a cover letter.
@@ -52,7 +52,7 @@ export default function Privacy() {
             <Section title="4. Retention">
               <p>
                 Contact enquiries and access requests are kept for up to 24 months from your
-                last interaction with us. Job / thesis applications are kept for up to 6
+                last interaction with us. Job applications are kept for up to 6
                 months after the hiring decision, unless you consent to a longer talent-pool
                 retention.
               </p>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { submitForm } from "@/lib/forms";
 import { GdprConsent } from "@/components/GdprConsent";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
 
@@ -45,24 +45,21 @@ function Waitlist() {
       return;
     }
     setLoading(true);
-    try {
-      const d = parsed.data;
-      // Reuses the existing beta-access table, so waitlist signups appear in /admin.
-      const { error } = await supabase.from("beta_access_requests").insert({
+    const d = parsed.data;
+    // Reuses the existing beta-access table, so waitlist signups appear in /admin.
+    const sent = await submitForm(
+      "beta_access_requests",
+      {
         full_name: d.company || "Waitlist subscriber",
         email: d.email,
         company: d.company || null,
         role: `Waitlist · robot type: ${d.robot_type}`,
         use_case: d.task || null,
-      });
-      if (error) throw error;
-      // Notifications are sent by authenticated server-side webhooks.
-      setDone(true);
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Could not submit, please try again");
-    } finally {
-      setLoading(false);
-    }
+      },
+      "Platform waitlist",
+    );
+    setLoading(false);
+    if (sent) setDone(true);
   };
 
   if (done) {

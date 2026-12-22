@@ -190,6 +190,36 @@
       "path": "media/learn-4-test.mp4",
       "sha256": "4a889b7446a6ad3db587d6ffbe95b430ea5f558d8ff0984d80d6c1ddc0140628",
       "kind": "video"
+    },
+    {
+      "path": "media/teleop-hands.mp4",
+      "sha256": "74a61e5884b7e76b872fd4ebec4763a2da7a1f237d1d6c33d09ea0aa0f9f4162",
+      "kind": "video"
+    },
+    {
+      "path": "media/teleop-hands-poster.jpg",
+      "sha256": "7bfb8a801462a5585d312c3fe5e5e7759a479a17ccb40c18cb3a345e0e7700bd",
+      "kind": "poster"
+    },
+    {
+      "path": "media/lab-hands.jpg",
+      "sha256": "ed5f31e6e0a7f9b445d7e5ffebb820f197512d2c2155429ec7d4448b62f27d9e",
+      "kind": "photo"
+    },
+    {
+      "path": "media/lab-bench.jpg",
+      "sha256": "506d4ef305cb4405777830896f04a98ec7f6b6d49e8320f1b9195a31304701a3",
+      "kind": "photo"
+    },
+    {
+      "path": "media/lab-room.jpg",
+      "sha256": "4da83226108cecd0ceff1affd747580589c5714817b2860daa65cea1ced9ea9e",
+      "kind": "photo"
+    },
+    {
+      "path": "media/lab-wide.jpg",
+      "sha256": "b7d15715104f465f1f470774fc4e8b83c0aff7b4ef0309b7e6753f78405d5610",
+      "kind": "photo"
     }
   ]
 }

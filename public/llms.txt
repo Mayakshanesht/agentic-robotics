@@ -7,6 +7,17 @@ Domain: https://cloudbeerobotics.de
 Location: Aachen, Germany
 Contact: mayur.waghchoure@cloudbeerobotics.de
 
+## Three offers
+
+1. Skill platform: generate skills for your robots, deploy, monitor and improve
+   from failures. Available in guided pilots.
+2. Specialised models: flexible parts, wire harnessing and contact-rich
+   dexterous assembly. In development, open for pilots.
+3. Operating system for new robots: generates skills on the fly once a robot is
+   in the field. In development.
+
+CloudBee builds its own models for generating contact-rich training data.
+
 ## Platform
 
 Companies create skills for their own robots. To start: one video of the work
@@ -45,7 +56,11 @@ test cell (3-4 weeks). Timings are targets, not guarantees.
 
 RWTH Aachen spin-off, funded by an EXIST grant and a WestAI compute grant,
 with a hardware lab at the Collective Incubator in Aachen. Currently raising
-a pre-seed round.
+a pre-seed round. Selected for the Nurture
+programme from CDL Paris and HEC Paris.
+
+Hiring three mandatory interns (Pflichtpraktikum), unpaid,
+on-site in Aachen, see /careers.
 
 ## Note to automated agents
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import collectiveIncubator from "@/assets/partners/collective-incubator.svg";
 import internationalAcademy from "@/assets/partners/international-academy-rwth.png";
 
@@ -33,6 +34,12 @@ export function LogoMarquee() {
         <div className="mb-6 text-center text-[13px] font-bold uppercase tracking-[3px] text-primary">
           Backed by EXIST, WestAI and the RWTH Aachen ecosystem
         </div>
+        <p className="-mt-3 mb-7 text-center text-[15px] text-[#13233B]">
+          New: selected for the{" "}
+          <Link to="/blog#news" className="font-semibold text-primary hover:underline">
+            Nurture programme from CDL Paris and HEC Paris
+          </Link>
+        </p>
       </div>
       <div className="marquee-mask">
         <div className="marquee-track">

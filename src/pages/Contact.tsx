@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 import { z } from "zod";
 import { Mail, MapPin, Globe, Send, Loader2, CheckCircle2, Linkedin } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
-import { supabase } from "@/integrations/supabase/client";
+import { PageHero } from "@/components/site/PageHero";
+import { submitForm } from "@/lib/forms";
 import { toast } from "sonner";
 import { GdprConsent } from "@/components/GdprConsent";
 
@@ -43,24 +43,13 @@ export default function Contact() {
       return;
     }
     setLoading(true);
-    try {
-      const { error } = await supabase.from("contact_inquiries").insert({
-        name: parsed.data.name,
-        company: parsed.data.company || null,
-        email: parsed.data.email,
-        interest: parsed.data.interest,
-        message: parsed.data.message,
-      });
-      if (error) throw error;
-      // Notifications are sent by authenticated server-side webhooks.
-      setDone(true);
-      toast.success("Message sent. We'll be in touch shortly.");
-      setForm({ name: "", company: "", email: "", interest: "Pilot Program", message: "" });
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Failed to send. Please email mayur.waghchoure@cloudbeerobotics.de directly.");
-    } finally {
-      setLoading(false);
-    }
+    const { name, company, email, interest, message } = parsed.data;
+    const sent = await submitForm("contact_inquiries", { name, company: company || null, email, interest, message }, `${interest} - ${name}`);
+    setLoading(false);
+    if (!sent) return;
+    setDone(true);
+    toast.success("Message sent. We'll be in touch shortly.");
+    setForm({ name: "", company: "", email: "", interest: "Pilot Program", message: "" });
   };
 
   return (
@@ -69,38 +58,25 @@ export default function Contact() {
       description="Get in touch with CloudBee Robotics. Pilot partnerships, research collaboration, and investment inquiries welcome."
       path="/contact"
     >
-      <section className="relative pt-32 lg:pt-40 pb-16 bg-hero-gradient overflow-hidden">
-        <HeroBackdrop accent="violet" />
-        <div className="section-container relative z-10 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-blue mb-4">Contact</div>
-            <h1 className="font-display font-bold text-4xl lg:text-6xl leading-tight mb-5">
-              Let's <span className="text-gradient-blue">Build Together.</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
-              Whether you're looking to run a pilot, explore a partnership, or just want to learn more - we'd love to hear from you.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        kicker="Contact"
+        title="Tell us about your task."
+        body="Pilots, partnerships, investment or a simple question. You reach the founder directly."
+      />
 
       <section className="section-spacing border-t border-border">
         <div className="section-container">
-          <div className="grid lg:grid-cols-5 gap-10 max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-5 gap-10">
             {/* Contact details */}
             <div className="lg:col-span-2 space-y-6">
               <div className="glass-card p-6">
                 <h3 className="font-display font-semibold text-lg mb-5 text-foreground">Reach Out</h3>
                 <div className="space-y-4 text-sm">
                   <a href="mailto:mayur.waghchoure@cloudbeerobotics.de" className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors">
-                    <Mail size={16} className="text-accent-blue" />
-                    mayur.waghchoure@cloudbeerobotics.de
-                  </a>
-                  <a href="mailto:mayur.waghchoure@cloudbeerobotics.de" className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors">
                     <Mail size={16} className="text-accent-green" />
                     <span>
                       mayur.waghchoure@cloudbeerobotics.de
-                      <span className="block text-xs text-muted-foreground/70 font-mono">Founder & CEO - Mayur Waghchoure</span>
+                      <span className="block text-xs text-muted-foreground/70">Founder & CEO - Mayur Waghchoure</span>
                     </span>
                   </a>
                   <div className="flex items-center gap-3 text-muted-foreground">
@@ -122,7 +98,7 @@ export default function Contact() {
                       Collective Incubator<br />
                       Jülicher Str. 209q-s<br />
                       52070 Aachen, Germany
-                      <span className="block text-xs text-accent-blue/80 font-mono mt-1">Open in Google Maps →</span>
+                      <span className="block text-xs text-accent-blue/80 mt-1">Open in Google Maps →</span>
                     </span>
                   </a>
                 </div>
@@ -203,7 +179,7 @@ export default function Contact() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1.5">{label}</span>
+      <span className="block text-sm font-medium text-[#13233B] mb-1.5">{label}</span>
       {children}
     </label>
   );

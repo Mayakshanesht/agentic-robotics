@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Calendar, ArrowRight, ExternalLink } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { PageHero } from "@/components/site/PageHero";
 import { blogPosts as staticPosts, news } from "@/data/blog";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -11,6 +11,13 @@ type Post = { slug: string; title: string; excerpt: string; date: string; catego
 
 export default function Blog() {
   const [posts, setPosts] = useState<Post[]>(staticPosts);
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash !== "#news") return;
+    const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ block: "start" }), 50);
+    return () => clearTimeout(t);
+  }, [hash]);
 
   useEffect(() => {
     (async () => {
@@ -39,27 +46,18 @@ export default function Blog() {
       description="Technical insights, research updates, and milestones from CloudBee Robotics."
       path="/blog"
     >
-      <section className="relative pt-32 lg:pt-40 pb-16 bg-hero-gradient overflow-hidden">
-        <HeroBackdrop accent="blue" />
-        <div className="section-container relative z-10 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-blue mb-4">Blog & News</div>
-            <h1 className="font-display font-bold text-4xl lg:text-6xl leading-tight mb-5">
-              Notes from the <span className="text-gradient-blue">frontier.</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
-              Technical insights, research updates, and milestones from CloudBee Robotics.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        kicker="Blog and news"
+        title="News and technical notes."
+        body="What we are building, what we are learning, and company announcements."
+      />
 
       {/* Blog Posts */}
       <section className="section-spacing border-t border-border">
         <div className="section-container">
           <div className="flex items-baseline justify-between mb-10">
             <h2 className="font-display font-bold text-2xl lg:text-3xl">Blog</h2>
-            <span className="text-xs font-mono text-muted-foreground">{posts.length} posts</span>
+            <span className="text-xs text-muted-foreground">{posts.length} posts</span>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -72,7 +70,7 @@ export default function Blog() {
                 transition={{ delay: i * 0.08, duration: 0.5 }}
               >
                 <Link to={post.slug} className="block glass-card p-6 h-full group">
-                  <div className="text-xs font-mono uppercase tracking-wider text-accent-blue mb-3">
+                  <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary mb-4">
                     {post.category}
                   </div>
                   <h3 className="font-display font-semibold text-lg mb-3 text-foreground group-hover:text-accent-blue transition-colors">
@@ -93,11 +91,11 @@ export default function Blog() {
       </section>
 
       {/* News */}
-      <section className="section-spacing border-t border-border bg-surface/30">
+      <section id="news" className="scroll-mt-16 section-spacing border-t border-border bg-surface/30">
         <div className="section-container">
           <div className="flex items-baseline justify-between mb-10">
             <h2 className="font-display font-bold text-2xl lg:text-3xl">Announcements</h2>
-            <span className="text-xs font-mono text-muted-foreground">{news.length} updates</span>
+            <span className="text-xs text-muted-foreground">{news.length} updates</span>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
@@ -119,7 +117,7 @@ export default function Blog() {
                     <div className="w-11 h-11 rounded-lg bg-accent-blue/10 text-accent-blue flex items-center justify-center">
                       <Icon size={20} />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded-full border border-accent-green/30 bg-accent-green/10 text-accent-green">
+                    <span className="text-xs font-medium px-2 py-1 rounded-full border border-accent-green/30 bg-accent-green/10 text-accent-green">
                       {item.highlight}
                     </span>
                   </div>

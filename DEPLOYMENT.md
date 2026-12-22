@@ -19,11 +19,10 @@ secrets only in Supabase Edge secrets and private webhook configuration.
    `npm run check:public`, and output directory `dist` from `vercel.json`.
 2. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel.
    These values are browser-visible; use a publishable/anon key only.
-3. Deploy and check public routes, the careers deadline, social preview image,
+3. Deploy and check public routes, social preview image,
    contact forms and the configured security response headers.
 4. The original pages and original demonstration videos are restored at the
-   owner's request. Check that media loads from its original URL and that the
-   careers deadline is 30 October 2026. Existing search caches, old deploy URLs
+   owner's request. Check that media loads from its original URL. Existing search caches, old deploy URLs
    and repository forks are separate from the current publication tree.
 
 The build fails if unregistered media, private setup files or secret-shaped
@@ -35,7 +34,30 @@ Publish only `dist`; do not serve the repository root.
 Vercel configuration reference:
 https://vercel.com/docs/project-configuration/vercel-json
 
-## Supabase database and authentication
+## New Supabase project (replaces the one that came with Lovable)
+
+The previous project no longer resolves. To set up one the company owns:
+
+1. Create an account and project at https://supabase.com, region Frankfurt (EU).
+2. SQL Editor: paste `supabase/new-project.sql` and run it once. It creates all
+   tables, access rules, field limits and the repeat-submission limit.
+3. Authentication > Users: add your own admin user with a new, unique password.
+   Then turn off public sign-ups.
+4. SQL Editor, with the user's ID from step 3:
+   `INSERT INTO public.user_roles (user_id, role) VALUES ('<user id>', 'admin');`
+5. Vercel > Settings > Environment Variables: set `VITE_SUPABASE_URL` and
+   `VITE_SUPABASE_PUBLISHABLE_KEY` (the publishable key, never the secret key),
+   then redeploy.
+6. Send one test through the contact form and check it appears at /admin.
+
+Email alerts are optional and described under "Protected notifications". Until
+they are set up, read new entries at /admin. If the database is unreachable, the
+forms offer visitors a pre-filled email instead.
+
+Do not also run `supabase db push` on a project set up this way: the file
+already contains every migration.
+
+## Existing Supabase project: security migrations
 
 Apply the three `20261008` security migrations in order using your normal migration
 workflow. For an existing linked project, review the planned changes before

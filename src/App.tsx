@@ -13,7 +13,6 @@ import InvestorsPage from "./pages/InvestorsPage";
 import Research from "./pages/Research";
 import Team from "./pages/Team";
 import Careers from "./pages/Careers";
-import ThesisDetail from "./pages/ThesisDetail";
 import Contact from "./pages/Contact";
 import Impressum from "./pages/Impressum";
 import Privacy from "./pages/Privacy";
@@ -51,7 +50,7 @@ const App = () => (
           <Route path="/research" element={<Research />} />
           <Route path="/team" element={<Team />} />
           <Route path="/careers" element={<Careers />} />
-          <Route path="/careers/:slug" element={<ThesisDetail />} />
+          <Route path="/careers/:slug" element={<Navigate to="/careers" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/impressum" element={<Impressum />} />
           <Route path="/privacy" element={<Privacy />} />

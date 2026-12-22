@@ -1,133 +1,225 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FileText, Hand, Video } from "lucide-react";
-import { BOOK_A_PILOT } from "@/components/Navbar";
-import { Kicker } from "@/components/site/ui";
-import { KindBadge, type ClipKind } from "@/components/site/Clip";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { FLEXIBLE_PARTS_CONTACT } from "@/components/site/FlexibleParts";
+import { KindBadge } from "@/components/site/Clip";
 import { secondaryButton } from "@/components/site/PageHero";
+import { BOOK_A_PILOT_PATH } from "@/data/company";
 
-type Stage = { tab: string; caption: string; src: string; poster: string; kind: ClipKind };
+type Slide = {
+  tab: string;
+  title: [string, string];
+  body: string;
+  cta: { label: string; to: string };
+  more: { label: string; to: string };
+  /** Omit for a still photo. */
+  clip?: string;
+  poster: string;
+  position: string;
+  /** Large screens: where the footage starts and how it fades into the page. */
+  frame: string;
+  kind?: "real";
+  caption: string;
+  alt: string;
+};
 
-/** Real hardware first, then how a skill gets there. */
-const stages: Stage[] = [
-  { tab: "Real arms", caption: "Three arms pass a screwdriver along and box it", src: "/videos/robot-demo.mp4", poster: "/media/robot-demo-poster.jpg", kind: "real" },
-  { tab: "Your cell", caption: "One video becomes a virtual twin of the cell", src: "/media/twin-room.mp4", poster: "/media/twin-room-poster.jpg", kind: "sim" },
-  { tab: "Practice", caption: "One task, practised in many generated situations", src: "/media/dataset-generation.mp4", poster: "/media/dataset-generation-poster.jpg", kind: "sim" },
-  { tab: "Humanoid", caption: "A humanoid walks to the bench and picks up a tool", src: "/media/g1-walk-hero.mp4", poster: "/media/g1-walk-hero-poster.jpg", kind: "sim" },
+const FADE_WIDE =
+  "lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.1)_16%,rgba(0,0,0,0.55)_34%,black_50%)]";
+const FADE_SHORT =
+  "lg:left-[24%] lg:w-[76%] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.6)_14%,black_28%)]";
+
+/** One slide per offer. All footage is our own hardware. */
+const slides: Slide[] = [
+  {
+    tab: "Skill platform",
+    title: ["Build robots that", "improve themselves."],
+    body: "Generate skills for your robots, deploy them, monitor them and improve them when they fail.",
+    cta: { label: "Start with one task", to: BOOK_A_PILOT_PATH },
+    more: { label: "See the platform", to: "/platform" },
+    clip: "/media/learn-1-show.mp4",
+    poster: "/media/learn-1-show-poster.jpg",
+    position: "object-[22%_50%]",
+    frame: FADE_WIDE,
+    kind: "real",
+    caption: "Guided by a person",
+    alt: "A two-armed robot with dexterous hands grasps a steel bottle in our lab, guided by a person",
+  },
+  {
+    tab: "Flexible parts",
+    title: ["Models made for", "parts that bend."],
+    body: "For wire harnesses, flexible parts and delicate assembly in automotive and manufacturing. In development, open for pilots.",
+    cta: { label: "Tell us about your part", to: FLEXIBLE_PARTS_CONTACT },
+    more: { label: "How it works", to: "/flexible-parts" },
+    clip: "/media/teleop-hands.mp4",
+    poster: "/media/teleop-hands-poster.jpg",
+    position: "object-[50%_50%] lg:object-[4%_50%]",
+    frame: FADE_SHORT,
+    kind: "real",
+    caption: "Following a person",
+    alt: "A robot with two dexterous hands follows the arm and hand movements of a person wearing a headset",
+  },
+  {
+    tab: "New robots",
+    title: ["New robots that", "learn in the field."],
+    body: "An operating system that lets new robots generate skills on the fly, then monitors and improves them. In development.",
+    cta: { label: "Talk to us", to: "/contact?interest=Partnership" },
+    more: { label: "For investors", to: "/investors" },
+    poster: "/media/lab-wide.jpg",
+    position: "object-[20%_50%]",
+    frame: FADE_SHORT,
+    caption: "Our lab in Aachen",
+    alt: "Our lab in Aachen with robot arms on a bench and a workstation",
+  },
 ];
 
-const inputs = [
-  { icon: Video, label: "One video of your work cell" },
-  { icon: FileText, label: "A task description" },
-  { icon: Hand, label: "Or a couple of demonstrations" },
-];
-
-const STAGE_MS = 8000;
+const SLIDE_MS = 8000;
 
 export function Hero() {
   const reduce = useReducedMotion();
   const [idx, setIdx] = useState(0);
-  const [held, setHeld] = useState(false);
-  const stage = stages[idx];
+  const [paused, setPaused] = useState(false);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
+  const running = !paused && !reduce;
+
+  const go = (i: number) => setIdx((i + slides.length) % slides.length);
 
   useEffect(() => {
-    if (reduce || held) return;
-    const t = setTimeout(() => setIdx((i) => (i + 1) % stages.length), STAGE_MS);
+    if (!running) return;
+    const t = setTimeout(() => setIdx((i) => (i + 1) % slides.length), SLIDE_MS);
     return () => clearTimeout(t);
-  }, [idx, held, reduce]);
+  }, [idx, running]);
+
+  // Load the current clip and the next one, never all of them up front.
+  useEffect(() => {
+    setSeen((s) => new Set([...s, idx, (idx + 1) % slides.length]));
+  }, [idx]);
+
+  useEffect(() => {
+    videos.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === idx && running) void v.play().catch(() => {});
+      else v.pause();
+    });
+  }, [idx, running, seen]);
 
   return (
-    <section className="bg-hero-gradient pt-28 lg:pt-32">
-      <div className="section-container grid items-center gap-12 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <Kicker>The agentic physical AI platform</Kicker>
-          <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.04] tracking-[-1.5px] sm:text-5xl lg:text-[3.6rem]">
-            Build robots that <span className="text-primary">improve themselves.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#13233B]">
-            Create dexterous skills for your own robots, powered by contact-rich synthetic data. For automotive and
-            manufacturing teams.
-          </p>
+    <section
+      aria-roledescription="carousel"
+      aria-label="What CloudBee Robotics offers"
+      className="relative overflow-hidden border-b border-border bg-white pt-16 lg:pt-20"
+    >
+      {/* Footage: full width on phones, fading into the page from the right on larger screens. */}
+      <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:top-20 lg:aspect-auto lg:w-[66%]">
+        {slides.map((s, i) => {
+          const look = `absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${s.position} ${s.frame} ${i === idx ? "opacity-100" : "opacity-0"}`;
+          if (!s.clip) return <img key={s.poster} src={seen.has(i) ? s.poster : undefined} alt={s.alt} aria-hidden={i !== idx} className={look} />;
+          return (
+          <video
+            key={s.clip}
+            ref={(el) => {
+              videos.current[i] = el;
+            }}
+            src={seen.has(i) ? s.clip : undefined}
+            poster={seen.has(i) ? s.poster : undefined}
+            muted
+            loop
+            playsInline
+            preload={i === 0 ? "auto" : "metadata"}
+            aria-label={s.alt}
+            aria-hidden={i !== idx}
+            className={look}
+          />
+          );
+        })}
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent lg:hidden" />
+      </div>
 
-          <div className="mt-8 max-w-xl">
-            <div className="text-sm font-semibold text-foreground">All you need to start</div>
-            <ul className="mt-3 grid gap-2.5 sm:grid-cols-3">
-              {inputs.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-3 rounded-xl border border-border bg-white p-3.5 text-sm font-medium leading-snug text-[#13233B] sm:flex-col sm:items-start">
-                  <Icon size={18} className="shrink-0 text-primary" />
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div className="section-container relative flex flex-col lg:min-h-[min(760px,calc(100vh-5rem))]">
+        <div className="grid flex-1 items-start py-8 lg:items-center lg:py-16">
+          {slides.map((s, i) => {
+            const active = i === idx;
+            const Title = i === 0 ? "h1" : "h2";
+            return (
+              <div
+                key={s.tab}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${slides.length}: ${s.tab}`}
+                aria-hidden={!active}
+                className={`col-start-1 row-start-1 max-w-[36rem] transition-[opacity,transform,visibility] duration-700 ${
+                  active ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
+                }`}
+              >
+                <Title className="text-[2.6rem] font-extrabold leading-[1.04] tracking-[-1.5px] text-foreground sm:text-6xl lg:whitespace-nowrap lg:text-[3.6rem] lg:tracking-[-2px] xl:text-[4rem]">
+                  {s.title[0]} <span className="block text-primary">{s.title[1]}</span>
+                </Title>
+                <p className="mt-6 max-w-[30rem] text-lg leading-relaxed text-[#13233B] lg:text-xl lg:leading-relaxed">{s.body}</p>
+                <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                  <Link to={s.cta.to} className="btn-pilot px-7 py-3.5 text-base">
+                    {s.cta.label}
+                  </Link>
+                  <Link to={s.more.to} className={secondaryButton}>
+                    {s.more.label}
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link to={BOOK_A_PILOT} className="btn-pilot px-7 py-3.5 text-base">
-              Start with one task
-            </Link>
-            <Link to="/platform" className={secondaryButton}>
-              See the platform
-            </Link>
+        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 pb-7">
+          <div className="grid w-full grid-cols-3 gap-3 sm:w-auto sm:gap-5" role="group" aria-label="Choose a slide">
+            {slides.map((s, i) => (
+              <button key={s.tab} type="button" aria-pressed={i === idx} onClick={() => go(i)} className="group text-left sm:w-36">
+                <span className="block h-[3px] overflow-hidden rounded-full bg-[#CBD5E1]">
+                  {i === idx && (
+                    <span
+                      key={`${idx}-${running}`}
+                      className="block h-full w-full origin-left bg-primary"
+                      style={running ? { animation: `slide-fill ${SLIDE_MS}ms linear both` } : undefined}
+                    />
+                  )}
+                </span>
+                <span className={`mt-2.5 block text-sm font-semibold ${i === idx ? "text-foreground" : "text-[#475569] group-hover:text-primary"}`}>{s.tab}</span>
+              </button>
+            ))}
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">For robotic arms, humanoids and dexterous hands.</p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          onMouseEnter={() => setHeld(true)}
-          onMouseLeave={() => setHeld(false)}
-          className="min-w-0"
-        >
-          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-[var(--shadow-elevated)]">
-            <div className="relative aspect-[4/3] bg-[#0A1C33]">
-              <AnimatePresence mode="sync">
-                <motion.video
-                  key={stage.src}
-                  src={stage.src}
-                  poster={stage.poster}
-                  autoPlay={!reduce}
-                  controls={Boolean(reduce)}
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label={stage.caption}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </AnimatePresence>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-5 pt-4">
-              <KindBadge kind={stage.kind} />
-              <p className="text-[15px] font-semibold text-foreground">{stage.caption}</p>
-            </div>
-            <div className="grid grid-cols-4 gap-2 p-4" role="group" aria-label="Choose a clip">
-              {stages.map((s, i) => (
-                <button
-                  key={s.tab}
-                  type="button"
-                  aria-pressed={i === idx}
-                  onClick={() => {
-                    setIdx(i);
-                    setHeld(true);
-                  }}
-                  className={`rounded-lg px-1.5 py-2.5 text-xs font-semibold transition-colors sm:text-[13px] ${
-                    i === idx ? "bg-secondary text-primary" : "text-muted-foreground hover:text-primary"
-                  }`}
-                >
-                  {s.tab}
-                </button>
-              ))}
-            </div>
+          <div className="flex w-full items-center justify-between gap-4 sm:w-auto lg:mr-20">
+            <span className={`inline-flex min-h-8 items-center gap-2.5 rounded-full bg-white/90 py-1 pr-3.5 text-[13px] font-medium text-[#13233B] ${slides[idx].kind ? "pl-1" : "pl-3.5"}`}>
+              {slides[idx].kind && <KindBadge kind={slides[idx].kind} className="shrink-0 whitespace-nowrap" />}
+              {slides[idx].caption}
+            </span>
+            <span className="flex gap-1.5">
+              <RoundButton label="Previous slide" onClick={() => go(idx - 1)}>
+                <ChevronLeft size={18} />
+              </RoundButton>
+              {!reduce && (
+                <RoundButton label={paused ? "Play slides" : "Pause slides"} onClick={() => setPaused(!paused)}>
+                  {paused ? <Play size={15} /> : <Pause size={15} />}
+                </RoundButton>
+              )}
+              <RoundButton label="Next slide" onClick={() => go(idx + 1)}>
+                <ChevronRight size={18} />
+              </RoundButton>
+            </span>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function RoundButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-white text-foreground transition-colors hover:border-primary hover:text-primary"
+    >
+      {children}
+    </button>
   );
 }

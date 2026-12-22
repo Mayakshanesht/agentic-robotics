@@ -236,7 +236,8 @@
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
-  @keyframes learn-fill {
+  @keyframes slide-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes learn-fill {
     from { transform: scaleY(0); }
     to { transform: scaleY(1); }
   }

@@ -18,8 +18,9 @@ export function Proof() {
             poster="/media/robot-demo-poster.jpg"
             alt="Three real robot arms in our lab hand a screwdriver from one to the next and place it in a box"
             kind="real"
+            position="object-top"
           />
-          <h3 className="mt-3 text-xl font-bold text-foreground">Three arms, two handovers, no operator input</h3>
+          <h3 className="mt-3 text-xl font-bold text-foreground">Three arms, two handovers</h3>
           <p className="mt-2 text-[16px] leading-relaxed text-[#13233B]">
             The arms pass a screwdriver along the bench and place it in the box in 41 seconds, shown at real speed.
           </p>

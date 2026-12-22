@@ -23,7 +23,7 @@ function Bullets({ items }: { items: string[] }) {
 const faqs: Faq[] = [
   {
     q: "What does CloudBee Robotics do?",
-    a: "We build an agentic physical AI platform where companies create self-improving skills for their own robots, powered by contact-rich synthetic data. We also develop our own models for flexible parts and wire harnesses.",
+    a: "We build an agentic physical AI platform where companies create self-improving skills for their own robots, powered by contact-rich synthetic data. We also develop our own models for flexible parts and wire harnesses, and an operating system for new robots.",
     cta: { label: "See the platform", to: "/platform" },
   },
   {
@@ -68,8 +68,8 @@ const faqs: Faq[] = [
     a: "Aachen, Germany. CloudBee Robotics is an RWTH Aachen spin-off, funded by an EXIST grant and a WestAI compute grant, with its own hardware lab at the Collective Incubator.",
   },
   {
-    q: "Do you offer jobs or thesis positions?",
-    a: "Open roles and master's thesis positions are listed on our careers page.",
+    q: "Are you hiring?",
+    a: "Yes. We are hiring three mandatory interns (Pflichtpraktikum, unpaid, on-site in Aachen), and all open roles are listed on our careers page.",
     cta: { label: "See careers", to: "/careers" },
   },
   {

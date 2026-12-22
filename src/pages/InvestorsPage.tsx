@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Lock } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
+import { RealLab } from "@/components/site/RealLab";
 import { Traction } from "@/components/site/Traction";
 import { TeamStrip } from "@/components/site/TeamStrip";
 import { FundingStrip } from "@/components/site/FundingStrip";
@@ -9,9 +10,9 @@ import { CONTACT_EMAIL, REQUEST_DECK_PATH } from "@/data/company";
 
 
 const thesis = [
-  { title: "The platform", body: "Companies create, deploy and improve skills for robots they already own. Contact-rich synthetic data replaces months of recording by hand." },
-  { title: "The specialty", body: "We use the platform ourselves to develop models for wire harnesses and flexible parts, work that is still largely done by hand." },
-  { title: "Why they belong together", body: "The hardest parts push the platform forward, and every improvement carries over to the next skill." },
+  { title: "1. Skill platform", body: "For companies with robots and a task. They generate skills, deploy, monitor and improve from failures. Available in guided pilots." },
+  { title: "2. Specialised models", body: "For flexible parts, wire harnessing and contact-rich dexterous assembly, work that is still largely done by hand. In development." },
+  { title: "3. Operating system for new robots", body: "For robot makers and companies bringing in new robots, which generate skills on the fly in the field. In development." },
 ];
 
 const underNda = [
@@ -58,9 +59,13 @@ export default function InvestorsPage() {
         <FadeUp className="max-w-3xl">
           <Kicker>The idea</Kicker>
           <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">
-            One platform, and our own hardest customer.
+            Three offers, one foundation.
           </h2>
         </FadeUp>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#13233B]">
+          All three run on the same base: our own models that generate training data with touch and force. The hardest
+          parts push that base forward, and every improvement carries over to the next skill.
+        </p>
         <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {thesis.map((t) => (
             <div key={t.title} className="border-t-2 border-primary pt-5">
@@ -72,6 +77,7 @@ export default function InvestorsPage() {
       </Section>
 
       <Traction />
+      <RealLab />
 
       <Section className="border-t border-border bg-white">
         <div className="grid gap-10 lg:grid-cols-2">

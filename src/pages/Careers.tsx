@@ -1,18 +1,19 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, MapPin, Rocket, Brain, FlaskConical, Wrench, Globe2, ChevronDown } from "lucide-react";
+import { ArrowRight, Bot, MapPin, Rocket, Brain, FlaskConical, ScanEye, Server, Wrench, Globe2, ChevronDown } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { PageHero } from "@/components/site/PageHero";
 import { JobApplicationDialog } from "@/components/JobApplicationDialog";
-import {
-  SupervisorCallout,
-  ThesisProgramDetails,
-  ThesisQuestion,
-  ThesisSkills,
-  ThesisTimeline,
-} from "@/components/careers/ThesisProgram";
-import { theses, thesisDates, thesisRole } from "@/data/theses";
+import { CONTACT_EMAIL } from "@/data/company";
+
+const INTERNSHIP_ROLE = "Mandatory internship (Pflichtpraktikum)";
+
+const internshipAreas = [
+  { icon: ScanEye, title: "3D computer vision", body: "Help robots understand the space and the parts in front of them." },
+  { icon: Brain, title: "Agentic AI", body: "Help robots plan longer tasks and recover when a step fails." },
+  { icon: Server, title: "Foundation models and compute infrastructure", body: "Train and evaluate robot models, and keep the compute behind them running." },
+  { icon: Bot, title: "Hardware deployment", body: "Bring skills onto real arms and hands in our lab, and test them there." },
+];
 
 const values = [
   { icon: FlaskConical, title: "Research-first", body: "We work at the frontier, not behind it." },
@@ -24,39 +25,66 @@ export default function Careers() {
   const [openRole, setOpenRole] = useState<string | null>(null);
   const [details, setDetails] = useState<Record<string, boolean>>({});
   const toggle = (k: string) => setDetails((d) => ({ ...d, [k]: !d[k] }));
-  const isThesisApplication = theses.some((t) => thesisRole(t) === openRole);
 
   return (
     <PageShell
       title="Careers - CloudBee Robotics"
-      description="Join CloudBee Robotics - build the autonomous OS for embodied AI from Aachen, Germany. EXIST funded, RWTH-backed."
+      description="Join CloudBee Robotics in Aachen, Germany. Three mandatory internships in 3D computer vision, agentic AI, foundation models and compute, and hardware deployment, plus full-time roles."
       path="/careers"
     >
-      <section className="relative pt-32 lg:pt-40 pb-16 bg-hero-gradient overflow-hidden">
-        <HeroBackdrop accent="blue" />
-        <div className="section-container relative z-10 max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-blue mb-4">Careers</div>
-            <h1 className="font-display font-bold text-4xl lg:text-6xl leading-tight mb-5">
-              Join the team building the <span className="text-gradient-blue">future of physical AI.</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
-              We're a small, senior team shipping a real product - contact-rich manipulation data, robot foundation models adapted to real hardware, and an agentic runtime that recovers on its own.
-            </p>
-            <div className="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground px-3 py-2 mt-6 rounded-md border border-border bg-surface/60">
-              <MapPin size={14} className="text-accent-blue" />
-              Aachen, Germany · EXIST Supported · RWTH Aachen Ecosystem
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        kicker="Careers"
+        title="Build robots that improve themselves."
+        body="We are a small team in Aachen. You work on real robots from the start."
+      />
 
       {/* Open roles */}
       <section className="section-spacing border-t border-border">
-        <div className="section-container max-w-5xl">
+        <div className="section-container">
           <div className="max-w-3xl mb-10">
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-green mb-3">Open Roles</div>
-            <h2 className="font-display font-bold text-3xl lg:text-4xl">We hire engineers who ship.</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary mb-4">Open Roles</div>
+            <h2 className="text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">Join us in Aachen.</h2>
+          </div>
+
+          {/* Mandatory internships */}
+          <div id="internships" className="scroll-mt-28 mb-6 rounded-2xl border border-accent-blue/40 bg-white p-8 lg:p-10">
+            <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary mb-4">Now hiring · 3 positions</div>
+            <h3 className="font-display font-bold text-2xl lg:text-3xl text-foreground">
+              Three mandatory internships (Pflichtpraktikum)
+            </h3>
+            <p className="mt-4 text-[15px] text-muted-foreground leading-relaxed max-w-3xl">
+              For students whose degree requires an internship. Unpaid and on-site in Aachen. You work with our team and our robots, in one
+              or more of these areas:
+            </p>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {internshipAreas.map(({ icon: Icon, title, body }) => (
+                <li key={title} className="flex gap-4 rounded-xl border border-border bg-[#F8FAFC] p-5">
+                  <Icon size={20} className="mt-0.5 shrink-0 text-accent-blue" />
+                  <div>
+                    <div className="font-semibold text-foreground">{title}</div>
+                    <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted-foreground leading-relaxed max-w-3xl">
+              In your message, tell us your university and degree, the area you prefer, and the dates and length your
+              degree requires.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-6 border-t border-border">
+              <button onClick={() => setOpenRole(INTERNSHIP_ROLE)} className="btn-pilot">
+                Apply for an internship
+              </button>
+              <p className="text-sm text-muted-foreground">
+                Or email{" "}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(INTERNSHIP_ROLE)}`}
+                  className="font-semibold text-accent-blue hover:underline break-all"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            </div>
           </div>
 
           <motion.div
@@ -66,7 +94,7 @@ export default function Careers() {
             transition={{ duration: 0.6 }}
             className="glass-card p-8 lg:p-10 mb-6 border-accent-blue/40 relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 px-3 py-1 text-xs font-mono uppercase tracking-wider bg-accent-blue text-primary-foreground rounded-bl-lg">
+            <div className="absolute top-0 right-0 px-3 py-1 text-xs font-semibold bg-accent-blue text-primary-foreground rounded-bl-lg">
               Featured
             </div>
             <div className="flex items-start gap-4 mb-2">
@@ -76,7 +104,7 @@ export default function Careers() {
                   Research Scientist / Founding AI Engineer
                 </h3>
                 <div className="text-sm text-muted-foreground mt-1">Agentic AI & Robotics</div>
-                <div className="text-xs font-mono text-muted-foreground mt-2">
+                <div className="text-xs text-muted-foreground mt-2">
                   Aachen, Germany · EU-based preferred · Full-time
                 </div>
               </div>
@@ -105,118 +133,6 @@ export default function Careers() {
             </div>
           </motion.div>
 
-          {/* Master's thesis positions */}
-          <div className="mb-6 space-y-4">
-            <div className="rounded-2xl border border-accent-green/30 bg-accent-green/5 p-6 lg:p-7">
-              <div className="text-xs font-mono uppercase tracking-wider text-accent-green mb-3">
-                Master's Theses at CloudBee Robotics
-              </div>
-              <h3 className="font-display font-bold text-2xl lg:text-3xl text-foreground leading-snug">
-                We are opening three master's thesis positions.
-              </h3>
-              <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-3xl">
-                These are not internships with a thesis attached. Each one is built around a question the field has not
-                answered - chosen because we need the answer ourselves, and framed so that a negative result is still a
-                result worth publishing.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2 text-xs font-mono">
-                {[
-                  "Three positions",
-                  "Aachen · on-site",
-                  `${thesisDates.start} - ${thesisDates.end}`,
-                  `Applications until ${thesisDates.applicationsClose}`,
-                ].map((chip) => (
-                  <span key={chip} className="px-3 py-1.5 rounded-md border border-border bg-surface/60 text-muted-foreground">
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <SupervisorCallout />
-
-            {theses.map((t) => (
-              <motion.div
-                key={t.slug}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45 }}
-                className="glass-card p-6 lg:p-7"
-              >
-                <div className="flex items-start gap-4">
-                  <FlaskConical className="text-accent-green mt-1 shrink-0" size={20} />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-xs font-mono uppercase tracking-wider text-accent-green mb-1.5">
-                      Topic {t.number}
-                    </div>
-                    <h3 className="font-display font-bold text-lg lg:text-xl text-foreground leading-snug">
-                      <Link to={`/careers/${t.slug}`} className="hover:text-accent-green transition-colors">
-                        {t.title}
-                      </Link>
-                    </h3>
-                    <div className="text-sm text-muted-foreground mt-1">{t.focus}</div>
-                    <div className="text-xs font-mono text-muted-foreground mt-2">
-                      External master's thesis · No salary · 6 months · Full time · Aachen
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-5 space-y-3">
-                  {t.intro.map((para) => (
-                    <p key={para.slice(0, 40)} className="text-sm text-muted-foreground leading-relaxed">
-                      {para}
-                    </p>
-                  ))}
-                </div>
-
-                <div className="mt-5">
-                  <ThesisQuestion question={t.question} />
-                </div>
-
-                <button
-                  onClick={() => toggle(t.slug)}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-green hover:gap-2 transition-all"
-                >
-                  {details[t.slug] ? "Hide requirements" : "What you should bring"}
-                  <ChevronDown size={15} className={`transition-transform ${details[t.slug] ? "rotate-180" : ""}`} />
-                </button>
-                <AnimatePresence initial={false}>
-                  {details[t.slug] && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-4">
-                        <ThesisSkills thesis={t} />
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 pt-5 border-t border-border">
-                  <button onClick={() => setOpenRole(thesisRole(t))} className="btn-pilot">
-                    Apply for Topic {t.number}
-                  </button>
-                  <Link
-                    to={`/careers/${t.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-blue hover:gap-2 transition-all"
-                  >
-                    Full description <ArrowRight size={14} />
-                  </Link>
-                  <span className="text-xs text-muted-foreground">
-                    Applications close {thesisDates.applicationsClose}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-
-            <ThesisTimeline />
-            <ThesisProgramDetails />
-          </div>
-
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -242,10 +158,10 @@ export default function Careers() {
 
       {/* Values */}
       <section className="section-spacing border-t border-border bg-surface/30">
-        <div className="section-container max-w-5xl">
+        <div className="section-container">
           <div className="max-w-3xl mb-10">
-            <div className="text-xs font-mono uppercase tracking-wider text-accent-blue mb-3">How we work</div>
-            <h2 className="font-display font-bold text-3xl lg:text-4xl">A small team, a shipping culture.</h2>
+            <div className="text-[13px] font-bold uppercase tracking-[3px] text-primary mb-4">How we work</div>
+            <h2 className="text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">Small team, real robots.</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {values.map((v, i) => {
@@ -275,7 +191,6 @@ export default function Careers() {
         role={openRole ?? ""}
         open={!!openRole}
         onClose={() => setOpenRole(null)}
-        variant={isThesisApplication ? "thesis" : "job"}
       />
     </PageShell>
   );
