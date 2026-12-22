@@ -25,8 +25,3 @@ export const sectors = [
   "Logistics",
 ];
 
-/** Our own footage, hosted on this site. Every clip is silent and carries no overlaid text. */
-export const MEDIA = {
-  twinCompare: "/media/twin-compare.mp4",
-  trainedModel: "/media/trained-model.mp4",
-};

@@ -8,10 +8,10 @@ const RING = "#CBD5E1";
 
 /** Stations on the ring, from the top, clockwise. */
 export const LOOP_STATIONS = [
-  { key: "runs", label: "It runs", sub: "on your line" },
+  { key: "runs", label: "It works", sub: "on your robot" },
   { key: "notices", label: "It notices", sub: "what changed" },
-  { key: "data", label: "The data", sub: "is corrected" },
-  { key: "model", label: "The model", sub: "is corrected" },
+  { key: "data", label: "It learns", sub: "from the run" },
+  { key: "model", label: "You approve", sub: "the new version" },
 ];
 
 const anchorFor = (i: number) => (i === 1 ? "start" : i === 3 ? "end" : "middle");
@@ -45,7 +45,7 @@ export function ImproveLoop({ step, lap, labels = true }: { step: number; lap: n
       viewBox={viewBox}
       className="h-full w-full"
       role="img"
-      aria-label="The loop: the skill runs on your line, it notices what changed, the data is corrected in your twin, the model is corrected, and the skill goes back on the robot"
+      aria-label="The loop: the skill works on your robot, it notices what changed, it learns from it, and you approve the new version"
     >
       <circle cx={cx} cy={cy} r={r} fill="none" stroke={RING} strokeWidth="1.5" strokeDasharray="4 6" />
 

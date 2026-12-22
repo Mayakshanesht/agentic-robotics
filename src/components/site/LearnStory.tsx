@@ -5,7 +5,7 @@ import { KindBadge, type ClipKind } from "@/components/site/Clip";
 
 type Step = { title: string; body: string; clip: string; alt: string; kind: ClipKind };
 
-/** One run of the platform, start to finish. Numbers come from the run shown in the clips. */
+/** One run of the platform, start to finish. */
 const steps: Step[] = [
   {
     title: "Show it once",
@@ -15,8 +15,8 @@ const steps: Step[] = [
     kind: "real",
   },
   {
-    title: "Practise it 140 times",
-    body: "That one demonstration becomes 140 varied runs, with touch and force.",
+    title: "Practise it many times",
+    body: "One demonstration becomes many varied practice runs.",
     clip: "learn-2-multiply",
     alt: "A grid of simulated practice runs, each with the bottle and robot in a slightly different situation",
     kind: "sim",
@@ -30,7 +30,7 @@ const steps: Step[] = [
   },
   {
     title: "Test it on new scenes",
-    body: "It completed 10 of 12 scenes it had never seen. Next stop: the real robot.",
+    body: "It handles situations it has not seen before, in simulation. Next stop: the real robot.",
     clip: "learn-4-test",
     alt: "Four simulated scenes the model had not seen, each ending with the bottle placed",
     kind: "sim",
@@ -70,7 +70,7 @@ export function LearnStory() {
       <FadeUp className="max-w-3xl">
         <Kicker>See how a robot learns</Kicker>
         <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">
-          One demonstration. <span className="block text-primary">140 practice runs.</span>
+          One demonstration. <span className="block text-primary">Many practice runs.</span>
         </h2>
       </FadeUp>
 

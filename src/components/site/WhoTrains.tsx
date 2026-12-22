@@ -1,0 +1,44 @@
+import { Link } from "react-router-dom";
+import { FadeUp, Kicker, Section } from "@/components/site/ui";
+import { FLEXIBLE_PARTS_CONTACT } from "@/components/site/FlexibleParts";
+import { secondaryButton } from "@/components/site/PageHero";
+
+const sides = [
+  {
+    who: "You train",
+    what: "New models for your own tasks",
+    body: "Your team uses the platform to teach your robots the work you choose, from picking and placing to your own process steps.",
+    with: "On the CloudBee Platform",
+    cta: { label: "See the platform", to: "/platform#web-app" },
+  },
+  {
+    who: "We build",
+    what: "Models for the most demanding assembly",
+    body: "We focus on challenging, dexterous skills: flexible parts, wire harnesses and other difficult assembly in automotive and manufacturing.",
+    with: "CloudBee Foundation Models",
+    cta: { label: "Tell us about your part", to: FLEXIBLE_PARTS_CONTACT },
+  },
+];
+
+/** Sets the expectation: which models customers train themselves, and which ones we specialise in. */
+export function WhoTrains({ className = "" }: { className?: string }) {
+  return (
+    <Section id="who-trains" className={`border-t border-border ${className}`}>
+      <FadeUp className="max-w-3xl">
+        <Kicker>Who trains what</Kicker>
+        <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">Your tasks are yours to train. The hardest ones are our focus.</h2>
+      </FadeUp>
+      <div className="mt-12 grid gap-y-12 md:grid-cols-2 md:divide-x md:divide-border">
+        {sides.map((s, i) => (
+          <FadeUp key={s.who} delay={i * 0.08} className={`flex flex-col items-start ${i ? "md:pl-12" : "md:pr-12"}`}>
+            <span className="text-[2.5rem] font-extrabold leading-none tracking-[-1.5px] text-primary lg:text-[3.25rem]">{s.who}</span>
+            <h3 className="mt-5 text-2xl font-bold leading-snug text-foreground">{s.what}</h3>
+            <p className="mt-3 text-[17px] leading-relaxed text-[#13233B]">{s.body}</p>
+            <p className="mb-7 mt-4 text-[15px] font-semibold text-[#475569]">{s.with}</p>
+            <Link to={s.cta.to} className={`${secondaryButton} mt-auto`}>{s.cta.label}</Link>
+          </FadeUp>
+        ))}
+      </div>
+    </Section>
+  );
+}

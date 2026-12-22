@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/data/company";
 const linkedInUrl = "https://www.linkedin.com/company/cloudbeerobotics/";
 
 const explore = [
-  { to: "/platform", label: "Platform" },
+  { to: "/platform", label: "Products" },
   { to: "/flexible-parts", label: "Flexible parts" },
   { to: "/pilots", label: "Pilots" },
   { to: "/research", label: "Research" },

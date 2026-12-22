@@ -37,26 +37,6 @@
       "kind": "video"
     },
     {
-      "path": "media/twin-compare-mobile-poster.jpg",
-      "sha256": "55a2f33acd55ad6a174e2b93a7abfa46fcdb3eabc7b3223e330f7ca3992eecdb",
-      "kind": "poster"
-    },
-    {
-      "path": "media/twin-compare-mobile.mp4",
-      "sha256": "8ef65f9a73dd5f0292b7f2d3d5edbff3f4269ddf360852ec5e9f3a5f9b86199d",
-      "kind": "video"
-    },
-    {
-      "path": "media/twin-compare-poster.jpg",
-      "sha256": "2d68e00bf0272fde888d28bf2172fced7ff111d4a9d22203da2adf0458a79da3",
-      "kind": "poster"
-    },
-    {
-      "path": "media/twin-compare.mp4",
-      "sha256": "80bcc9909e6a35204edade83753661d176545b1461209fa6d72073b9e5bf542c",
-      "kind": "video"
-    },
-    {
       "path": "videos/robot-demo.mp4",
       "sha256": "607073735e42044b9ccabeb884136b0b800f8facd9a7e38bc20b3bb732072c82",
       "kind": "video"
@@ -152,33 +132,23 @@
       "kind": "poster"
     },
     {
-      "path": "media/data-runs.mp4",
-      "sha256": "b8910f865e6764e5342ff90e235ea98efde37c19706aa12fbff0ae45a83351bb",
-      "kind": "video"
-    },
-    {
-      "path": "media/data-runs-poster.jpg",
-      "sha256": "19313e0f2ca5bc6ca2c04fd3a60e9397d65f020988f7e24ece7a1fefe3e3af4d",
-      "kind": "poster"
-    },
-    {
       "path": "media/platform-film.mp4",
-      "sha256": "36248a631559de9a62cdeddfa184b3ed624bdd3d06f1e41f3350331f5bdc6b4d",
+      "sha256": "719a4c0d48dba7a9b8de12eff732ebc18333b547fdb608eb2c0e6231c2d9c9c5",
       "kind": "video"
     },
     {
       "path": "media/platform-film-poster.jpg",
-      "sha256": "d54cb1a16c35bdec58882806a6d0535190e997bc517b238a094e194167af12e0",
+      "sha256": "f3d28cc46775a33b70df6dd3e31c862e0aa289cca307e4c6c91316ffbad01d7b",
       "kind": "poster"
     },
     {
       "path": "media/platform-film-mobile.mp4",
-      "sha256": "53a314943ff06015622ce5bf5013e4a35931787b1d8da4fa2f254c9aee5add77",
+      "sha256": "6e42cd76a1cf9ecef3d42d78b8ba5b448adf96b82aaa749676ab5f3e7ebeb018",
       "kind": "video"
     },
     {
       "path": "media/platform-film-mobile-poster.jpg",
-      "sha256": "8907771d2f27ef6931e8b53ecfeef620491189915e696ee4b23fbd3fb883f37c",
+      "sha256": "3ddd4892f5c90c6b02fc46a48914a2294a156d4c3425869f21f6e9b42627593e",
       "kind": "poster"
     },
     {
@@ -243,7 +213,7 @@
     },
     {
       "path": "media/social-preview.jpg",
-      "sha256": "d05719e01001b8089556681cd1829190ecfed83e8169b9ddbc01cb3c161c5c6e",
+      "sha256": "a9a49359fa40f75cf2d4640b42d48369882b3e4b28f08a94e16bb21259646174",
       "kind": "poster"
     }
   ]

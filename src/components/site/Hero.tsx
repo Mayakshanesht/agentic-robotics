@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { RecoveryFigure } from "@/components/site/anim/RecoveryFigure";
+import { FLEXIBLE_PARTS_CONTACT } from "@/components/site/FlexibleParts";
 import { KindBadge, type ClipKind } from "@/components/site/Clip";
 import { secondaryButton } from "@/components/site/PageHero";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
@@ -15,7 +15,6 @@ type Slide = {
   body: string;
   cta: { label: string; to: string };
   more: { label: string; to: string };
-  /** Without a clip or photos, the slide shows the recovery illustration. */
   clip?: string;
   poster?: string;
   position?: string;
@@ -40,14 +39,14 @@ const FADE_SHORT =
 const FADE_ARMS =
   "lg:left-[8%] lg:w-[92%] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.6)_12%,black_24%)]";
 
-/** The promise first, then the web app, one slide for each of the four things we build, and the people behind it. */
+/** The promise first, then one slide for each product, and the people behind it. */
 const slides: Slide[] = [
   {
     tab: "Overview",
     title: ["Build robots that", "improve themselves."],
-    body: "Data, models, recovery and deployment in one platform. For automotive and manufacturing.",
+    body: "Train your own skills, start from our models for the hardest assembly, and keep improving in production. For automotive and manufacturing.",
     cta: { label: "Start with one task", to: BOOK_A_PILOT_PATH },
-    more: { label: "See the platform", to: "/platform" },
+    more: { label: "See our products", to: "/platform" },
     clip: "/media/learn-1-show.mp4",
     poster: "/media/learn-1-show-poster.jpg",
     position: "object-[22%_50%]",
@@ -57,10 +56,10 @@ const slides: Slide[] = [
     alt: "A two-armed robot with dexterous hands grasps a steel bottle in our lab, guided by a person",
   },
   {
-    tab: "Web app",
-    title: ["Build a skill in", "your browser."],
-    body: "Describe the task, generate the data, train the model and connect your robot. In development, used today in guided pilots.",
-    cta: { label: "See the web app", to: "/platform#web-app" },
+    tab: "Platform",
+    title: ["Train a model for", "your own task."],
+    body: "Skill development as a service: describe the task, generate the data and train your robot in the browser. Today in guided pilots.",
+    cta: { label: "See the platform", to: "/platform#web-app" },
     more: { label: "Join the waitlist", to: "/pilots#waitlist" },
     clip: "/media/app-tour.mp4",
     poster: "/media/app-tour-poster.jpg",
@@ -72,54 +71,31 @@ const slides: Slide[] = [
     ms: 25000,
   },
   {
-    tab: "Data",
-    title: ["Data that knows", "how things feel."],
-    body: "Synthetic training data with vision, touch and force, generated from one video or a few demonstrations.",
-    cta: { label: "See how it works", to: "/platform#data" },
-    more: { label: "Start a pilot", to: BOOK_A_PILOT_PATH },
-    clip: "/media/data-runs.mp4",
-    poster: "/media/data-runs-poster.jpg",
-    position: "object-center",
-    frame: FADE_SHORT,
-    kind: "sim",
-    caption: "One task, many practice runs",
-    alt: "A grid of simulated practice runs of the same grasping task, each slightly different",
-  },
-  {
-    tab: "Models",
-    title: ["Models made for", "delicate work."],
-    body: "We train and design foundation models for your robot and task, with a focus on flexible parts and wire harnesses.",
+    tab: "Foundation models",
+    title: ["Our models for", "parts that bend."],
+    body: "We specialise in flexible parts, wire harnesses and dexterous assembly for automotive and manufacturing. In development.",
     cta: { label: "See our models", to: "/platform#models" },
-    more: { label: "Flexible parts", to: "/flexible-parts" },
+    more: { label: "Tell us about your part", to: FLEXIBLE_PARTS_CONTACT },
     clip: "/media/teleop-hands.mp4",
     poster: "/media/teleop-hands-poster.jpg",
     position: "object-[50%_50%] lg:object-[4%_50%]",
     frame: FADE_SHORT,
     kind: "real",
-    caption: "Recording a demonstration",
+    caption: "Guided by a person",
     alt: "A robot with two dexterous hands follows the arm and hand movements of a person wearing a headset",
   },
   {
-    tab: "Recovery",
-    title: ["When a step fails,", "it tries again."],
-    body: "Robots that notice and recover from failures, with analytics that show you what happened. In development.",
-    cta: { label: "See the loop", to: "/platform#recovery" },
+    tab: "Self-improving OS",
+    title: ["Deploy skills that", "keep improving."],
+    body: "One operating system to deploy skills, see how they perform and make them better over time. In development.",
+    cta: { label: "See the OS", to: "/platform#os" },
     more: { label: "Talk to us", to: "/contact?interest=Partnership" },
-    kind: "illustration",
-    caption: "Example of one run",
-  },
-  {
-    tab: "Deployment",
-    title: ["One system.", "One click to deploy."],
-    body: "An operating system for new and existing robots that puts approved skills to work. In development.",
-    cta: { label: "See deployment", to: "/platform#deployment" },
-    more: { label: "For investors", to: "/investors" },
     clip: "/media/arms-screwdriver.mp4",
     poster: "/media/arms-screwdriver-poster.jpg",
     position: "object-[0%_50%]",
     frame: FADE_ARMS,
     kind: "real",
-    caption: "Passing a screwdriver, 2x speed",
+    caption: "Handover, 2x speed",
     alt: "Robot arms in our lab pass a screwdriver along the bench and place it in an orange box, shown at double speed",
   },
   {
@@ -238,17 +214,6 @@ export function Hero() {
               </div>
             );
           }
-          if (!s.clip) {
-            return (
-              <div
-                key={s.tab}
-                aria-hidden={i !== idx}
-                className={`absolute inset-0 flex items-center justify-center bg-gradient-to-l from-[#E6F5F3] to-white px-5 pb-6 pt-3 transition-opacity duration-1000 lg:justify-end lg:pb-24 lg:pl-[24%] lg:pr-[9%] lg:pt-8 ${i === idx ? "opacity-100" : "opacity-0"}`}
-              >
-                <RecoveryFigure />
-              </div>
-            );
-          }
           return (
           <video
             key={s.clip}
@@ -303,10 +268,10 @@ export function Hero() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 pb-7">
-          <div className="grid w-full grid-cols-7 gap-2 sm:w-auto sm:gap-3" role="group" aria-label="Choose a slide">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-5 pb-7">
+          <div className="grid w-full grid-cols-5 gap-2 sm:w-auto sm:gap-3" role="group" aria-label="Choose a slide">
             {slides.map((s, i) => (
-              <button key={s.tab} type="button" aria-pressed={i === idx} onClick={() => go(i)} className="group text-left sm:w-[5.25rem]">
+              <button key={s.tab} type="button" aria-pressed={i === idx} onClick={() => go(i)} className="group text-left sm:w-[7.9rem]">
                 <span className="block h-[3px] overflow-hidden rounded-full bg-[#CBD5E1]">
                   {i === idx && (
                     <span
@@ -316,7 +281,7 @@ export function Hero() {
                     />
                   )}
                 </span>
-                <span className={`mt-2.5 block text-[13px] font-semibold max-sm:sr-only sm:text-sm ${i === idx ? "text-foreground" : "text-[#475569] group-hover:text-primary"}`}>{s.tab}</span>
+                <span className={`mt-2.5 block text-[13px] font-semibold max-sm:sr-only whitespace-nowrap ${i === idx ? "text-foreground" : "text-[#475569] group-hover:text-primary"}`}>{s.tab}</span>
               </button>
             ))}
           </div>

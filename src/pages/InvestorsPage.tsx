@@ -2,19 +2,15 @@ import { Link } from "react-router-dom";
 import { Lock } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
+import { ProductLoop } from "@/components/site/Products";
+import { WhoTrains } from "@/components/site/WhoTrains";
+import { products } from "@/data/products";
 import { RealLab } from "@/components/site/RealLab";
 import { Traction } from "@/components/site/Traction";
 import { TeamStrip } from "@/components/site/TeamStrip";
 import { FundingStrip } from "@/components/site/FundingStrip";
 import { CONTACT_EMAIL, REQUEST_DECK_PATH } from "@/data/company";
 
-
-const thesis = [
-  { title: "1. Synthetic multimodal data", body: "Our own models generate practice runs with vision, touch and force, so skills need far less recording by hand." },
-  { title: "2. Foundation models", body: "Trained and designed for real tasks, with a specialty in flexible parts and wire harnesses, still largely handled by people." },
-  { title: "3. Recovery and analytics", body: "Robots notice a failed step and try again. Every failure becomes training data and a clear report. In development." },
-  { title: "4. Operating system", body: "One system for new and existing robots, with one-click deployment of approved skills. In development." },
-];
 
 const underNda = [
   "How the technology works, in technical detail",
@@ -37,9 +33,9 @@ export default function InvestorsPage() {
               Robots are easy to buy. Skills are hard to build.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-[#13233B]">
-              We are building the agentic physical AI platform where companies create self-improving skills for their own
-              robots, and we prove it on one of the hardest problems in manufacturing: flexible parts. We are raising our
-              pre-seed round.
+              Companies buy robots, then struggle to teach them new work. We offer three products that solve this: a platform to
+              train skills, our own models for the hardest assembly work, and an operating system that keeps robots improving.
+              We are raising our pre-seed round.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link to={REQUEST_DECK_PATH} className="btn-pilot px-7 py-3.5 text-base">
@@ -49,34 +45,43 @@ export default function InvestorsPage() {
                 to="/platform"
                 className="inline-flex items-center justify-center rounded-full border border-primary/40 bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
               >
-                See the platform
+                See our products
               </Link>
             </div>
           </FadeUp>
         </div>
       </section>
 
-      <Section className="border-t border-border bg-white">
+      <Section id="products" className="border-t border-border bg-white">
         <FadeUp className="max-w-3xl">
-          <Kicker>The idea</Kicker>
-          <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">
-            Four parts, one loop.
-          </h2>
+          <Kicker>What we sell</Kicker>
+          <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">Three products that strengthen each other.</h2>
         </FadeUp>
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#13233B]">
-          Each part feeds the next. The hardest parts push the platform forward, and what we learn carries over to the next
-          skill.
-        </p>
-        <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {thesis.map((t) => (
-            <div key={t.title} className="border-t-2 border-primary pt-5">
-              <dt className="text-xl font-bold text-foreground">{t.title}</dt>
-              <dd className="mt-3 text-[17px] leading-relaxed text-[#13233B]">{t.body}</dd>
-            </div>
+        <div className="mt-12">
+          <ProductLoop />
+        </div>
+        <div className="mt-16 divide-y divide-border border-y border-border">
+          {products.map((p, i) => (
+            <FadeUp key={p.id} delay={i * 0.05}>
+              <div className="grid gap-x-10 gap-y-5 py-8 lg:grid-cols-[1.1fr_1fr_1fr_1fr]">
+                <h3 className="text-xl font-bold leading-snug text-foreground lg:text-2xl">{p.name}</h3>
+                {[
+                  ["For", p.audience],
+                  ["What we offer", p.offer],
+                  ["Status", p.status],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <div className="text-sm font-bold text-primary">{k}</div>
+                    <div className="mt-1.5 text-[17px] leading-relaxed text-[#13233B]">{v}</div>
+                  </div>
+                ))}
+              </div>
+            </FadeUp>
           ))}
-        </dl>
+        </div>
       </Section>
 
+      <WhoTrains />
       <Traction />
       <RealLab />
 

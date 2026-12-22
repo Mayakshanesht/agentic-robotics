@@ -6,7 +6,7 @@ import logo from "@/assets/logo.svg";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
 const navLinks = [
-  { label: "Platform", to: "/platform" },
+  { label: "Products", to: "/platform" },
   { label: "Flexible parts", to: "/flexible-parts" },
   { label: "Pilots", to: "/pilots" },
   { label: "Investors", to: "/investors" },

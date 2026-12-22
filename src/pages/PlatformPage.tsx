@@ -2,16 +2,16 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { PageHero, secondaryButton } from "@/components/site/PageHero";
-import { Pillars } from "@/components/site/Pillars";
+import { ProductIntro, ProductLoop } from "@/components/site/Products";
+import { WhoTrains } from "@/components/site/WhoTrains";
 import { Recovery } from "@/components/site/Recovery";
 import { Deployment } from "@/components/site/Deployment";
 import { LearnStory } from "@/components/site/LearnStory";
-import { DigitalTwin } from "@/components/site/DigitalTwin";
-import { ContactRich } from "@/components/site/ContactRich";
 import { VideoBlock } from "@/components/site/VideoBlock";
 import { SelfImproving } from "@/components/site/SelfImproving";
 import { Robots } from "@/components/site/Robots";
 import { FinalCta } from "@/components/site/FinalCta";
+import { Section } from "@/components/site/ui";
 import { WebApp } from "@/components/site/WebApp";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
@@ -25,49 +25,55 @@ export default function PlatformPage() {
 
   return (
     <PageShell
-      title="Platform · CloudBee Robotics"
-      description="Synthetic multimodal data, foundation models, recovery with analytics, and an operating system with one-click deployment: one platform for robots that improve themselves."
+      title="Products · CloudBee Robotics"
+      description="Three products for robots that improve themselves: a platform to train your own skills, foundation models for flexible parts and dexterous assembly, and a self-improving operating system with analytics."
       path="/platform"
     >
       <PageHero
-        kicker="The platform"
-        title="From one video to a robot that keeps improving."
-        body="Show your work cell in one video and describe the task, or demonstrate it a couple of times. The platform is built to take it from there, and nothing runs without your approval."
+        kicker="Products"
+        title="Everything a robot needs to learn, work and improve."
+        body="Train skills for your own tasks, start from our models for the hardest assembly work, and run them on an operating system that helps them get better."
       >
         <Link to={BOOK_A_PILOT_PATH} className="btn-pilot px-7 py-3.5 text-base">
           Start with one task
         </Link>
         <Link to="/platform#web-app" className={secondaryButton}>
-          See the web app
+          See the platform
         </Link>
       </PageHero>
 
+      <Section id="overview" className="border-t border-border bg-white">
+        <ProductLoop />
+      </Section>
+
+      <ProductIntro id="platform" anchor="platform" />
       <WebApp />
-      <Pillars />
       <div id="data" className="scroll-mt-16">
-        <DigitalTwin />
-        <ContactRich />
+        <LearnStory />
       </div>
-      <LearnStory />
       <VideoBlock
-        id="models"
-        kicker="2 · Foundation models"
-        title="Trained for your task. Designed for touch."
-        body="We adapt leading foundation models to your robot and design our own where touch decides the result. Below is one new situation, before and after training on our data."
+        id="results"
+        kicker="Trained for your task"
+        title="The same situation, before and after training."
         src="/media/trained-model.mp4"
         poster="/media/trained-model-poster.jpg"
-        alt="In simulation, the same new situation attempted by an off-the-shelf model on the left and by the same model trained on generated data on the right"
-        caption="Simulation. The same new situation, attempted twice at the same moment."
+        alt="In simulation, the same new situation attempted before training on the left and after training on the right"
+        caption="Simulation. The same new situation, attempted twice."
         aspect="aspect-[1600/340]"
-        splitLabels={{ left: "Off the shelf · fails", right: "Trained on our data · succeeds" }}
+        splitLabels={{ left: "Before training · fails", right: "After training · succeeds" }}
         mobileSrc="/media/trained-model-mobile.mp4"
         mobilePoster="/media/trained-model-mobile-poster.jpg"
         mobileAspect="aspect-[790/680]"
         tone="white"
       />
+
+      <ProductIntro id="models" anchor="models" />
+      <WhoTrains className="bg-white" />
+
+      <ProductIntro id="os" anchor="os" />
+      <Deployment />
       <Recovery />
       <SelfImproving />
-      <Deployment />
       <Robots />
       <FinalCta />
     </PageShell>

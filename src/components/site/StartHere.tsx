@@ -5,9 +5,9 @@ import { FLEXIBLE_PARTS_CONTACT } from "@/components/site/FlexibleParts";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
 const starts = [
-  { who: "I have a robot and a task", what: "Create and improve the skill with our team in a pilot.", to: BOOK_A_PILOT_PATH },
-  { who: "I work with cables or flexible parts", what: "Start from the models we are building for parts that bend.", to: FLEXIBLE_PARTS_CONTACT },
-  { who: "I am bringing in new robots", what: "Talk to us about running them on our operating system.", to: "/contact?interest=Partnership" },
+  { who: "I want to teach my robot a new task", what: "Train your own model on the CloudBee Platform, in a pilot with our team.", to: BOOK_A_PILOT_PATH },
+  { who: "I assemble cables or flexible parts", what: "Start from the CloudBee Foundation Models we are building for this work.", to: FLEXIBLE_PARTS_CONTACT },
+  { who: "I run robots in production", what: "Talk to us about the Self-Improving OS for deployment and analytics.", to: "/contact?interest=Partnership" },
 ];
 
 export function StartHere() {
@@ -15,7 +15,7 @@ export function StartHere() {
     <Section id="start" className="border-t border-border">
       <FadeUp className="max-w-3xl">
         <Kicker>Start here</Kicker>
-        <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">What do you need?</h2>
+        <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">Which product fits you?</h2>
       </FadeUp>
       <ul className="mt-10 divide-y divide-border border-y border-border">
         {starts.map((s) => (

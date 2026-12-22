@@ -70,7 +70,7 @@
   * { @apply border-border; }
   html { scroll-behavior: smooth; }
   html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
   }
   body {
@@ -79,6 +79,7 @@
   }
   img, video, canvas, svg { max-width: 100%; }
   h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
     font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
     letter-spacing: -0.02em;
     color: hsl(var(--foreground));

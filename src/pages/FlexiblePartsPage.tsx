@@ -3,6 +3,7 @@ import { PageShell } from "@/components/PageShell";
 import { PageHero } from "@/components/site/PageHero";
 import { CableFigure, FLEXIBLE_PARTS_CONTACT } from "@/components/site/FlexibleParts";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
+import { WhoTrains } from "@/components/site/WhoTrains";
 import { FinalCta } from "@/components/site/FinalCta";
 
 const reasons = [
@@ -28,9 +29,9 @@ export default function FlexiblePartsPage() {
       path="/flexible-parts"
     >
       <PageHero
-        kicker="Flexible parts and wire harnesses"
+        kicker="CloudBee Foundation Models"
         title="Models made for parts that bend."
-        body="Cables, hoses and seals change shape when touched, and cameras alone can't tell when a connector is seated. We are building specialised models that combine vision, touch and force, and we build them on our own platform."
+        body="Cables, hoses and seals change shape when touched, and cameras alone can't tell when a connector is seated. We are building our own foundation models for flexible parts, wire harnesses and other dexterous assembly in automotive and manufacturing."
         aside={<CableFigure />}
       >
         <Link to={FLEXIBLE_PARTS_CONTACT} className="btn-pilot px-7 py-3.5 text-base">
@@ -95,6 +96,7 @@ export default function FlexiblePartsPage() {
           </p>
         </FadeUp>
       </Section>
+      <WhoTrains className="bg-white" />
       <FinalCta />
     </PageShell>
   );

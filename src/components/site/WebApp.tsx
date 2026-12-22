@@ -21,7 +21,7 @@ export function WebApp() {
         </FadeUp>
         <FadeUp delay={0.05}>
           <p className="text-lg leading-relaxed text-[#13233B] lg:text-xl">
-            Describe the task, generate the data, train the model and connect your robot, all in one place.
+            Describe the task, generate the data, train a new model and connect your robot. Skill development as a service, all in one place.
           </p>
           <p className="mt-3 text-[15px] text-muted-foreground">
             In development. Today, we run it with you in guided pilots.{" "}

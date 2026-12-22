@@ -12,7 +12,7 @@ export function Deployment() {
   return (
     <Section id="deployment" className="border-t border-border bg-white">
       <FadeUp className="max-w-3xl">
-        <Kicker>4 · Operating system</Kicker>
+        <Kicker>Deployment</Kicker>
         <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">You approve. One click deploys.</h2>
         <p className="mt-5 text-lg leading-relaxed text-[#13233B]">
           One operating system for new and existing robots, designed so a robot can take on new skills in the field.
@@ -43,7 +43,7 @@ export function Deployment() {
           <Clip
             src="/media/g1-walk.mp4"
             poster="/media/g1-walk-poster.jpg"
-            alt="A simulated Unitree G1 humanoid walks across a virtual twin of our lab and lifts a screwdriver from the bench"
+            alt="A simulated humanoid walks across a virtual twin of our lab and lifts a screwdriver from the bench"
             kind="sim"
           />
           <h3 className="mt-3 text-xl font-bold text-foreground">Humanoid, longer task</h3>

@@ -5,22 +5,10 @@ import { ImproveLoop } from "@/components/site/anim/ImproveLoop";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const stations = [
-  {
-    label: "It runs",
-    body: "The skill is on your robot, in your cell, doing the task on the line.",
-  },
-  {
-    label: "It notices",
-    body: "A new part, a moved fixture, a different light. The runs that go wrong are kept instead of thrown away, so the cell itself tells us what changed.",
-  },
-  {
-    label: "The data is corrected",
-    body: "Your twin covers what the line ran into, with touch and force recorded, until the skill handles it. Nobody has to stop the line or collect demonstrations by hand.",
-  },
-  {
-    label: "The model is corrected",
-    body: "The skill is adapted on the new data and tested in the twin. You approve it before it goes back on the robot.",
-  },
+  { label: "It works", body: "The skill does its task on your robot." },
+  { label: "It notices", body: "Parts, places and conditions change. The robot sees when something no longer fits." },
+  { label: "It learns", body: "What went wrong helps to shape a better version of the skill." },
+  { label: "You approve", body: "A tested version is offered to you. Nothing changes without your decision." },
 ];
 
 const STEP_MS = 2800;
@@ -45,9 +33,7 @@ export function SelfImproving() {
           Built to learn from every failure.
         </h2>
         <p className="mt-5 text-lg leading-relaxed text-[#13233B]">
-          A robot skill starts ageing the moment the cell changes. We are building the loop that keeps it current: it
-          runs, it notices what went wrong, the data and the model are corrected, and a tested version is offered for
-          your approval.
+          Work cells change. We are building a loop that keeps skills up to date, with you in control.
         </p>
       </FadeUp>
 
