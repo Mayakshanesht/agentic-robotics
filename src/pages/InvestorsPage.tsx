@@ -10,9 +10,10 @@ import { CONTACT_EMAIL, REQUEST_DECK_PATH } from "@/data/company";
 
 
 const thesis = [
-  { title: "1. Skill platform", body: "For companies with robots and a task. They generate skills, deploy, monitor and improve from failures. Available in guided pilots." },
-  { title: "2. Specialised models", body: "For flexible parts, wire harnessing and contact-rich dexterous assembly, work that is still largely done by hand. In development." },
-  { title: "3. Operating system for new robots", body: "For robot makers and companies bringing in new robots, which generate skills on the fly in the field. In development." },
+  { title: "1. Synthetic multimodal data", body: "Our own models generate practice runs with vision, touch and force, so skills need far less recording by hand." },
+  { title: "2. Foundation models", body: "Trained and designed for real tasks, with a specialty in flexible parts and wire harnesses, still largely handled by people." },
+  { title: "3. Recovery and analytics", body: "Robots notice a failed step and try again. Every failure becomes training data and a clear report. In development." },
+  { title: "4. Operating system", body: "One system for new and existing robots, with one-click deployment of approved skills. In development." },
 ];
 
 const underNda = [
@@ -59,14 +60,14 @@ export default function InvestorsPage() {
         <FadeUp className="max-w-3xl">
           <Kicker>The idea</Kicker>
           <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">
-            Three offers, one foundation.
+            Four parts, one loop.
           </h2>
         </FadeUp>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#13233B]">
-          All three run on the same base: our own models that generate training data with touch and force. The hardest
-          parts push that base forward, and every improvement carries over to the next skill.
+          Each part feeds the next. The hardest parts push the platform forward, and what we learn carries over to the next
+          skill.
         </p>
-        <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {thesis.map((t) => (
             <div key={t.title} className="border-t-2 border-primary pt-5">
               <dt className="text-xl font-bold text-foreground">{t.title}</dt>

@@ -3,12 +3,12 @@ import { useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { Hero } from "@/components/site/Hero";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
-import { Offers } from "@/components/site/Offers";
+import { Pillars } from "@/components/site/Pillars";
+import { StartHere } from "@/components/site/StartHere";
 import { RealLab } from "@/components/site/RealLab";
 import { LearnStory } from "@/components/site/LearnStory";
 import { Traction } from "@/components/site/Traction";
 import { InvestorBand } from "@/components/site/InvestorBand";
-import { FinalCta } from "@/components/site/FinalCta";
 import { FaqWidget } from "@/components/FaqWidget";
 
 const Index = () => {
@@ -28,12 +28,12 @@ const Index = () => {
     >
       <Hero />
       <LogoMarquee />
-      <Offers />
+      <Pillars />
       <LearnStory />
       <RealLab photosOnly />
+      <StartHere />
       <Traction />
       <InvestorBand />
-      <FinalCta />
       <FaqWidget />
     </PageShell>
   );

@@ -7,22 +7,22 @@ Domain: https://cloudbeerobotics.de
 Location: Aachen, Germany
 Contact: mayur.waghchoure@cloudbeerobotics.de
 
-## Three offers
+## What we build
 
-1. Skill platform: generate skills for your robots, deploy, monitor and improve
-   from failures. Available in guided pilots.
-2. Specialised models: flexible parts, wire harnessing and contact-rich
-   dexterous assembly. In development, open for pilots.
-3. Operating system for new robots: generates skills on the fly once a robot is
-   in the field. In development.
-
-CloudBee builds its own models for generating contact-rich training data.
+1. Synthetic multimodal data: vision, touch and force, generated from one video
+   or a few demonstrations by our own models. In guided pilots.
+2. Foundation models: trained and designed for the robot and task, with a focus
+   on flexible parts and wire harnesses. In guided pilots; the flexible-part
+   models are in development.
+3. Recovery and analytics: robots notice a failed step and try again, and
+   reports show what happened. In development.
+4. Operating system: for new and existing robots, with one-click deployment of
+   approved skills. In development.
 
 ## Platform
 
 Companies create skills for their own robots. To start: one video of the work
-cell, plus a task description or a couple of demonstrations. Six steps:
-ground, generate, adapt, plan, deploy, improve.
+cell, plus a task description or a couple of demonstrations.
 Available through guided pilots. Self-service is in development.
 
 ## Flexible parts and wire harnesses

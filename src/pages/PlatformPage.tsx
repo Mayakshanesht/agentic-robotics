@@ -1,29 +1,37 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { PageHero, secondaryButton } from "@/components/site/PageHero";
-import { PlatformSteps } from "@/components/site/PlatformSteps";
+import { Pillars } from "@/components/site/Pillars";
+import { Recovery } from "@/components/site/Recovery";
+import { Deployment } from "@/components/site/Deployment";
 import { DigitalTwin } from "@/components/site/DigitalTwin";
 import { ContactRich } from "@/components/site/ContactRich";
 import { VideoBlock } from "@/components/site/VideoBlock";
 import { SelfImproving } from "@/components/site/SelfImproving";
-import { Benefits } from "@/components/site/Benefits";
-import { Proof } from "@/components/site/Proof";
 import { Robots } from "@/components/site/Robots";
 import { FinalCta } from "@/components/site/FinalCta";
 import { WebAppPreview } from "@/components/site/anim/WebAppPreview";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
 export default function PlatformPage() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    return () => clearTimeout(t);
+  }, [hash]);
+
   return (
     <PageShell
       title="Platform · CloudBee Robotics"
-      description="Ground, generate, adapt, plan, deploy and improve robot skills in one place, powered by contact-rich synthetic data from one video of your work cell."
+      description="Synthetic multimodal data, foundation models, recovery with analytics, and an operating system with one-click deployment: one platform for robots that improve themselves."
       path="/platform"
     >
       <PageHero
         kicker="The platform"
-        title="From task to running skill, in one place."
-        body="Show your work cell in one video, then describe the task or demonstrate it a couple of times. The platform is built to take it from there: data, model, plan, tests and deployment, with your approval before anything runs."
+        title="From one video to a robot that keeps improving."
+        body="Show your work cell in one video and describe the task, or demonstrate it a couple of times. The platform is built to take it from there, and nothing runs without your approval."
         aside={<WebAppPreview />}
       >
         <Link to={BOOK_A_PILOT_PATH} className="btn-pilot px-7 py-3.5 text-base">
@@ -34,15 +42,16 @@ export default function PlatformPage() {
         </Link>
       </PageHero>
 
-      <PlatformSteps link={false} />
-      <Benefits />
-      <DigitalTwin />
-      <ContactRich />
+      <Pillars />
+      <div id="data" className="scroll-mt-16">
+        <DigitalTwin />
+        <ContactRich />
+      </div>
       <VideoBlock
-        id="trained-model"
-        kicker="Before and after"
-        title="The same new situation, before and after training."
-        body="Before training on generated data, the attempt fails. After it, the task is completed. Neither run was part of the training."
+        id="models"
+        kicker="2 · Foundation models"
+        title="Trained for your task. Designed for touch."
+        body="We adapt leading foundation models to your robot and design our own where touch decides the result. Below is one new situation, before and after training on our data."
         src="/media/trained-model.mp4"
         poster="/media/trained-model-poster.jpg"
         alt="In simulation, the same new situation attempted by an off-the-shelf model on the left and by the same model trained on generated data on the right"
@@ -54,8 +63,9 @@ export default function PlatformPage() {
         mobileAspect="aspect-[790/680]"
         tone="white"
       />
+      <Recovery />
       <SelfImproving />
-      <Proof />
+      <Deployment />
       <Robots />
       <FinalCta />
     </PageShell>

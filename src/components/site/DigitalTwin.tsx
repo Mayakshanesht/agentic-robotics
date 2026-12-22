@@ -26,7 +26,7 @@ export function DigitalTwin() {
   return (
     <Section id="digital-twin" className="border-t border-border bg-white">
       <FadeUp className="max-w-3xl">
-        <Kicker>The digital twin</Kicker>
+        <Kicker>1 · Synthetic data</Kicker>
         <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.5rem]">
           One walk through your cell with a phone. Then a room a robot can practise in.
         </h2>

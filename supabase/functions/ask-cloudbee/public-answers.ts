@@ -21,7 +21,7 @@ export function publicAnswer(question: string): string {
     return "Our synthetic contact-rich data offering supports learning and evaluating robots interacting with objects: grasping, handling, placing and assembling, including task variations. Explore the public offering at /platform.";
   }
   if (/self[- ]improving|operating system|\bos\b/.test(text)) {
-    return "We are building a platform for self-improving robots, designed around operation, assessment and refinement. The aim is a growing set of useful robot capabilities as tasks and conditions change. Explore /platform.";
+    return "We are building a platform for self-improving robots, designed around operation, assessment and refinement. It has four parts: synthetic multimodal data, foundation models, recovery with analytics, and an operating system with one-click deployment. Recovery and one-click deployment are in development. Explore /platform.";
   }
   if (/\b(invest|investment|investor|investors|funding|deck|raise|raising)\b/.test(text)) {
     return "Investors can meet the team and request a confidential discussion at /contact?interest=Investment. Learn more at /investors.";

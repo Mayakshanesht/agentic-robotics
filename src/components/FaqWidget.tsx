@@ -23,7 +23,7 @@ function Bullets({ items }: { items: string[] }) {
 const faqs: Faq[] = [
   {
     q: "What does CloudBee Robotics do?",
-    a: "We build an agentic physical AI platform where companies create self-improving skills for their own robots, powered by contact-rich synthetic data. We also develop our own models for flexible parts and wire harnesses, and an operating system for new robots.",
+    a: "We build an agentic physical AI platform for robots that improve themselves. It has four parts: synthetic multimodal data, foundation models, recovery with analytics, and an operating system with one-click deployment. The last two are in development.",
     cta: { label: "See the platform", to: "/platform" },
   },
   {
@@ -82,6 +82,15 @@ const faqs: Faq[] = [
 export function FaqWidget() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(0);
+  // On phones the button would cover the carousel tabs, so it waits until the visitor scrolls.
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 500);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -101,7 +110,7 @@ export function FaqWidget() {
         onClick={() => setOpen(true)}
         aria-label="Open frequently asked questions"
         aria-expanded={open}
-        className="fixed bottom-4 right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-primary pl-4 pr-5 text-primary-foreground shadow-lg transition-colors hover:bg-primary/90 sm:bottom-6 sm:right-6 sm:h-14"
+        className={`fixed bottom-4 right-4 z-50 h-12 items-center gap-2 rounded-full bg-primary pl-4 pr-5 text-primary-foreground shadow-lg transition-colors hover:bg-primary/90 sm:bottom-6 sm:right-6 sm:flex sm:h-14 ${scrolled ? "flex" : "hidden"}`}
       >
         <HelpCircle className="h-5 w-5" />
         <span className="text-sm font-semibold">FAQ</span>
