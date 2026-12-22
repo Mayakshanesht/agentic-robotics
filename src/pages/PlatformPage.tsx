@@ -5,6 +5,7 @@ import { PageHero, secondaryButton } from "@/components/site/PageHero";
 import { Pillars } from "@/components/site/Pillars";
 import { Recovery } from "@/components/site/Recovery";
 import { Deployment } from "@/components/site/Deployment";
+import { LearnStory } from "@/components/site/LearnStory";
 import { DigitalTwin } from "@/components/site/DigitalTwin";
 import { ContactRich } from "@/components/site/ContactRich";
 import { VideoBlock } from "@/components/site/VideoBlock";
@@ -47,6 +48,7 @@ export default function PlatformPage() {
         <DigitalTwin />
         <ContactRich />
       </div>
+      <LearnStory />
       <VideoBlock
         id="models"
         kicker="2 · Foundation models"

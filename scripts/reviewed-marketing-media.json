@@ -265,6 +265,26 @@
       "path": "media/practice-close-poster.jpg",
       "sha256": "11540bcacb870d2012790a9404a655363991545e2ae5e429f230040c375e5e43",
       "kind": "poster"
+    },
+    {
+      "path": "media/platform-film.mp4",
+      "sha256": "b1c5cc7f075a2989e110772ffc143b6a90391581ba3521e07a7561be6c5bb389",
+      "kind": "video"
+    },
+    {
+      "path": "media/platform-film-poster.jpg",
+      "sha256": "0e92cd57350d5449a09398d8f17394b4f444938b552e1e6c42b0e4e14775edb8",
+      "kind": "poster"
+    },
+    {
+      "path": "media/platform-film-mobile.mp4",
+      "sha256": "54924a2ec745688236178bb8a6495637aa59203b09f4919fa58d3ffe43a26fec",
+      "kind": "video"
+    },
+    {
+      "path": "media/platform-film-mobile-poster.jpg",
+      "sha256": "620a4de84b25fa735a7abea8e4782a3f5c860d95beada50a99c8c95caeee14ce",
+      "kind": "poster"
     }
   ]
 }

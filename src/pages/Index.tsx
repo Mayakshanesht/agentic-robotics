@@ -6,7 +6,7 @@ import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { Pillars } from "@/components/site/Pillars";
 import { StartHere } from "@/components/site/StartHere";
 import { RealLab } from "@/components/site/RealLab";
-import { LearnStory } from "@/components/site/LearnStory";
+import { VideoBlock } from "@/components/site/VideoBlock";
 import { Traction } from "@/components/site/Traction";
 import { InvestorBand } from "@/components/site/InvestorBand";
 import { FaqWidget } from "@/components/FaqWidget";
@@ -29,7 +29,18 @@ const Index = () => {
       <Hero />
       <LogoMarquee />
       <Pillars />
-      <LearnStory />
+      <VideoBlock
+        id="film"
+        kicker="Watch the film"
+        title="From one demonstration to a working skill."
+        src="/media/platform-film.mp4"
+        poster="/media/platform-film-poster.jpg"
+        mobileSrc="/media/platform-film-mobile.mp4"
+        mobilePoster="/media/platform-film-mobile-poster.jpg"
+        mobileAspect="aspect-[4/5]"
+        alt="A 44 second film without sound: a person shows a robot a task, the bench is rebuilt in simulation, practice runs are generated, a model is trained, a failed step is tried again and the skill is deployed"
+        caption="44 seconds, no sound. Real robots, simulation and illustrations are labelled in the film."
+      />
       <RealLab photosOnly />
       <StartHere />
       <Traction />
