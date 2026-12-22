@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap, Award, Beaker, Building2, Briefcase, CheckCircle2, Cpu } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { PageHero } from "@/components/site/PageHero";
+import { OpenQuestions } from "@/components/site/OpenQuestions";
 import { EventGallery } from "@/components/site/EventGallery";
 import { FundingStrip } from "@/components/site/FundingStrip";
 
@@ -18,14 +19,16 @@ export default function Research() {
   return (
     <PageShell
       title="Research & Traction - CloudBee Robotics"
-      description="Grounded in science. Validated in the field. An RWTH Aachen spin-off backed by the EXIST grant, a WestAI compute grant and the Collective Incubator, with pilots running at industrial companies."
+      description="The open questions behind industrial physical AI. An RWTH Aachen spin-off backed by the EXIST grant, a WestAI compute grant and the Collective Incubator, with pilots running at industrial companies."
       path="/research"
     >
       <PageHero
         kicker="Research and backing"
         title="Rooted in Aachen research."
-        body="An RWTH Aachen spin-off, supported by public grants and tested in our own lab."
+        body="We turn research into industrial physical AI: an RWTH Aachen spin-off, supported by public grants, with its own robot lab."
       />
+
+      <OpenQuestions />
 
       <section className="section-spacing border-t border-border">
         <div className="section-container">

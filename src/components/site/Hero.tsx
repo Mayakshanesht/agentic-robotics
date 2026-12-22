@@ -12,6 +12,7 @@ import pitch from "@/assets/hero/slide-pitch.webp";
 
 type Slide = {
   tab: string;
+  eyebrow?: string;
   title: [string, string];
   body: string;
   cta: { label: string; to: string };
@@ -44,6 +45,7 @@ const FADE_ARMS =
 const slides: Slide[] = [
   {
     tab: "Overview",
+    eyebrow: "Industrial physical AI",
     title: ["Build robots that", "improve themselves."],
     body: "Train your own skills, start from our models for the hardest assembly, and keep improving in production. For automotive and manufacturing.",
     cta: { label: "Start with one task", to: BOOK_A_PILOT_PATH },
@@ -252,6 +254,7 @@ export function Hero() {
                   active ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
                 }`}
               >
+                {s.eyebrow && <p className="mb-5 text-lg font-bold text-[#003F8F] lg:text-xl">{s.eyebrow}</p>}
                 <Title className="text-[2.6rem] font-extrabold leading-[1.04] tracking-[-1.5px] text-foreground sm:text-6xl lg:whitespace-nowrap lg:text-[3.6rem] lg:tracking-[-2px] xl:text-[4rem]">
                   {s.title[0]} <span className="block text-primary">{s.title[1]}</span>
                 </Title>

@@ -1,7 +1,16 @@
 # CloudBee Robotics
 
-The agentic physical AI platform for self-improving robots, powered by
-contact-rich synthetic data.
+Industrial physical AI for automotive and manufacturing. An agentic physical AI
+platform for self-improving robots, powered by contact-rich synthetic data.
+
+Industrial physical AI means that a robot learns a task from examples instead of
+following a fixed program, so it can deal with parts and situations that change.
+
+- Manufacturers: describe and show a task instead of programming every move.
+- Researchers: work on touch, flexible parts, simulation to real robots and
+  learning from failure, on real robots in Aachen.
+- Investors: robots can be bought, skills cannot. CloudBee offers the platform to
+  build them, models for the hardest assembly and the system that improves them.
 
 Domain: https://cloudbeerobotics.de
 Location: Aachen, Germany

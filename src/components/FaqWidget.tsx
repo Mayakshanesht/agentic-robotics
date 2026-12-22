@@ -24,8 +24,13 @@ function Bullets({ items }: { items: string[] }) {
 const faqs: Faq[] = [
   {
     q: "What does CloudBee Robotics do?",
-    a: "We build an agentic physical AI platform for robots that improve themselves. We offer three products: a platform where companies generate datasets with our own world models and build, train and improve AI models for their own tasks, checked with test cases and a safety analysis, foundation models for flexible parts, wire harnesses and dexterous assembly in automotive and manufacturing, and a self-improving operating system with deployment and analytics. The platform runs in guided pilots, the other two are in development.",
+    a: "We build industrial physical AI: an agentic physical AI platform for robots that improve themselves. We offer three products: a platform where companies generate datasets with our own world models and build, train and improve AI models for their own tasks, checked with test cases and a safety analysis, foundation models for flexible parts, wire harnesses and dexterous assembly in automotive and manufacturing, and a self-improving operating system with deployment and analytics. The platform runs in guided pilots, the other two are in development.",
     cta: { label: "See our products", to: "/platform" },
+  },
+  {
+    q: "What is industrial physical AI?",
+    a: "AI that lets robots do physical work in industry. The robot learns a task from examples instead of following a fixed program, so it can deal with parts and situations that change.",
+    cta: { label: "What it means for you", to: "/#industrial-physical-ai" },
   },
   {
     q: "Can I train my own models?",

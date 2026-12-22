@@ -5,6 +5,7 @@ import { PageShell } from "@/components/PageShell";
 import { Hero } from "@/components/site/Hero";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { Products } from "@/components/site/Products";
+import { Audiences } from "@/components/site/Audiences";
 import { RealLab } from "@/components/site/RealLab";
 import { VideoBlock } from "@/components/site/VideoBlock";
 import { Traction } from "@/components/site/Traction";
@@ -25,13 +26,14 @@ const Index = () => {
 
   return (
     <PageShell
-      title="CloudBee Robotics · Build robots that improve themselves"
-      description="The agentic physical AI platform for self-improving robots, powered by contact-rich synthetic data. Start with one video of your work cell and a task description or a couple of demonstrations. For automotive and manufacturing."
+      title="CloudBee Robotics · Industrial physical AI"
+      description="Industrial physical AI for automotive and manufacturing. An agentic physical AI platform for self-improving robots, powered by contact-rich synthetic data. Start with one video of your work cell and a task description or a couple of demonstrations."
       path="/"
     >
       <Hero />
       <LogoMarquee />
       <Products />
+      <Audiences />
       <VideoBlock
         id="film"
         kicker="Watch the film"

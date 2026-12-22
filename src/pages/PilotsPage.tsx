@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { FadeUp, Kicker } from "@/components/site/ui";
 import { Traction } from "@/components/site/Traction";
+import { Easier } from "@/components/site/Easier";
 import { StartHere } from "@/components/site/StartHere";
 import { PilotToSelfServe } from "@/components/site/PilotToSelfServe";
 import { BOOK_A_PILOT_PATH, CONTACT_EMAIL } from "@/data/company";
@@ -18,7 +19,7 @@ export default function PilotsPage() {
   return (
     <PageShell
       title="Pilots · CloudBee Robotics"
-      description="Start with one task: a scoping call, a feasibility study in 2-3 weeks and a measured pilot on a test cell in 3-4 weeks. For automotive and manufacturing."
+      description="Industrial physical AI, one task at a time: a scoping call, a feasibility study in 2-3 weeks and a measured pilot on a test cell in 3-4 weeks. For automotive and manufacturing."
       path="/pilots"
     >
       <section className="bg-hero-gradient pt-28 lg:pt-36">
@@ -45,6 +46,7 @@ export default function PilotsPage() {
         </div>
       </section>
 
+      <Easier />
       <PilotToSelfServe />
       <StartHere />
       <Traction />

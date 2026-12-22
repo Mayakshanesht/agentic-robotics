@@ -33,7 +33,7 @@ export function Footer() {
             <Link to="/" className="mb-4 inline-block" aria-label="CloudBee Robotics - home">
               <Logo className="h-16" />
             </Link>
-            <p className="text-sm leading-relaxed text-muted-foreground">CloudBee Robotics · Aachen, Germany</p>
+            <p className="text-[15px] font-semibold leading-relaxed text-foreground">Industrial physical AI for robots that improve themselves.</p>
             <a
               href="https://www.google.com/maps/place/Collective+Incubator/@50.7850548,6.1073097,17z/data=!4m6!3m5!1s0x47c09b20c34800b5:0x40128dcd06f393a0!8m2!3d50.7856865!4d6.1087014"
               target="_blank"

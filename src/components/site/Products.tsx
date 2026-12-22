@@ -32,7 +32,7 @@ export function Products() {
           Three products for robots at work.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#13233B] lg:text-xl">
-          We make building robot skills simple, take on the hardest assembly next, and keep every skill improving.
+          From the first skill to daily operation: we make building skills simple, take on the hardest assembly next, and keep every skill improving.
         </p>
       </FadeUp>
 

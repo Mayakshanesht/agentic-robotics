@@ -18,7 +18,7 @@ const internshipAreas = [
 const values = [
   { icon: FlaskConical, title: "Research-first", body: "We work at the frontier, not behind it." },
   { icon: Wrench, title: "Build to ship", body: "Research that doesn't deploy doesn't count." },
-  { icon: Globe2, title: "Europe's physical AI hub", body: "Deep roots in Aachen's tech ecosystem." },
+  { icon: Globe2, title: "Made for industry", body: "Our questions come from automotive and manufacturing." },
 ];
 
 export default function Careers() {
@@ -29,13 +29,13 @@ export default function Careers() {
   return (
     <PageShell
       title="Careers - CloudBee Robotics"
-      description="Join CloudBee Robotics in Aachen, Germany. Three mandatory internships in 3D computer vision, agentic AI, foundation models and compute, and hardware deployment, plus full-time roles."
+      description="Work on industrial physical AI at CloudBee Robotics in Aachen, Germany. Three mandatory internships in 3D computer vision, agentic AI, foundation models and compute, and hardware deployment, plus full-time roles."
       path="/careers"
     >
       <PageHero
         kicker="Careers"
         title="Build robots that improve themselves."
-        body="We are a small team in Aachen. You work on real robots from the start."
+        body="We build industrial physical AI in a small team in Aachen. You work on real robots from the start."
       />
 
       {/* Open roles */}

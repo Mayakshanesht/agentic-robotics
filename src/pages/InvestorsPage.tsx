@@ -21,7 +21,7 @@ export default function InvestorsPage() {
   return (
     <PageShell
       title="Investors · CloudBee Robotics"
-      description="CloudBee Robotics is raising a pre-seed round. An RWTH Aachen spin-off with EXIST and WestAI funding, pilots with industrial companies and its own hardware lab in Aachen."
+      description="CloudBee Robotics builds industrial physical AI and is raising a pre-seed round. An RWTH Aachen spin-off with EXIST and WestAI funding, pilots with industrial companies and its own hardware lab in Aachen."
       path="/investors"
     >
       <section className="bg-hero-gradient pt-28 lg:pt-36">
@@ -32,9 +32,8 @@ export default function InvestorsPage() {
               Robots are easy to buy. Skills are hard to build.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-[#13233B]">
-              Companies buy robots, then struggle to teach them new work. We offer three products that solve this: a platform to
-              train skills, our own models for the hardest assembly work, and an operating system that keeps robots improving.
-              We are raising our pre-seed round.
+              We build industrial physical AI for automotive and manufacturing. Companies buy robots, then struggle to teach them new
+              work. We make that step simple, and we are raising our pre-seed round.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link to={REQUEST_DECK_PATH} className="btn-pilot px-7 py-3.5 text-base">
@@ -55,6 +54,10 @@ export default function InvestorsPage() {
         <FadeUp className="max-w-3xl">
           <Kicker>What we sell</Kicker>
           <h2 className="mt-4 text-[2rem] font-extrabold leading-tight tracking-[-1px] lg:text-[2.75rem]">Three products that strengthen each other.</h2>
+          <p className="mt-5 text-lg leading-relaxed text-[#13233B]">
+            Customers can start with one task on the platform, use our models for the hardest steps and run their skills on one
+            operating system. Each new task builds on the work before it.
+          </p>
         </FadeUp>
         <div className="mt-12 divide-y divide-border border-y border-border">
           {products.map((p, i) => (
