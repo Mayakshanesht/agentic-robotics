@@ -236,6 +236,10 @@
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
+  @keyframes learn-fill {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }

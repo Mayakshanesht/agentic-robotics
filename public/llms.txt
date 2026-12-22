@@ -20,10 +20,16 @@ CloudBee is developing its own AI models for cables, connectors, hoses and
 seals, to be adapted to the customer's robot, parts and use case.
 In development; looking for first pilot partners.
 
+## What we have shown
+
+From one human-driven demonstration of a hand grasping a bottle, 140 practice
+runs were generated with touch and force. The trained model completed 10 of 12
+scenes it had not seen. Measured in simulation.
+
 ## Robots
 
 - Robotic arms: running on real robots in our lab.
-- Dexterous hands: skills in development.
+- Dexterous hands: real hands in our lab, learned skills in simulation.
 - Humanoids: in simulation, open for pilots.
 
 ## Market

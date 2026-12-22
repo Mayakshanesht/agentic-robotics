@@ -3,7 +3,7 @@ import { FadeUp, Kicker, Section } from "@/components/site/ui";
 
 const robots = [
   { name: "Robotic arms", good: "Insertion, fastening, handling and two-arm tasks", status: "Running on real robots in our lab" },
-  { name: "Dexterous hands", good: "Connectors, cables, flexible and delicate parts", status: "Skills in development" },
+  { name: "Dexterous hands", good: "Connectors, cables, flexible and delicate parts", status: "Real hands in our lab, skills in simulation" },
   { name: "Humanoids", good: "Longer tasks that combine walking and handling", status: "In simulation, open for pilots" },
 ];
 

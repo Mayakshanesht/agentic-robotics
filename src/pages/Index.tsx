@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { Hero } from "@/components/site/Hero";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
+import { LearnStory } from "@/components/site/LearnStory";
 import { PlatformSteps } from "@/components/site/PlatformSteps";
 import { FlexibleParts } from "@/components/site/FlexibleParts";
 import { Proof } from "@/components/site/Proof";
@@ -31,6 +32,7 @@ const Index = () => {
     >
       <Hero />
       <LogoMarquee />
+      <LearnStory />
       <PlatformSteps />
       <FlexibleParts />
       <Proof />
