@@ -6,6 +6,7 @@ import { ProductArt } from "@/components/site/anim/ProductArt";
 import { products } from "@/data/products";
 import { RealLab } from "@/components/site/RealLab";
 import { Traction } from "@/components/site/Traction";
+import { WhyInvest } from "@/components/site/WhyInvest";
 import { TeamStrip } from "@/components/site/TeamStrip";
 import { FundingStrip } from "@/components/site/FundingStrip";
 import { CONTACT_EMAIL, REQUEST_DECK_PATH } from "@/data/company";
@@ -49,6 +50,8 @@ export default function InvestorsPage() {
           </FadeUp>
         </div>
       </section>
+
+      <WhyInvest />
 
       <Section id="products" className="border-t border-border bg-white">
         <FadeUp className="max-w-3xl">
