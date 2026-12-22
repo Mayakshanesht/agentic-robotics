@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { dateLocale, isGerman } from "@/i18n";
 import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { Calendar, ArrowRight, ExternalLink } from "lucide-react";
@@ -32,7 +33,7 @@ export default function Blog() {
           title: p.title,
           excerpt: p.excerpt,
           category: p.category,
-          date: new Date(p.created_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }),
+          date: new Date(p.created_at).toLocaleDateString(dateLocale(), { year: "numeric", month: "short", day: "numeric" }),
         }));
         // Merge DB posts first, then static ones (de-duped by slug)
         const seen = new Set(dbPosts.map((p) => p.slug));
@@ -104,7 +105,7 @@ export default function Blog() {
               return (
                 <motion.a
                   key={item.title}
-                  href={item.link}
+                  href={isGerman() && item.link?.startsWith("/") ? `/de${item.link}` : item.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 20 }}

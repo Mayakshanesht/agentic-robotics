@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.svg";
+import { isGerman } from "@/i18n";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
 const navLinks = [
@@ -16,6 +17,33 @@ const navLinks = [
 ];
 
 export const BOOK_A_PILOT = BOOK_A_PILOT_PATH;
+
+/** Same page in the other language. A full page load, because each language has its own entry point. */
+function LanguageSwitch({ className = "" }: { className?: string }) {
+  const { pathname, search, hash } = useLocation();
+  const rest = `${pathname}${search}${hash}`;
+  return (
+    <span className={`inline-flex items-center rounded-full border border-border p-0.5 text-[13px] font-semibold ${className}`}>
+      {[
+        { code: "DE", lang: "de", name: "Deutsch", href: `/de${rest}`, on: isGerman() },
+        { code: "EN", lang: "en", name: "English", href: rest, on: !isGerman() },
+      ].map((l) => (
+        <a
+          key={l.code}
+          href={l.href}
+          hrefLang={l.lang}
+          lang={l.lang}
+          data-language
+          aria-label={l.name}
+          aria-current={l.on ? "true" : undefined}
+          className={`rounded-full px-2.5 py-1 ${l.on ? "bg-secondary text-primary" : "text-muted-foreground hover:text-primary"}`}
+        >
+          {l.code}
+        </a>
+      ))}
+    </span>
+  );
+}
 
 /** The logo is drawn for light backgrounds. */
 export function Logo({ className = "h-12" }: { className?: string }) {
@@ -50,12 +78,14 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-3 lg:flex">
+            <LanguageSwitch />
             <Link to={BOOK_A_PILOT} className="btn-pilot">
               Book a pilot
             </Link>
           </div>
 
+          <LanguageSwitch className="ml-auto mr-2 lg:hidden" />
           <button className="p-2 text-foreground lg:hidden" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" aria-expanded={isOpen}>
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>

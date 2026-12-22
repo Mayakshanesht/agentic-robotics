@@ -165,6 +165,26 @@
       "path": "media/social-preview.jpg",
       "sha256": "a9a49359fa40f75cf2d4640b42d48369882b3e4b28f08a94e16bb21259646174",
       "kind": "poster"
+    },
+    {
+      "path": "media/platform-film-de.mp4",
+      "sha256": "2605dad6c5e5695809cc24e01c8479931e9c7002edebd670e450a0d4f5faed85",
+      "kind": "video"
+    },
+    {
+      "path": "media/platform-film-de-poster.jpg",
+      "sha256": "fc2e72fdd1233a08e30ca679efc0f170b4f24f7d1a4bed793b2e26e4dfdfe791",
+      "kind": "poster"
+    },
+    {
+      "path": "media/platform-film-de-mobile.mp4",
+      "sha256": "2a425e805d8995c59340ba030302e7fc88e60d4b37cc91650846a52f74127253",
+      "kind": "video"
+    },
+    {
+      "path": "media/platform-film-de-mobile-poster.jpg",
+      "sha256": "fde1a34eb73ac45eadc1418feb73f517f58d28ea800e345d12daf66df594ca25",
+      "kind": "poster"
     }
   ]
 }

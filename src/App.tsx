@@ -5,6 +5,7 @@ import { PageTracker } from "@/components/PageTracker";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { isGerman } from "@/i18n";
 import Index from "./pages/Index";
 import PlatformPage from "./pages/PlatformPage";
 import FlexiblePartsPage from "./pages/FlexiblePartsPage";
@@ -35,7 +36,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter basename={isGerman() ? "/de" : "/"}>
         <ScrollToTop />
         <PageTracker />
         <Routes>

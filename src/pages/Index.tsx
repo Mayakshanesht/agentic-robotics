@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { isGerman } from "@/i18n";
 import { useLocation } from "react-router-dom";
 import { PageShell } from "@/components/PageShell";
 import { Hero } from "@/components/site/Hero";
@@ -20,6 +21,8 @@ const Index = () => {
     }
   }, [location]);
 
+  const film = isGerman() ? "platform-film-de" : "platform-film";
+
   return (
     <PageShell
       title="CloudBee Robotics · Build robots that improve themselves"
@@ -33,10 +36,10 @@ const Index = () => {
         id="film"
         kicker="Watch the film"
         title="See it in under a minute."
-        src="/media/platform-film.mp4"
-        poster="/media/platform-film-poster.jpg"
-        mobileSrc="/media/platform-film-mobile.mp4"
-        mobilePoster="/media/platform-film-mobile-poster.jpg"
+        src={`/media/${film}.mp4`}
+        poster={`/media/${film}-poster.jpg`}
+        mobileSrc={`/media/${film}-mobile.mp4`}
+        mobilePoster={`/media/${film}-mobile-poster.jpg`}
         mobileAspect="aspect-[4/5]"
         alt="A film without sound: a task is described and shown to a robot, a model is trained, a robot with dexterous hands is guided by a person, a failed step is tried again and a skill is deployed"
         caption="No sound. Real robots, simulation and illustrations are labelled in the film."

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "@/i18n";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,7 +42,7 @@ const RequestAccess = () => {
 
   const onSubmit = async (data: FormData) => {
     if (!gdpr) {
-      toast({ title: "Please accept the data-processing notice (GDPR) to continue.", variant: "destructive" });
+      toast({ title: t("Please accept the data-processing notice (GDPR) to continue."), variant: "destructive" });
       return;
     }
     setIsLoading(true);

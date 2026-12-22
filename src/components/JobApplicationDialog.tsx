@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "@/i18n";
 import { z } from "zod";
 import { Loader2, Send, CheckCircle2, X, Mail } from "lucide-react";
 import { submitForm } from "@/lib/forms";
@@ -110,12 +111,12 @@ export function JobApplicationDialog({ role, open, onClose, variant = "job" }: P
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!gdpr) {
-      toast.error("Please accept the data-processing notice (GDPR) to continue.");
+      toast.error(t("Please accept the data-processing notice (GDPR) to continue."));
       return;
     }
     const result = buildApplication(form, isThesis);
     if (!result.data) {
-      toast.error(result.error);
+      toast.error(t(result.error));
       return;
     }
     setLoading(true);
@@ -123,7 +124,7 @@ export function JobApplicationDialog({ role, open, onClose, variant = "job" }: P
     setLoading(false);
     if (!sent) return;
     setDone(true);
-    toast.success("Application submitted. Thank you!");
+    toast.success(t("Application submitted. Thank you!"));
   };
 
   const documentsMailto = `mailto:${THESIS_CONTACT_EMAIL}?subject=${encodeURIComponent(

@@ -4,6 +4,9 @@ Allow: /
 Disallow: /admin
 Disallow: /admin-login
 Disallow: /reset-password
+Disallow: /de/admin
+Disallow: /de/admin-login
+Disallow: /de/reset-password
 
 # Search + social
 User-agent: Googlebot

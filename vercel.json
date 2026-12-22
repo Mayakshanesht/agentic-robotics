@@ -5,6 +5,8 @@
   "installCommand": "npm ci",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/de", "destination": "/de/index.html" },
+    { "source": "/de/(.*)", "destination": "/de/index.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [

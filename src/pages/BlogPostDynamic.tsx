@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { dateLocale } from "@/i18n";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar } from "lucide-react";
@@ -56,7 +57,7 @@ export default function BlogPostDynamic() {
               <h1 className="font-display text-3xl lg:text-4xl font-bold mt-2 mb-4">{post.title}</h1>
               <div className="flex items-center gap-2 text-muted-foreground text-sm mb-8">
                 <Calendar className="w-4 h-4" />
-                <span>{new Date(post.created_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
+                <span>{new Date(post.created_at).toLocaleDateString(dateLocale(), { year: "numeric", month: "short", day: "numeric" })}</span>
               </div>
               {post.cover_image_url && (
                 <img src={post.cover_image_url} alt={post.title} className="w-full rounded-xl mb-8 border border-border" />

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "@/i18n";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
@@ -36,12 +37,12 @@ function Waitlist() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!gdpr) {
-      toast.error("Please accept the data-processing notice (GDPR) to continue.");
+      toast.error(t("Please accept the data-processing notice (GDPR) to continue."));
       return;
     }
     const parsed = schema.safeParse(form);
     if (!parsed.success) {
-      toast.error(Object.values(parsed.error.flatten().fieldErrors)[0]?.[0] ?? "Please review the form");
+      toast.error(t(Object.values(parsed.error.flatten().fieldErrors)[0]?.[0] ?? "Please review the form"));
       return;
     }
     setLoading(true);

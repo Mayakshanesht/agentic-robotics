@@ -11,22 +11,18 @@ export default function Impressum() {
         <div className="section-container max-w-3xl">
           <h1 className="font-display font-bold text-4xl lg:text-5xl mb-8">Impressum</h1>
           <div className="prose prose-invert max-w-none space-y-6 text-muted-foreground">
-            <p className="text-xs font-mono uppercase tracking-wider text-accent-blue">
-              Placeholder - to be completed by the founder per §5 TMG requirements.
-            </p>
-
-            <Section title="Angaben gemäß § 5 TMG">
+            <Section title="Angaben gemäß § 5 DDG">
               <p>
                 CloudBee Robotics<br />
                 c/o Collective Incubator<br />
                 Jülicher Str. 209q-s<br />
                 52070 Aachen<br />
-                Germany
+                Deutschland
               </p>
             </Section>
 
             <Section title="Vertreten durch">
-              <p>Mayur Waghchoure - Founder & CEO</p>
+              <p>Mayur Waghchoure</p>
             </Section>
 
             <Section title="Kontakt">
@@ -36,12 +32,8 @@ export default function Impressum() {
               </p>
             </Section>
 
-            <Section title="Umsatzsteuer-ID">
-              <p>Umsatzsteuer-Identifikationsnummer gemäß §27 a Umsatzsteuergesetz: [USt-ID]</p>
-            </Section>
-
-            <Section title="Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV">
-              <p>[Name]<br />[Address]</p>
+            <Section title="Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV">
+              <p>Mayur Waghchoure, Anschrift wie oben</p>
             </Section>
 
             <Section title="Haftungsausschluss">

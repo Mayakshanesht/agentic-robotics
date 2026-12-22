@@ -1,4 +1,5 @@
 import { toast } from "sonner";
+import { t } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_EMAIL } from "@/data/company";
 
@@ -27,13 +28,13 @@ export async function submitForm(table: IntakeTable, row: Record<string, string 
     // Network failure: offer email below.
   }
   if (code === "P0001") {
-    toast.error("You have sent several messages in a short time. Please try again in 15 minutes.");
+    toast.error(t("You have sent several messages in a short time. Please try again in 15 minutes."));
     return false;
   }
-  toast.error("We could not send this right now. Your text is still here.", {
+  toast.error(t("We could not send this right now. Your text is still here."), {
     duration: 20000,
-    description: `You can email it to ${CONTACT_EMAIL} instead.`,
-    action: { label: "Email it", onClick: () => { window.location.href = emailLink(subject, row); } },
+    description: `${t("You can send it by email instead:")} ${CONTACT_EMAIL}`,
+    action: { label: t("Email it"), onClick: () => { window.location.href = emailLink(subject, row); } },
   });
   return false;
 }

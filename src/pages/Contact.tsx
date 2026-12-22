@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "@/i18n";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { z } from "zod";
@@ -25,7 +26,7 @@ export default function Contact() {
   const initialInterest = (interests as readonly string[]).includes(params.get("interest") ?? "")
     ? (params.get("interest") as string)
     : "Pilot Program";
-  const [form, setForm] = useState({ name: "", company: "", email: "", interest: initialInterest, message: params.get("topic") === "flexible-parts" ? "Flexible part or wire harness: " : "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", interest: initialInterest, message: params.get("topic") === "flexible-parts" ? t("Flexible part or wire harness: ") : "" });
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [gdpr, setGdpr] = useState(false);
@@ -33,13 +34,13 @@ export default function Contact() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!gdpr) {
-      toast.error("Please accept the data-processing notice (GDPR) to continue.");
+      toast.error(t("Please accept the data-processing notice (GDPR) to continue."));
       return;
     }
     const parsed = contactSchema.safeParse(form);
     if (!parsed.success) {
       const first = Object.values(parsed.error.flatten().fieldErrors)[0]?.[0];
-      toast.error(first ?? "Please review the form");
+      toast.error(t(first ?? "Please review the form"));
       return;
     }
     setLoading(true);
@@ -48,7 +49,7 @@ export default function Contact() {
     setLoading(false);
     if (!sent) return;
     setDone(true);
-    toast.success("Message sent. We'll be in touch shortly.");
+    toast.success(t("Message sent. We'll be in touch shortly."));
     setForm({ name: "", company: "", email: "", interest: "Pilot Program", message: "" });
   };
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { t } from "@/i18n";
 import { useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
@@ -245,7 +246,7 @@ export function Hero() {
                 key={s.tab}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${i + 1} of ${slides.length}: ${s.tab}`}
+                aria-label={`${i + 1} / ${slides.length}: ${t(s.tab)}`}
                 aria-hidden={!active}
                 className={`col-start-1 row-start-1 max-w-[36rem] transition-[opacity,transform,visibility] duration-700 ${
                   active ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"

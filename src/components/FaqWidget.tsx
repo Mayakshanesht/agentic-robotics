@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { t } from "@/i18n";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown, HelpCircle, Mail, X } from "lucide-react";
@@ -84,7 +85,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How do I contact you?",
-    a: `Email ${CONTACT_EMAIL} or use the contact form.`,
+    a: `${t("Use the contact form or write to")} ${CONTACT_EMAIL}.`,
     cta: { label: "Open the contact form", to: "/contact" },
   },
 ];

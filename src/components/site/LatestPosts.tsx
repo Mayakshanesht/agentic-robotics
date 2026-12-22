@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { dateLocale } from "@/i18n";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,7 +23,7 @@ export function LatestPosts({ limit = 3 }: { limit?: number }) {
       const dbPosts: Post[] = data.map((p) => ({
         title: p.title,
         excerpt: p.excerpt ?? "",
-        date: new Date(p.created_at).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" }),
+        date: new Date(p.created_at).toLocaleDateString(dateLocale(), { year: "numeric", month: "short", day: "numeric" }),
         category: p.category ?? "Update",
         slug: `/blog/${p.slug}`,
       }));
