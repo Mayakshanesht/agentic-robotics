@@ -10,8 +10,8 @@ Contact: mayur.waghchoure@cloudbeerobotics.de
 ## Products
 
 1. CloudBee Platform: skill development as a service in a web app. Companies
-   use synthetic data from our world models, build and train new AI models for
-   their own robots and tasks, and check them with test cases and a safety
+   generate datasets with the world models we train ourselves, build and train
+   new AI models for their own robots and tasks, and check them with test cases and a safety
    analysis. In guided pilots;
    self-service is in development.
 2. CloudBee Foundation Models: our focus and next goal. Our own models for

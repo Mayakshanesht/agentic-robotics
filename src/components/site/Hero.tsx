@@ -58,7 +58,7 @@ const slides: Slide[] = [
   {
     tab: "Platform",
     title: ["Train a model for", "your own task."],
-    body: "We make it simple: our world models generate the data, and you build and train AI models in the browser. Today in guided pilots.",
+    body: "Generate datasets with our own world models, then build and train AI models in the browser. Today in guided pilots.",
     cta: { label: "See the platform", to: "/platform#web-app" },
     more: { label: "Join the waitlist", to: "/pilots#waitlist" },
     clip: "/media/app-tour.mp4",

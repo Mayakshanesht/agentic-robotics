@@ -87,7 +87,7 @@ export function Products() {
 }
 
 const capabilities = [
-  { title: "Synthetic data", body: "Our world models generate datasets with vision, touch and force." },
+  { title: "Your own datasets", body: "Generate them with the world models we train, with vision, touch and force." },
   { title: "New AI models", body: "Build and train new model architectures for your robot and task." },
   { title: "Tests and safety", body: "Validate each skill with test cases and a safety analysis." },
   { title: "Self-improvement", body: "Results go back into the data and the next, better model." },

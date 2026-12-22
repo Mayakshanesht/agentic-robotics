@@ -7,7 +7,7 @@ const sides = [
   {
     who: "You train",
     what: "New models for your own tasks",
-    body: "You choose the work. We make it simple with synthetic data from our world models and tools to build, train and improve new AI models.",
+    body: "You choose the work. We make it simple: generate datasets with our own world models, then build, train and improve new AI models.",
     with: "On the CloudBee Platform",
     cta: { label: "See the platform", to: "/platform#web-app" },
   },

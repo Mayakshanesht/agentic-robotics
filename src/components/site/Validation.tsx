@@ -3,7 +3,7 @@ import { FadeUp, Kicker, Section } from "@/components/site/ui";
 import { KindBadge } from "@/components/site/Clip";
 
 const points = [
-  { title: "Generate the dataset", body: "Our world models create synthetic data for your task, with vision, touch and force." },
+  { title: "Generate the dataset", body: "Use the world models we train to create synthetic data for your task, with vision, touch and force." },
   { title: "Validate with test cases", body: "Choose the situations that matter to you and see how the skill handles each one." },
   { title: "Analyse safety", body: "Link your safety requirements to test cases and see what is still open." },
 ];
