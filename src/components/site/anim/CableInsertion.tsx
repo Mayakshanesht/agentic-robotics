@@ -18,6 +18,7 @@ export function CableInsertion() {
       <rect width="480" height="300" rx="16" fill="#F8FAFC" />
       <motion.path
         d={reduce ? cable[2] : cable[0]}
+        initial={{ d: reduce ? cable[2] : cable[0] }}
         animate={reduce ? undefined : { d: cable }}
         transition={loop}
         fill="none"
