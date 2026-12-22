@@ -25,7 +25,7 @@ export default function BlogPostTouch() {
       category="Research"
       date="6 October 2026"
       lede="Vision gets a robot to the object. Touch is what lets it finish the job."
-      closing="This is the part of the task we build data for: the moment of contact, recorded with touch and force alongside vision, and generated at a scale no one can reach by hand."
+      closing="This is the moment we care about most: contact, where seeing alone is not enough."
     >
       <P>
         Watch almost any manipulation demo and you will see the same pattern. A camera locates the cup, plans a grasp,

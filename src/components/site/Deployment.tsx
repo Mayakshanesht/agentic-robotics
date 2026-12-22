@@ -28,11 +28,11 @@ export function Deployment() {
           <Clip
             src="/media/g1-walk.mp4"
             poster="/media/g1-walk-poster.jpg"
-            alt="A simulated humanoid walks across a virtual twin of our lab and lifts a screwdriver from the bench"
+            alt="A simulated humanoid walks across a simulated room and lifts a screwdriver from the bench"
             kind="sim"
           />
           <h3 className="mt-3 text-xl font-bold text-foreground">Humanoid, longer task</h3>
-          <p className="mt-2 text-[16px] leading-relaxed text-[#13233B]">It walks to the bench in a virtual twin of our lab and lifts a screwdriver.</p>
+          <p className="mt-2 text-[16px] leading-relaxed text-[#13233B]">It walks to the bench in simulation and lifts a screwdriver.</p>
         </FadeUp>
       </div>
     </Section>

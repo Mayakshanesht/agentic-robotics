@@ -17,30 +17,6 @@ export const blogPosts = [
     category: "Research",
     slug: "/blog/the-last-mile-is-touch",
   },
-  {
-    title: "Why Physical AI Needs 4D Synthetic Data",
-    excerpt:
-      "Robot data is still collected one demonstration at a time, mostly vision only. The missing dimensions are time and contact, and both have to be generated.",
-    date: "Jan 15, 2026",
-    category: "Technology",
-    slug: "/blog/why-physical-ai-needs-4d-synthetic-data",
-  },
-  {
-    title: "Narrowing the Sim-to-Real Gap",
-    excerpt:
-      "Not a solved problem, and anyone who says otherwise is selling something. What the gap costs you, what we do about it, and what we will and will not publish.",
-    date: "Jan 10, 2026",
-    category: "Research",
-    slug: "/blog/sim-to-real-gap-solved",
-  },
-  {
-    title: "Introducing CloudBee Robotics",
-    excerpt:
-      "An RWTH Aachen spin-off building a platform for self-improving robots: contact-rich 4D synthetic data, and skills built for the cell they run in.",
-    date: "Jan 5, 2026",
-    category: "Announcement",
-    slug: "/blog/introducing-cloudbee-robotics",
-  },
 ];
 
 /**

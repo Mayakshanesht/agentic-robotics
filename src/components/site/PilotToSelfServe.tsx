@@ -9,7 +9,7 @@ import { FadeUp, Kicker, Section } from "@/components/site/ui";
 
 const steps = [
   { title: "Scoping call", body: "30 minutes to choose one task and agree what success means." },
-  { title: "Feasibility study", body: "2-3 weeks. Your task in a virtual twin, ending in a clear go or no-go." },
+  { title: "Feasibility study", body: "2-3 weeks. Your task tested in simulation, ending in a clear go or no-go." },
   { title: "Pilot", body: "3-4 weeks on a test cell. We measure success rate, cycle time and interventions." },
   { title: "Scale", body: "Add part variants, tasks and robots on the platform." },
 ];

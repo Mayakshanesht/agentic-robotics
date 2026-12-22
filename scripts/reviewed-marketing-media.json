@@ -3,12 +3,12 @@
   "assets": [
     {
       "path": "media/g1-walk-poster.jpg",
-      "sha256": "c4a73574e4962c466397cf4dbd7f9aafbc14b054de714441502e4b3733b8bbcd",
+      "sha256": "ee873239139af489bb50b1db50cd8d43612f0ee8850319a6e2f0643963afb4f9",
       "kind": "poster"
     },
     {
       "path": "media/g1-walk.mp4",
-      "sha256": "668b1207db970d61a32a093dd5ca1280dcc388e76feab9ba126b4378858ead9f",
+      "sha256": "d86f250571da4d46dfeda4ceff171c725ea62215214267571fb718cfd4d65382",
       "kind": "video"
     },
     {
@@ -133,7 +133,7 @@
     },
     {
       "path": "media/platform-film.mp4",
-      "sha256": "719a4c0d48dba7a9b8de12eff732ebc18333b547fdb608eb2c0e6231c2d9c9c5",
+      "sha256": "01b27e39340aaf10272d4e3d10f92ad36e70ee5d78bc50462c755df0bda53f3e",
       "kind": "video"
     },
     {
@@ -143,7 +143,7 @@
     },
     {
       "path": "media/platform-film-mobile.mp4",
-      "sha256": "6e42cd76a1cf9ecef3d42d78b8ba5b448adf96b82aaa749676ab5f3e7ebeb018",
+      "sha256": "5d85d2e2dca1dbe20e0cc9d2423901baf64e0352371845bcb9e45688a7fabc8f",
       "kind": "video"
     },
     {
@@ -168,7 +168,7 @@
     },
     {
       "path": "media/platform-film-de.mp4",
-      "sha256": "2605dad6c5e5695809cc24e01c8479931e9c7002edebd670e450a0d4f5faed85",
+      "sha256": "e1bf6485acb71b93f23b64ff512b8415e2dfd32d6f5de89e18b03bbc0e9da2a8",
       "kind": "video"
     },
     {
@@ -178,7 +178,7 @@
     },
     {
       "path": "media/platform-film-de-mobile.mp4",
-      "sha256": "2a425e805d8995c59340ba030302e7fc88e60d4b37cc91650846a52f74127253",
+      "sha256": "b7e409d755484a4713b25e58154d813429b5b6d59ef562a9c598e86d65d94459",
       "kind": "video"
     },
     {

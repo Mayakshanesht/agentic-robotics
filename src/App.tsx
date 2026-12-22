@@ -18,9 +18,6 @@ import Contact from "./pages/Contact";
 import Impressum from "./pages/Impressum";
 import Privacy from "./pages/Privacy";
 import Blog from "./pages/Blog";
-import BlogPost1 from "./pages/BlogPost1";
-import BlogPost2 from "./pages/BlogPost2";
-import BlogPost3 from "./pages/BlogPost3";
 import BlogPostTouch from "./pages/BlogPostTouch";
 import BlogPostDynamic from "./pages/BlogPostDynamic";
 import RequestAccess from "./pages/RequestAccess";
@@ -63,9 +60,9 @@ const App = () => (
           <Route path="/use-cases" element={<Navigate to="/platform" replace />} />
           <Route path="/team-careers" element={<Navigate to="/team" replace />} />
           <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/why-physical-ai-needs-4d-synthetic-data" element={<BlogPost1 />} />
-          <Route path="/blog/sim-to-real-gap-solved" element={<BlogPost2 />} />
-          <Route path="/blog/introducing-cloudbee-robotics" element={<BlogPost3 />} />
+          <Route path="/blog/why-physical-ai-needs-4d-synthetic-data" element={<Navigate to="/blog" replace />} />
+          <Route path="/blog/sim-to-real-gap-solved" element={<Navigate to="/blog" replace />} />
+          <Route path="/blog/introducing-cloudbee-robotics" element={<Navigate to="/blog" replace />} />
           <Route path="/blog/the-last-mile-is-touch" element={<BlogPostTouch />} />
           <Route path="/blog/:slug" element={<BlogPostDynamic />} />
           <Route path="/request-access" element={<RequestAccess />} />

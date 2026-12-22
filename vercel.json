@@ -4,6 +4,14 @@
   "buildCommand": "npm run check:public",
   "installCommand": "npm ci",
   "outputDirectory": "dist",
+  "redirects": [
+    {"source": "/blog/why-physical-ai-needs-4d-synthetic-data", "destination": "/blog", "permanent": true},
+    {"source": "/de/blog/why-physical-ai-needs-4d-synthetic-data", "destination": "/de/blog", "permanent": true},
+    {"source": "/blog/sim-to-real-gap-solved", "destination": "/blog", "permanent": true},
+    {"source": "/de/blog/sim-to-real-gap-solved", "destination": "/de/blog", "permanent": true},
+    {"source": "/blog/introducing-cloudbee-robotics", "destination": "/blog", "permanent": true},
+    {"source": "/de/blog/introducing-cloudbee-robotics", "destination": "/de/blog", "permanent": true}
+  ],
   "rewrites": [
     { "source": "/de", "destination": "/de/index.html" },
     { "source": "/de/(.*)", "destination": "/de/index.html" },
