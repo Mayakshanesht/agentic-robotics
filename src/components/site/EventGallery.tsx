@@ -2,7 +2,8 @@ import { Camera } from "lucide-react";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { FadeUp, Kicker, Section } from "@/components/site/ui";
 import lab from "@/assets/events/lab.jpg";
-import foundersFestival from "@/assets/events/founders-festival.jpg";
+import foundersFestival from "@/assets/events/founders-festival.webp";
+import deloitteFinal from "@/assets/events/deloitte-final.webp";
 import guestLecture from "@/assets/events/guest-lecture.jpg";
 
 type Photo = { src: string; alt: string; caption: string };
@@ -16,6 +17,7 @@ type Photo = { src: string; alt: string; caption: string };
 const photos: Photo[] = [
   { src: foundersFestival, alt: "The CloudBee Robotics team at their booth at the Founders Festival in Aachen", caption: "Our booth at the Founders Festival, Aachen" },
   { src: guestLecture, alt: "Mayur Waghchoure giving a guest lecture at the RWTH International Academy", caption: "Guest lecture at the RWTH International Academy" },
+  { src: deloitteFinal, alt: "Mayur Waghchoure on stage at the Deloitte Problem-Solution Fit final", caption: "Finalist at the Deloitte Problem-Solution Fit final" },
   { src: lab, alt: "The CloudBee Robotics hardware lab in Aachen", caption: "Our hardware lab, Aachen" },
 ];
 

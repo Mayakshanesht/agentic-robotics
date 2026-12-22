@@ -9,6 +9,7 @@ import { RealLab } from "@/components/site/RealLab";
 import { VideoBlock } from "@/components/site/VideoBlock";
 import { Traction } from "@/components/site/Traction";
 import { InvestorBand } from "@/components/site/InvestorBand";
+import { NewsEvents } from "@/components/site/NewsEvents";
 import { FaqWidget } from "@/components/FaqWidget";
 
 const Index = () => {
@@ -45,6 +46,7 @@ const Index = () => {
       <RealLab photosOnly />
       <StartHere />
       <Traction />
+      <NewsEvents />
       <InvestorBand />
       <FaqWidget />
     </PageShell>
