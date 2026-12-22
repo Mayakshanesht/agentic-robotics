@@ -268,7 +268,7 @@
     },
     {
       "path": "media/platform-film.mp4",
-      "sha256": "b1c5cc7f075a2989e110772ffc143b6a90391581ba3521e07a7561be6c5bb389",
+      "sha256": "dd28ba12d15570a341a1c93f1adb7171ebd7c4578b69bcb9e51fbe01e18efb65",
       "kind": "video"
     },
     {
@@ -278,7 +278,7 @@
     },
     {
       "path": "media/platform-film-mobile.mp4",
-      "sha256": "54924a2ec745688236178bb8a6495637aa59203b09f4919fa58d3ffe43a26fec",
+      "sha256": "e3448dd3f8b7fb22d37f4d4ec2cd586636b79c3b98b57be55629cae07c342b69",
       "kind": "video"
     },
     {

@@ -38,8 +38,8 @@ const Index = () => {
         mobileSrc="/media/platform-film-mobile.mp4"
         mobilePoster="/media/platform-film-mobile-poster.jpg"
         mobileAspect="aspect-[4/5]"
-        alt="A 44 second film without sound: a person shows a robot a task, the bench is rebuilt in simulation, practice runs are generated, a model is trained, a failed step is tried again and the skill is deployed"
-        caption="44 seconds, no sound. Real robots, simulation and illustrations are labelled in the film."
+        alt="A 48 second film without sound: a task is typed in one sentence, a person shows it to a robot, the bench is rebuilt in simulation, practice runs are generated, a model is trained, a failed step is tried again and the skill is deployed"
+        caption="48 seconds, no sound. Real robots, simulation and illustrations are labelled in the film."
       />
       <RealLab photosOnly />
       <StartHere />
