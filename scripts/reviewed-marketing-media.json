@@ -2,56 +2,6 @@
   "review": "Exact original website assets from commit 64c7e1a restored per the user's explicit request to restore the original content, layout and videos. Checksums verify original bytes. Original overlays, audio and metadata are retained; this registration does not claim outcome-only crops or exhaustive frame-by-frame inspection.",
   "assets": [
     {
-      "path": "media/contact-rich-mobile-poster.jpg",
-      "sha256": "03a61ed41e12112c2c3a52a1224fdbdaa6f30c6b211cdafa16be54ca5d6e41a8",
-      "kind": "poster"
-    },
-    {
-      "path": "media/contact-rich-mobile.mp4",
-      "sha256": "a7a7d754f4fa9326fcca1717ccaf632c69d7bcb0e8cbddfa20897916fca326a0",
-      "kind": "video"
-    },
-    {
-      "path": "media/contact-rich-poster.jpg",
-      "sha256": "efbf86fba9a0b0e1c9ae029ba16d711cde9d436209db8eedaf2c7ad6792fa7f1",
-      "kind": "poster"
-    },
-    {
-      "path": "media/contact-rich.mp4",
-      "sha256": "66e6bdb89c8d86b29197ad3e53c2bcb5e64948abe8df5af8c752734c7bacbf02",
-      "kind": "video"
-    },
-    {
-      "path": "media/dataset-generation-mobile-poster.jpg",
-      "sha256": "7d9b15d5d8d620095b237ddbf7a71feae375b140866bdaa5ab1eb5cc73d3a889",
-      "kind": "poster"
-    },
-    {
-      "path": "media/dataset-generation-mobile.mp4",
-      "sha256": "d744e644766a0580f9da9b832516efd9e93f30296264ae16fb6f31383b7acd1c",
-      "kind": "video"
-    },
-    {
-      "path": "media/dataset-generation-poster.jpg",
-      "sha256": "20f65292e0767e93b11b72f3fdd74a3e9c6e325efb1b54d36b9e4240f1a64d9e",
-      "kind": "poster"
-    },
-    {
-      "path": "media/dataset-generation.mp4",
-      "sha256": "f60d57018ff3abc394c59a88a89170964735746965ce648b30b3073f197cc8a4",
-      "kind": "video"
-    },
-    {
-      "path": "media/g1-walk-hero-poster.jpg",
-      "sha256": "2901cbb562d1574ee4fcea29d4d382ea63fe61d0345aab222128e4ad2e7611cb",
-      "kind": "poster"
-    },
-    {
-      "path": "media/g1-walk-hero.mp4",
-      "sha256": "5f0ccf28508f2c8250292276e0ae4016332a8d49f9ce12a9d053115aaeb22495",
-      "kind": "video"
-    },
-    {
       "path": "media/g1-walk-poster.jpg",
       "sha256": "c4a73574e4962c466397cf4dbd7f9aafbc14b054de714441502e4b3733b8bbcd",
       "kind": "poster"
@@ -107,33 +57,8 @@
       "kind": "video"
     },
     {
-      "path": "media/twin-room-poster.jpg",
-      "sha256": "bd35ccde32f28b9aca9dbd03a9f48571446edbabc1f79718bf48b7cf3d6eb01b",
-      "kind": "poster"
-    },
-    {
-      "path": "media/twin-room.mp4",
-      "sha256": "d016dda04cc09a2d436fedcf2bd30e45f608b708a4315210123e6e150cf56cd3",
-      "kind": "video"
-    },
-    {
-      "path": "media/walkthrough-poster.jpg",
-      "sha256": "040b2623e65c6e79ae8bbadedab7e201284ba9f7d661b7d98b643161b71df553",
-      "kind": "poster"
-    },
-    {
-      "path": "media/walkthrough.mp4",
-      "sha256": "ba9767cd6375d9119cddd3919f2e974b9192b3260ef9f65a248a11c42ddbeb27",
-      "kind": "video"
-    },
-    {
       "path": "videos/robot-demo.mp4",
       "sha256": "607073735e42044b9ccabeb884136b0b800f8facd9a7e38bc20b3bb732072c82",
-      "kind": "video"
-    },
-    {
-      "path": "videos/video-to-motion.mp4",
-      "sha256": "e63ca5cecd7fb0dd3926ae1ecf69621a4bb6b2fc179d95727b2e5bf038b784a3",
       "kind": "video"
     },
     {
@@ -238,22 +163,22 @@
     },
     {
       "path": "media/platform-film.mp4",
-      "sha256": "dd28ba12d15570a341a1c93f1adb7171ebd7c4578b69bcb9e51fbe01e18efb65",
+      "sha256": "36248a631559de9a62cdeddfa184b3ed624bdd3d06f1e41f3350331f5bdc6b4d",
       "kind": "video"
     },
     {
       "path": "media/platform-film-poster.jpg",
-      "sha256": "0e92cd57350d5449a09398d8f17394b4f444938b552e1e6c42b0e4e14775edb8",
+      "sha256": "d54cb1a16c35bdec58882806a6d0535190e997bc517b238a094e194167af12e0",
       "kind": "poster"
     },
     {
       "path": "media/platform-film-mobile.mp4",
-      "sha256": "e3448dd3f8b7fb22d37f4d4ec2cd586636b79c3b98b57be55629cae07c342b69",
+      "sha256": "53a314943ff06015622ce5bf5013e4a35931787b1d8da4fa2f254c9aee5add77",
       "kind": "video"
     },
     {
       "path": "media/platform-film-mobile-poster.jpg",
-      "sha256": "620a4de84b25fa735a7abea8e4782a3f5c860d95beada50a99c8c95caeee14ce",
+      "sha256": "8907771d2f27ef6931e8b53ecfeef620491189915e696ee4b23fbd3fb883f37c",
       "kind": "poster"
     },
     {
@@ -318,7 +243,7 @@
     },
     {
       "path": "media/social-preview.jpg",
-      "sha256": "92842b8a91eff5e36cf1187ce782da7571c87485873c275b0d028b8995132dda",
+      "sha256": "d05719e01001b8089556681cd1829190ecfed83e8169b9ddbc01cb3c161c5c6e",
       "kind": "poster"
     }
   ]

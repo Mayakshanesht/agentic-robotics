@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Linkedin } from "lucide-react";
-import { LogoBadge } from "@/components/Navbar";
+import { Logo } from "@/components/Navbar";
 import { CONTACT_EMAIL } from "@/data/company";
 
 const linkedInUrl = "https://www.linkedin.com/company/cloudbeerobotics/";
@@ -31,7 +31,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-3">
           <div className="max-w-sm">
             <Link to="/" className="mb-4 inline-block" aria-label="CloudBee Robotics - home">
-              <LogoBadge className="h-9" />
+              <Logo className="h-16" />
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">CloudBee Robotics · Aachen, Germany</p>
             <a

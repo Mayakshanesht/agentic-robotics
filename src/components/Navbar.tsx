@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import logo from "@/assets/logo.webp";
+import logo from "@/assets/logo.svg";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 
 const navLinks = [
@@ -17,13 +17,9 @@ const navLinks = [
 
 export const BOOK_A_PILOT = BOOK_A_PILOT_PATH;
 
-/** Navy badge: the logo is drawn for dark backgrounds, so it never sits directly on white. */
-export function LogoBadge({ className = "h-10" }: { className?: string }) {
-  return (
-    <span className="inline-flex items-center justify-center rounded-xl bg-[#0A1C33] p-2.5">
-      <img src={logo} alt="CloudBee Robotics" className={`${className} w-auto`} />
-    </span>
-  );
+/** The logo is drawn for light backgrounds. */
+export function Logo({ className = "h-12" }: { className?: string }) {
+  return <img src={logo} alt="CloudBee Robotics" width={18432} height={6108} className={`${className} w-auto`} />;
 }
 
 export function Navbar() {
@@ -37,7 +33,7 @@ export function Navbar() {
       <div className="section-container">
         <div className="flex h-16 items-center justify-between lg:h-20">
           <Link to="/" aria-label="CloudBee Robotics home">
-            <LogoBadge className="h-8 lg:h-9" />
+            <Logo className="h-12 lg:h-14" />
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">

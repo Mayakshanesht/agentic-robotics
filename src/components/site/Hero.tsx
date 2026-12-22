@@ -6,6 +6,8 @@ import { RecoveryFigure } from "@/components/site/anim/RecoveryFigure";
 import { KindBadge, type ClipKind } from "@/components/site/Clip";
 import { secondaryButton } from "@/components/site/PageHero";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
+import lecture from "@/assets/hero/slide-lecture.webp";
+import pitch from "@/assets/hero/slide-pitch.webp";
 
 type Slide = {
   tab: string;
@@ -13,7 +15,7 @@ type Slide = {
   body: string;
   cta: { label: string; to: string };
   more: { label: string; to: string };
-  /** Without a clip, the slide shows the recovery illustration. */
+  /** Without a clip or photos, the slide shows the recovery illustration. */
   clip?: string;
   poster?: string;
   position?: string;
@@ -22,6 +24,13 @@ type Slide = {
   kind: ClipKind;
   caption: string;
   alt?: string;
+  /** Replaces the default badge text. */
+  label?: string;
+  /** Shows the whole clip in a frame instead of cropping it to the edge. */
+  framed?: boolean;
+  /** Two photos that take turns while the slide is shown. */
+  photos?: { src: string; alt: string; position: string }[];
+  ms?: number;
 };
 
 const FADE_WIDE =
@@ -31,7 +40,7 @@ const FADE_SHORT =
 const FADE_ARMS =
   "lg:left-[8%] lg:w-[92%] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.6)_12%,black_24%)]";
 
-/** The promise first, then one slide for each of the four things we build. */
+/** The promise first, then the web app, one slide for each of the four things we build, and the people behind it. */
 const slides: Slide[] = [
   {
     tab: "Overview",
@@ -46,6 +55,21 @@ const slides: Slide[] = [
     kind: "real",
     caption: "Guided by a person",
     alt: "A two-armed robot with dexterous hands grasps a steel bottle in our lab, guided by a person",
+  },
+  {
+    tab: "Web app",
+    title: ["Build a skill in", "your browser."],
+    body: "Describe the task, generate the data, train the model and connect your robot. In development, used today in guided pilots.",
+    cta: { label: "See the web app", to: "/platform#web-app" },
+    more: { label: "Join the waitlist", to: "/pilots#waitlist" },
+    clip: "/media/app-tour.mp4",
+    poster: "/media/app-tour-poster.jpg",
+    framed: true,
+    kind: "sim",
+    label: "Web app",
+    caption: "With simulation",
+    alt: "A tour of the CloudBee web app: a task is described, a dataset is generated, a model is trained and a robot is connected",
+    ms: 25000,
   },
   {
     tab: "Data",
@@ -98,6 +122,21 @@ const slides: Slide[] = [
     caption: "Passing a screwdriver, 2x speed",
     alt: "Robot arms in our lab pass a screwdriver along the bench and place it in an orange box, shown at double speed",
   },
+  {
+    tab: "Company",
+    title: ["Built in Aachen,", "shown in person."],
+    body: "We build in our own robot lab and present the work ourselves, to customers, students and investors.",
+    cta: { label: "Meet the team", to: "/team" },
+    more: { label: "For investors", to: "/investors" },
+    kind: "real",
+    label: "Photo",
+    caption: "Mayur, our founder",
+    photos: [
+      { src: lecture, alt: "Mayur Waghchoure giving a guest lecture at the RWTH International Academy", position: "object-[72%_40%]" },
+      { src: pitch, alt: "Mayur Waghchoure presenting CloudBee Robotics beside a large screen", position: "object-[60%_35%]" },
+    ],
+    ms: 10000,
+  },
 ];
 
 const SLIDE_MS = 8000;
@@ -108,13 +147,23 @@ export function Hero() {
   const [paused, setPaused] = useState(false);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
+  const [second, setSecond] = useState(false);
   const running = !paused && !reduce;
 
   const go = (i: number) => setIdx((i + slides.length) % slides.length);
 
   useEffect(() => {
     if (!running) return;
-    const t = setTimeout(() => setIdx((i) => (i + 1) % slides.length), SLIDE_MS);
+    const t = setTimeout(() => setIdx((i) => (i + 1) % slides.length), slides[idx].ms ?? SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [idx, running]);
+
+  // Photo slides start on the first photo and move to the second halfway through.
+  useEffect(() => {
+    if (!slides[idx].photos) return;
+    setSecond(false);
+    if (!running) return;
+    const t = setTimeout(() => setSecond(true), (slides[idx].ms ?? SLIDE_MS) / 2);
     return () => clearTimeout(t);
   }, [idx, running]);
 
@@ -147,6 +196,48 @@ export function Hero() {
       <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:top-20 lg:aspect-auto lg:w-[66%]">
         {slides.map((s, i) => {
           const look = `absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${s.position} ${s.frame} ${i === idx ? "opacity-100" : "opacity-0"}`;
+          if (s.photos) {
+            return (
+              <div
+                key={s.tab}
+                aria-hidden={i !== idx}
+                className={`absolute inset-0 transition-opacity duration-1000 lg:left-[30%] lg:[mask-image:linear-gradient(to_right,transparent,black_22%)] ${i === idx ? "opacity-100" : "opacity-0"}`}
+              >
+                {seen.has(i) &&
+                  s.photos.map((p, n) => (
+                    <img
+                      key={p.src}
+                      src={p.src}
+                      alt={p.alt}
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${p.position} ${n === 0 || second ? "opacity-100" : "opacity-0"}`}
+                    />
+                  ))}
+              </div>
+            );
+          }
+          if (s.clip && s.framed) {
+            return (
+              <div
+                key={s.tab}
+                aria-hidden={i !== idx}
+                className={`absolute inset-0 flex items-center justify-center bg-gradient-to-l from-[#E6F5F3] to-white px-4 pb-8 pt-4 transition-opacity duration-1000 lg:justify-end lg:pb-20 lg:pl-[16%] lg:pr-[4%] lg:pt-4 ${i === idx ? "opacity-100" : "opacity-0"}`}
+              >
+                <video
+                  ref={(el) => {
+                    videos.current[i] = el;
+                  }}
+                  src={seen.has(i) ? s.clip : undefined}
+                  poster={seen.has(i) ? s.poster : undefined}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={s.alt}
+                  className="aspect-video max-h-full w-full rounded-2xl border border-border bg-white object-cover shadow-[0_24px_60px_rgba(11,27,51,0.14)]"
+                />
+              </div>
+            );
+          }
           if (!s.clip) {
             return (
               <div
@@ -213,25 +304,25 @@ export function Hero() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 pb-7">
-          <div className="grid w-full grid-cols-5 gap-2 sm:w-auto sm:gap-4" role="group" aria-label="Choose a slide">
+          <div className="grid w-full grid-cols-7 gap-2 sm:w-auto sm:gap-3" role="group" aria-label="Choose a slide">
             {slides.map((s, i) => (
-              <button key={s.tab} type="button" aria-pressed={i === idx} onClick={() => go(i)} className="group text-left sm:w-[6.5rem]">
+              <button key={s.tab} type="button" aria-pressed={i === idx} onClick={() => go(i)} className="group text-left sm:w-[5.25rem]">
                 <span className="block h-[3px] overflow-hidden rounded-full bg-[#CBD5E1]">
                   {i === idx && (
                     <span
                       key={`${idx}-${running}`}
                       className="block h-full w-full origin-left bg-primary"
-                      style={running ? { animation: `slide-fill ${SLIDE_MS}ms linear both` } : undefined}
+                      style={running ? { animation: `slide-fill ${s.ms ?? SLIDE_MS}ms linear both` } : undefined}
                     />
                   )}
                 </span>
-                <span className={`mt-2.5 block text-[11px] font-semibold sm:text-sm ${i === idx ? "text-foreground" : "text-[#475569] group-hover:text-primary"}`}>{s.tab}</span>
+                <span className={`mt-2.5 block text-[13px] font-semibold max-sm:sr-only sm:text-sm ${i === idx ? "text-foreground" : "text-[#475569] group-hover:text-primary"}`}>{s.tab}</span>
               </button>
             ))}
           </div>
           <div className="flex w-full items-center justify-between gap-4 sm:w-auto lg:mr-20">
             <span className={`inline-flex min-h-8 items-center gap-2.5 rounded-full bg-white/90 py-1 pr-3.5 text-[13px] font-medium text-[#13233B] pl-1`}>
-              <KindBadge kind={slides[idx].kind} className="shrink-0 whitespace-nowrap" />
+              <KindBadge kind={slides[idx].kind} label={slides[idx].label} className="shrink-0 whitespace-nowrap" />
               {slides[idx].caption}
             </span>
             <span className="flex gap-1.5">
