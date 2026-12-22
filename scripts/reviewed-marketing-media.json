@@ -285,6 +285,46 @@
       "path": "media/platform-film-mobile-poster.jpg",
       "sha256": "620a4de84b25fa735a7abea8e4782a3f5c860d95beada50a99c8c95caeee14ce",
       "kind": "poster"
+    },
+    {
+      "path": "media/app-tour.mp4",
+      "sha256": "795afcc432ea7970c5a8de5d4c13428fbe946baf5ec6c6a7dede829dd778a364",
+      "kind": "video"
+    },
+    {
+      "path": "media/app-tour-poster.jpg",
+      "sha256": "ae7f7067f2c30e543017a99fa48d86abbcb21093a61d668610d7e306ba8bdad4",
+      "kind": "poster"
+    },
+    {
+      "path": "media/app-1-describe.mp4",
+      "sha256": "e9a5ae9b5665421ef95716a446fdc4d88292cf953e055ef9e5f55bd42692bb55",
+      "kind": "video"
+    },
+    {
+      "path": "media/app-1-describe-poster.jpg",
+      "sha256": "9ea2771955ed508c0b015898162045942b0325303a8c1e1a2503fec7a53b31ab",
+      "kind": "poster"
+    },
+    {
+      "path": "media/app-2-twin.mp4",
+      "sha256": "542a3eacb4a23ef6f0b4719c2d887af40db73117f2a99787a7c8dae628cccc6b",
+      "kind": "video"
+    },
+    {
+      "path": "media/app-2-twin-poster.jpg",
+      "sha256": "c5ca9a81ae2301bea833f60ac0b27ad7a64747b8c1336fb5e3ff32e9c7a21927",
+      "kind": "poster"
+    },
+    {
+      "path": "media/app-3-dataset.mp4",
+      "sha256": "8fd3f9fe8130a25a6cb3c68f11c1d6b7cf19f7be9d382a3cd497c72acf237ae8",
+      "kind": "video"
+    },
+    {
+      "path": "media/app-3-dataset-poster.jpg",
+      "sha256": "329e852c82d5e13b5b1a6ba627f2de903550cb7a191231120591e1268da6df6b",
+      "kind": "poster"
     }
   ]
 }

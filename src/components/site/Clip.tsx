@@ -6,7 +6,7 @@ export type ClipKind = "real" | "sim" | "illustration";
 const LABEL: Record<ClipKind, string> = { real: "Real robot", sim: "Simulation", illustration: "Illustration" };
 
 /** Every demo says what it is, so a simulated run is never mistaken for hardware. */
-export function KindBadge({ kind, className = "" }: { kind: ClipKind; className?: string }) {
+export function KindBadge({ kind, label, className = "" }: { kind: ClipKind; label?: string; className?: string }) {
   return (
     <span
       className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
@@ -14,7 +14,7 @@ export function KindBadge({ kind, className = "" }: { kind: ClipKind; className?
       } ${className}`}
     >
       {kind === "real" && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
-      {LABEL[kind]}
+      {label ?? LABEL[kind]}
     </span>
   );
 }
@@ -25,6 +25,7 @@ export function Clip({
   poster,
   alt,
   kind,
+  label,
   aspect = "aspect-video",
   position = "object-center",
   controls = true,
@@ -34,6 +35,8 @@ export function Clip({
   poster: string;
   alt: string;
   kind: ClipKind;
+  /** Replaces the badge text when a clip mixes sources, e.g. "Real and simulated". */
+  label?: string;
   aspect?: string;
   /** Which part of the frame to keep when it is cropped, e.g. "object-top". */
   position?: string;
@@ -73,7 +76,7 @@ export function Clip({
           className={`${aspect} ${position} w-full object-cover`}
         />
       </div>
-      <KindBadge kind={kind} className="mt-4" />
+      <KindBadge kind={kind} label={label} className="mt-4" />
     </div>
   );
 }
