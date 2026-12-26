@@ -6,6 +6,7 @@ import { ProductIntro } from "@/components/site/Products";
 import { WhoTrains } from "@/components/site/WhoTrains";
 import { Recovery } from "@/components/site/Recovery";
 import { Deployment } from "@/components/site/Deployment";
+import { Navigation } from "@/components/site/Navigation";
 import { LearnStory } from "@/components/site/LearnStory";
 import { VideoBlock } from "@/components/site/VideoBlock";
 import { SelfImproving } from "@/components/site/SelfImproving";
@@ -69,6 +70,7 @@ export default function PlatformPage() {
 
       <ProductIntro id="os" anchor="os" />
       <Deployment />
+      <Navigation />
       <Recovery />
       <SelfImproving />
       <Robots />

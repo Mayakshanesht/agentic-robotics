@@ -2,6 +2,26 @@
   "review": "Exact original website assets from commit 64c7e1a restored per the user's explicit request to restore the original content, layout and videos. Checksums verify original bytes. Original overlays, audio and metadata are retained; this registration does not claim outcome-only crops or exhaustive frame-by-frame inspection.",
   "assets": [
     {
+      "path": "media/app-tour-poster.jpg",
+      "sha256": "82f59ad060f57d662b322adf8cde5bd8f2de583a50cbfdc26f276ad8f919ab30",
+      "kind": "poster"
+    },
+    {
+      "path": "media/app-tour.mp4",
+      "sha256": "1b3e50e46c52b1898e91d7777dcf929e643cc8f5f8dad762b02438675c9a994d",
+      "kind": "video"
+    },
+    {
+      "path": "media/arms-screwdriver-poster.jpg",
+      "sha256": "f296560e62563c80a5e263a939f5752127a57c94327587b475755a7a5b3f0ee9",
+      "kind": "poster"
+    },
+    {
+      "path": "media/arms-screwdriver.mp4",
+      "sha256": "af8be887920072a29e8a0c3a006e3e5a6be8f2921cb8f24a666bb98ec63506fa",
+      "kind": "video"
+    },
+    {
       "path": "media/g1-walk-poster.jpg",
       "sha256": "ee873239139af489bb50b1db50cd8d43612f0ee8850319a6e2f0643963afb4f9",
       "kind": "poster"
@@ -12,49 +32,19 @@
       "kind": "video"
     },
     {
-      "path": "media/robot-demo-poster.jpg",
-      "sha256": "23966d1e40e963be13ca28510f8bc0d7dc244d5b7a33b0153aaec65393d60c6a",
-      "kind": "poster"
+      "path": "media/lab-bench.jpg",
+      "sha256": "506d4ef305cb4405777830896f04a98ec7f6b6d49e8320f1b9195a31304701a3",
+      "kind": "photo"
     },
     {
-      "path": "media/trained-model-mobile-poster.jpg",
-      "sha256": "ff176af133a0fac37d59257781480b97e35babaa6e4caca9488f1b963970b1b2",
-      "kind": "poster"
+      "path": "media/lab-hands.jpg",
+      "sha256": "ed5f31e6e0a7f9b445d7e5ffebb820f197512d2c2155429ec7d4448b62f27d9e",
+      "kind": "photo"
     },
     {
-      "path": "media/trained-model-mobile.mp4",
-      "sha256": "fa8c8cecf542a783d114678a57857c337ac8e65f48ac62ac2b6ad3c3a8103b9d",
-      "kind": "video"
-    },
-    {
-      "path": "media/trained-model-poster.jpg",
-      "sha256": "c10cecc21b3cfdbb32c35230666233ff2d6c5f8d6f3504410e5f2541b0796ee3",
-      "kind": "poster"
-    },
-    {
-      "path": "media/trained-model.mp4",
-      "sha256": "e2091ef480c38c002ec714686af7f6e0078ff0be3b73b93ca7423643007d2fab",
-      "kind": "video"
-    },
-    {
-      "path": "videos/robot-demo.mp4",
-      "sha256": "607073735e42044b9ccabeb884136b0b800f8facd9a7e38bc20b3bb732072c82",
-      "kind": "video"
-    },
-    {
-      "path": "src/assets/hero-animation.gif",
-      "sha256": "c2c8ae7821139609b1a4d985eeed9aab4fa00ff76cd8ac70d9dd060583684bc6",
-      "kind": "animation"
-    },
-    {
-      "path": "src/assets/hero/humanoid-pallet.mp4",
-      "sha256": "76a76546acd7efdf22cbe03839264b3f675b8f4939d504050f65e96c5ac239a6",
-      "kind": "video"
-    },
-    {
-      "path": "src/assets/scene_generation_demo.mp4",
-      "sha256": "8387f8d206ea79a7b62e9dbe63bbd7525c2d79f2eacad31127ce532d5f969440",
-      "kind": "video"
+      "path": "media/lab-room.jpg",
+      "sha256": "4da83226108cecd0ceff1affd747580589c5714817b2860daa65cea1ced9ea9e",
+      "kind": "photo"
     },
     {
       "path": "media/learn-1-show-poster.jpg",
@@ -97,83 +87,28 @@
       "kind": "video"
     },
     {
-      "path": "media/teleop-hands.mp4",
-      "sha256": "74a61e5884b7e76b872fd4ebec4763a2da7a1f237d1d6c33d09ea0aa0f9f4162",
-      "kind": "video"
-    },
-    {
-      "path": "media/teleop-hands-poster.jpg",
-      "sha256": "7bfb8a801462a5585d312c3fe5e5e7759a479a17ccb40c18cb3a345e0e7700bd",
+      "path": "media/nav-fetch-poster.jpg",
+      "sha256": "43ce0a65ce69b7395ba21a1f470d002a6ba3157926a4195f9440689855d84004",
       "kind": "poster"
     },
     {
-      "path": "media/lab-hands.jpg",
-      "sha256": "ed5f31e6e0a7f9b445d7e5ffebb820f197512d2c2155429ec7d4448b62f27d9e",
-      "kind": "photo"
-    },
-    {
-      "path": "media/lab-bench.jpg",
-      "sha256": "506d4ef305cb4405777830896f04a98ec7f6b6d49e8320f1b9195a31304701a3",
-      "kind": "photo"
-    },
-    {
-      "path": "media/lab-room.jpg",
-      "sha256": "4da83226108cecd0ceff1affd747580589c5714817b2860daa65cea1ced9ea9e",
-      "kind": "photo"
-    },
-    {
-      "path": "media/arms-screwdriver.mp4",
-      "sha256": "af8be887920072a29e8a0c3a006e3e5a6be8f2921cb8f24a666bb98ec63506fa",
+      "path": "media/nav-fetch.mp4",
+      "sha256": "55598c3910ce69dac6cb5775655a75f2b519a828c79f0da5f8829bd0ea0791dc",
       "kind": "video"
     },
     {
-      "path": "media/arms-screwdriver-poster.jpg",
-      "sha256": "f296560e62563c80a5e263a939f5752127a57c94327587b475755a7a5b3f0ee9",
+      "path": "media/nav-find-poster.jpg",
+      "sha256": "b08062373c43b71dd9e7cca51782e2df3cf3411580538fb223e0b81e099fde45",
       "kind": "poster"
     },
     {
-      "path": "media/platform-film.mp4",
-      "sha256": "01b27e39340aaf10272d4e3d10f92ad36e70ee5d78bc50462c755df0bda53f3e",
+      "path": "media/nav-find.mp4",
+      "sha256": "ff34c4010ad04aab5ac0925e46744d7787ace9fc883827385c8969680ad1ab93",
       "kind": "video"
     },
     {
-      "path": "media/platform-film-poster.jpg",
-      "sha256": "f3d28cc46775a33b70df6dd3e31c862e0aa289cca307e4c6c91316ffbad01d7b",
-      "kind": "poster"
-    },
-    {
-      "path": "media/platform-film-mobile.mp4",
-      "sha256": "5d85d2e2dca1dbe20e0cc9d2423901baf64e0352371845bcb9e45688a7fabc8f",
-      "kind": "video"
-    },
-    {
-      "path": "media/platform-film-mobile-poster.jpg",
-      "sha256": "3ddd4892f5c90c6b02fc46a48914a2294a156d4c3425869f21f6e9b42627593e",
-      "kind": "poster"
-    },
-    {
-      "path": "media/app-tour.mp4",
-      "sha256": "1b3e50e46c52b1898e91d7777dcf929e643cc8f5f8dad762b02438675c9a994d",
-      "kind": "video"
-    },
-    {
-      "path": "media/app-tour-poster.jpg",
-      "sha256": "82f59ad060f57d662b322adf8cde5bd8f2de583a50cbfdc26f276ad8f919ab30",
-      "kind": "poster"
-    },
-    {
-      "path": "media/social-preview.jpg",
-      "sha256": "a9a49359fa40f75cf2d4640b42d48369882b3e4b28f08a94e16bb21259646174",
-      "kind": "poster"
-    },
-    {
-      "path": "media/platform-film-de.mp4",
-      "sha256": "e1bf6485acb71b93f23b64ff512b8415e2dfd32d6f5de89e18b03bbc0e9da2a8",
-      "kind": "video"
-    },
-    {
-      "path": "media/platform-film-de-poster.jpg",
-      "sha256": "fc2e72fdd1233a08e30ca679efc0f170b4f24f7d1a4bed793b2e26e4dfdfe791",
+      "path": "media/platform-film-de-mobile-poster.jpg",
+      "sha256": "fde1a34eb73ac45eadc1418feb73f517f58d28ea800e345d12daf66df594ca25",
       "kind": "poster"
     },
     {
@@ -182,9 +117,94 @@
       "kind": "video"
     },
     {
-      "path": "media/platform-film-de-mobile-poster.jpg",
-      "sha256": "fde1a34eb73ac45eadc1418feb73f517f58d28ea800e345d12daf66df594ca25",
+      "path": "media/platform-film-de-poster.jpg",
+      "sha256": "fc2e72fdd1233a08e30ca679efc0f170b4f24f7d1a4bed793b2e26e4dfdfe791",
       "kind": "poster"
+    },
+    {
+      "path": "media/platform-film-de.mp4",
+      "sha256": "e1bf6485acb71b93f23b64ff512b8415e2dfd32d6f5de89e18b03bbc0e9da2a8",
+      "kind": "video"
+    },
+    {
+      "path": "media/platform-film-mobile-poster.jpg",
+      "sha256": "3ddd4892f5c90c6b02fc46a48914a2294a156d4c3425869f21f6e9b42627593e",
+      "kind": "poster"
+    },
+    {
+      "path": "media/platform-film-mobile.mp4",
+      "sha256": "5d85d2e2dca1dbe20e0cc9d2423901baf64e0352371845bcb9e45688a7fabc8f",
+      "kind": "video"
+    },
+    {
+      "path": "media/platform-film-poster.jpg",
+      "sha256": "f3d28cc46775a33b70df6dd3e31c862e0aa289cca307e4c6c91316ffbad01d7b",
+      "kind": "poster"
+    },
+    {
+      "path": "media/platform-film.mp4",
+      "sha256": "01b27e39340aaf10272d4e3d10f92ad36e70ee5d78bc50462c755df0bda53f3e",
+      "kind": "video"
+    },
+    {
+      "path": "media/robot-demo-poster.jpg",
+      "sha256": "23966d1e40e963be13ca28510f8bc0d7dc244d5b7a33b0153aaec65393d60c6a",
+      "kind": "poster"
+    },
+    {
+      "path": "media/social-preview.jpg",
+      "sha256": "a9a49359fa40f75cf2d4640b42d48369882b3e4b28f08a94e16bb21259646174",
+      "kind": "poster"
+    },
+    {
+      "path": "media/teleop-hands-poster.jpg",
+      "sha256": "7bfb8a801462a5585d312c3fe5e5e7759a479a17ccb40c18cb3a345e0e7700bd",
+      "kind": "poster"
+    },
+    {
+      "path": "media/teleop-hands.mp4",
+      "sha256": "74a61e5884b7e76b872fd4ebec4763a2da7a1f237d1d6c33d09ea0aa0f9f4162",
+      "kind": "video"
+    },
+    {
+      "path": "media/trained-model-mobile-poster.jpg",
+      "sha256": "ff176af133a0fac37d59257781480b97e35babaa6e4caca9488f1b963970b1b2",
+      "kind": "poster"
+    },
+    {
+      "path": "media/trained-model-mobile.mp4",
+      "sha256": "fa8c8cecf542a783d114678a57857c337ac8e65f48ac62ac2b6ad3c3a8103b9d",
+      "kind": "video"
+    },
+    {
+      "path": "media/trained-model-poster.jpg",
+      "sha256": "c10cecc21b3cfdbb32c35230666233ff2d6c5f8d6f3504410e5f2541b0796ee3",
+      "kind": "poster"
+    },
+    {
+      "path": "media/trained-model.mp4",
+      "sha256": "e2091ef480c38c002ec714686af7f6e0078ff0be3b73b93ca7423643007d2fab",
+      "kind": "video"
+    },
+    {
+      "path": "src/assets/hero-animation.gif",
+      "sha256": "c2c8ae7821139609b1a4d985eeed9aab4fa00ff76cd8ac70d9dd060583684bc6",
+      "kind": "animation"
+    },
+    {
+      "path": "src/assets/hero/humanoid-pallet.mp4",
+      "sha256": "76a76546acd7efdf22cbe03839264b3f675b8f4939d504050f65e96c5ac239a6",
+      "kind": "video"
+    },
+    {
+      "path": "src/assets/scene_generation_demo.mp4",
+      "sha256": "8387f8d206ea79a7b62e9dbe63bbd7525c2d79f2eacad31127ce532d5f969440",
+      "kind": "video"
+    },
+    {
+      "path": "videos/robot-demo.mp4",
+      "sha256": "607073735e42044b9ccabeb884136b0b800f8facd9a7e38bc20b3bb732072c82",
+      "kind": "video"
     }
   ]
 }
