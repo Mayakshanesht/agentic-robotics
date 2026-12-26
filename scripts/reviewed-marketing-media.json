@@ -107,6 +107,16 @@
       "kind": "video"
     },
     {
+      "path": "media/nav-hero-poster.jpg",
+      "sha256": "54cd82a5d4c2a891dfe76d8609f66fdd4a905cb15539edfb4c6d25610f5d84d0",
+      "kind": "poster"
+    },
+    {
+      "path": "media/nav-hero.mp4",
+      "sha256": "40a9ccdc893ef781d09b93e6f94368b0fa89d809cc00935f208ed26d5ea2437c",
+      "kind": "video"
+    },
+    {
       "path": "media/platform-film-de-mobile-poster.jpg",
       "sha256": "fde1a34eb73ac45eadc1418feb73f517f58d28ea800e345d12daf66df594ca25",
       "kind": "poster"

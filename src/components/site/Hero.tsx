@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { FLEXIBLE_PARTS_CONTACT } from "@/components/site/FlexibleParts";
 import { KindBadge, type ClipKind } from "@/components/site/Clip";
+import { CommandCard } from "@/components/site/CommandClip";
+import { heroMission, type Mission } from "@/data/missions";
 import { secondaryButton } from "@/components/site/PageHero";
 import { BOOK_A_PILOT_PATH } from "@/data/company";
 import lecture from "@/assets/hero/slide-lecture.webp";
@@ -29,6 +31,8 @@ type Slide = {
   label?: string;
   /** Shows the whole clip in a frame instead of cropping it to the edge. */
   framed?: boolean;
+  /** A spoken task: shows the command and the steps with the clip. */
+  mission?: Mission;
   /** Two photos that take turns while the slide is shown. */
   photos?: { src: string; alt: string; position: string }[];
   ms?: number;
@@ -40,6 +44,9 @@ const FADE_SHORT =
   "lg:left-[24%] lg:w-[76%] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.6)_14%,black_28%)]";
 const FADE_ARMS =
   "lg:left-[8%] lg:w-[92%] lg:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.6)_12%,black_24%)]";
+
+const FRAMED =
+  "absolute inset-0 flex items-center justify-center bg-gradient-to-l from-[#E6F5F3] to-white px-4 pb-8 pt-4 transition-opacity duration-1000 lg:justify-end lg:pb-20 lg:pl-[16%] lg:pr-[4%] lg:pt-4";
 
 /** The promise first, then one slide for each product, and the people behind it. */
 const slides: Slide[] = [
@@ -57,6 +64,17 @@ const slides: Slide[] = [
     kind: "real",
     caption: "Guided by a person",
     alt: "A two-armed robot with dexterous hands grasps a steel bottle in our lab, guided by a person",
+  },
+  {
+    tab: "Long tasks",
+    title: ["One command,", "a whole task."],
+    body: "The robot finds its way, picks up what you asked for and delivers it. Not tied to one station, for work across a plant. In development.",
+    cta: { label: "See how it works", to: "/platform#navigation" },
+    more: { label: "Discuss your task", to: "/contact" },
+    mission: heroMission,
+    kind: "sim",
+    caption: "2x speed",
+    ms: 18000,
   },
   {
     tab: "Platform",
@@ -194,12 +212,25 @@ export function Hero() {
               </div>
             );
           }
+          if (s.mission) {
+            return (
+              <div key={s.tab} aria-hidden={i !== idx} className={`${FRAMED} ${i === idx ? "opacity-100" : "opacity-0"}`}>
+                <CommandCard
+                  mission={s.mission}
+                  load={seen.has(i)}
+                  videoRef={(el) => {
+                    videos.current[i] = el;
+                  }}
+                />
+              </div>
+            );
+          }
           if (s.clip && s.framed) {
             return (
               <div
                 key={s.tab}
                 aria-hidden={i !== idx}
-                className={`absolute inset-0 flex items-center justify-center bg-gradient-to-l from-[#E6F5F3] to-white px-4 pb-8 pt-4 transition-opacity duration-1000 lg:justify-end lg:pb-20 lg:pl-[16%] lg:pr-[4%] lg:pt-4 ${i === idx ? "opacity-100" : "opacity-0"}`}
+                className={`${FRAMED} ${i === idx ? "opacity-100" : "opacity-0"}`}
               >
                 <video
                   ref={(el) => {
@@ -258,7 +289,7 @@ export function Hero() {
                 <Title className="text-[2.6rem] font-extrabold leading-[1.04] tracking-[-1.5px] text-foreground sm:text-6xl lg:whitespace-nowrap lg:text-[3.6rem] lg:tracking-[-2px] xl:text-[4rem]">
                   {s.title[0]} <span className="block text-primary">{s.title[1]}</span>
                 </Title>
-                <p className="mt-6 max-w-[30rem] text-lg leading-relaxed text-[#13233B] lg:text-xl lg:leading-relaxed">{s.body}</p>
+                <p className={`mt-6 max-w-[30rem] text-lg leading-relaxed text-[#13233B] xl:text-xl xl:leading-relaxed ${s.mission ? "lg:max-w-[24rem] xl:max-w-[29rem]" : "lg:text-xl lg:leading-relaxed"}`}>{s.body}</p>
                 <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                   <Link to={s.cta.to} className="btn-pilot px-7 py-3.5 text-base">
                     {s.cta.label}
@@ -273,9 +304,9 @@ export function Hero() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-5 pb-7">
-          <div className="grid w-full grid-cols-5 gap-2 sm:w-auto sm:gap-3" role="group" aria-label="Choose a slide">
+          <div className="grid w-full grid-cols-6 gap-2 sm:w-auto sm:gap-3" role="group" aria-label="Choose a slide">
             {slides.map((s, i) => (
-              <button key={s.tab} type="button" aria-pressed={i === idx} onClick={() => go(i)} className="group text-left sm:w-[7.9rem]">
+              <button key={s.tab} type="button" aria-pressed={i === idx} onClick={() => go(i)} className="group text-left sm:w-[7.3rem]">
                 <span className="block h-[3px] overflow-hidden rounded-full bg-[#CBD5E1]">
                   {i === idx && (
                     <span
